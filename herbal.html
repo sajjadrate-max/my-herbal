@@ -479,9 +479,9 @@ function rxCoFilter(){
 <!-- ===================== DISEASE CAUSE-TYPE FINDER (DOCTOR'S CLASSIFICATION) ===================== -->
 <section class="page-section" id="page-ilaj">
   <h2 class="section-title">📋 فارمولے</h2>
-  <div class="note">تمام بیماریاں اور علامات اعضاء کی ترتیب سے — کسی بھی نام پر ٹیپ کریں، اس کے مزاج اور ہر مزاج کا علاج سامنے آ جائے گا۔</div>
+  <div class="note">تمام فارمولے — کسی بھی نام پر ٹیپ کریں، اس کا مکمل فارمولا اور طریقہ سامنے آ جائے گا۔</div>
   <div id="ilajResult" style="margin:10px 0;"></div>
-  <div class="big-search-wrap"><input class="search big-search" id="ilajListFilter" type="search" placeholder="بیماری یا علامت تلاش کریں..." oninput="ilajFilterList()"><div class="big-search-count" id="ilajListFilterCount"></div></div>
+  <div class="big-search-wrap"><input class="search big-search" id="ilajListFilter" type="search" placeholder="فارمولا یا بیماری تلاش کریں..." oninput="ilajFilterList()"><div class="big-search-count" id="ilajListFilterCount"></div></div>
   <div id="ilajCatalog" style="margin-top:8px;"></div>
 </section>
 
@@ -8673,6 +8673,14 @@ function ilajHiddenText(names){
   const data = ILAJ_DATA || {};
   return names.map(n=> (n + '\n' + (data[ILAJ_SEE[n] || n] || []).map(b=> (b.mizaj || '') + ' ' + (b.text || '')).join('\n'))).join('\n');
 }
+// "فارمولے" صفحہ: صرف وہ نام جن میں فارمولا/علاج لکھا ہے — اعضاء، علامات اور خالی بیماریاں نہیں
+function ilajFormulaGrid(special, map, card){
+  const seen = new Set(special), site = [], book = [];
+  pmMizajOptions.forEach(n=>{ if(!seen.has(n) && ilajCountFor(n)){ seen.add(n); site.push(n); } });
+  Object.values(map.org || {}).concat([map.gen || []]).forEach(list=> (list || []).forEach(n=>{ if(!seen.has(n)){ seen.add(n); book.push(n); } }));
+  const all = site.map(n=> [n, '']).concat(book.map(n=> [n, 'mv'])).sort((a, b)=> a[0].localeCompare(b[0], 'ur'));
+  return `<div class="pm-total">📋 تمام فارمولے (${all.length}) — نام پر ٹیپ کریں</div><div class="ilaj-grid">${all.map(([n, c])=> card(n, c)).join('')}</div>`;
+}
 async function ilajBuildCatalog(){
   const el = document.getElementById('ilajCatalog');
   if(!el || el.dataset.ready || !pmMizajOptions.length) return;
@@ -8740,9 +8748,7 @@ async function ilajBuildCatalog(){
   }).join('');
   el.innerHTML = `<div style="text-align:center; margin:4px 0 12px;"><button type="button" class="btn" onclick="ilajNew()">➕ نیا نسخہ / نئی بیماری شامل کریں</button></div>`
     + (special.length ? `<div class="ilaj-sec"><h4 class="ilaj-letter">⭐ اسپیشل <small style="font-size:.75rem; color:var(--muted);">(${special.length})</small></h4>${grid(special, 'sp')}</div>` : '')
-    + emergency
-    + `<div class="pm-total">اعضاء کی ترتیب سے — عضو پر ٹیپ کریں؛ ✔ والی بیماری میں علاج لکھا ہے</div>`
-    + organsHtml;
+    + ilajFormulaGrid(special, map, card);
   pmCatalogWire(el);
   if(!el.dataset.wired){ el.dataset.wired = '1'; el.addEventListener('click', e=>{ const r = e.target.closest('.pm-mizaj-option'); if(r) ilajShow(r.dataset.val); }); }
   if(document.getElementById('ilajListFilter') && document.getElementById('ilajListFilter').value) ilajFilterList();
