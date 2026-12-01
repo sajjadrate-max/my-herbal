@@ -37,6 +37,7 @@
 .nk-star.on{background:#fff3c4; border-color:#c9821b;}
 .nuskha-card.nk-on{border:2px solid #c9821b;}
 .rx-col{columns:2; column-gap:18px; margin:4px 22px 0 0; padding:0; font-size:.85rem; line-height:1.9;} @media (max-width:420px){ .rx-col{columns:1;} }
+.med-shape{float:left; text-align:center; margin:0 0 4px 8px; font-size:.72rem; color:var(--muted); line-height:1.2;} .med-shape svg{display:block; margin:0 auto 2px;} .med-row::after{content:''; display:block; clear:both;}
 .rx-mini{margin:6px 0; font-size:.85rem;} .rx-mini > summary{cursor:pointer; color:var(--gold); font-weight:700; display:inline-block; padding:2px 10px; border:1px solid var(--border); border-radius:14px; background:var(--card);} .rx-mini[open] > summary{margin-bottom:6px;} .rx-mini > summary::before{content:"◀ "; color:#e8a33d;} .rx-mini[open] > summary::before{content:"▼ ";}
 .nk-det{margin-top:10px; border:1px solid var(--gold); border-radius:10px; padding:0 10px;}
 .nk-det > summary{cursor:pointer; padding:8px 0; font-weight:700; color:var(--gold); font-size:.92rem; list-style:none;}
@@ -8108,6 +8109,28 @@ const QM_FORM_WORDS = [[/ویجائنل/,'اندام نہانی میں رکھن�
   [/ماؤتھ واش/,'ماؤتھ واش — کلی کے لیے'],[/شیمپو/,'شیمپو (Shampoo)'],[/لوشن/,'لوشن (Lotion)'],[/آئنٹمنٹ|مرہم/,'مرہم (Ointment)'],[/اورل جیل/,'منہ میں لگانے والی جیل (Oral gel)'],
   [/جیل/,'جیل (Gel)'],[/کریم/,'کریم (Cream)'],[/سیرپ|شربت/,'شربت (Syrup)'],[/سپوزیٹری/,'سپوزیٹری (مقعد میں رکھنے والی)'],[/انجیکشن/,'انجیکشن (Injection)'],[/ٹوتھ پیسٹ/,'ٹوتھ پیسٹ'],
   [/ساشے/,'ساشے (Sachet)'],[/کیپسول/,'کیپسول (Capsule)'],[/گولی|ٹیبلٹ/,'گولی (Tablet)']];
+// دوا کی شکل کی تصویر (گولی، کیپسول، شربت، ٹیکہ وغیرہ) — برانڈ کے ساتھ
+function medShapeIcon(form){
+  const f = String(form || '').split(/\s*[—\/؛]\s*/)[0];
+  const svg = b=> `<svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">${b}</svg>`;
+  const S = {
+    tab: svg('<ellipse cx="32" cy="36" rx="24" ry="10" fill="#cfd8dc"/><ellipse cx="32" cy="31" rx="24" ry="10" fill="#fff" stroke="#90a4ae" stroke-width="2"/><line x1="14" y1="31" x2="50" y2="31" stroke="#b0bec5" stroke-width="2"/>'),
+    cap: svg('<g transform="rotate(-35 32 32)"><rect x="8" y="22" width="48" height="20" rx="10" fill="#fff" stroke="#90a4ae" stroke-width="2"/><path d="M32 22h14a10 10 0 0 1 0 20H32z" fill="#e53935"/></g>'),
+    syr: svg('<rect x="26" y="4" width="12" height="8" rx="2" fill="#1e7a46"/><rect x="28" y="12" width="8" height="6" fill="#a1887f"/><path d="M22 18h20l4 8v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V26z" fill="#8d4e1f"/><rect x="21" y="32" width="22" height="16" rx="2" fill="#fff"/><line x1="25" y1="38" x2="39" y2="38" stroke="#bbb" stroke-width="2"/><line x1="25" y1="43" x2="35" y2="43" stroke="#bbb" stroke-width="2"/>'),
+    inj: svg('<g transform="rotate(-45 32 32)"><rect x="20" y="24" width="28" height="16" rx="2" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/><rect x="22" y="27" width="14" height="10" fill="#90caf9"/><rect x="48" y="29" width="8" height="6" fill="#90a4ae"/><line x1="56" y1="32" x2="64" y2="32" stroke="#607d8b" stroke-width="2"/><rect x="12" y="29" width="8" height="6" fill="#78909c"/><rect x="6" y="24" width="6" height="16" rx="1" fill="#546e7a"/></g>'),
+    drp: svg('<rect x="27" y="4" width="10" height="12" rx="4" fill="#1e7a46"/><path d="M24 16h16v28a8 8 0 0 1-16 0z" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/><path d="M32 50c-3 5-5 7-5 9a5 5 0 0 0 10 0c0-2-2-4-5-9z" fill="#42a5f5"/>'),
+    inh: svg('<rect x="22" y="6" width="16" height="28" rx="4" fill="#90caf9" stroke="#1e88e5" stroke-width="2"/><path d="M18 30h24v14H50v10H18z" fill="#1e88e5"/><rect x="44" y="44" width="10" height="10" rx="2" fill="#1565c0"/>'),
+    spr: svg('<rect x="22" y="22" width="20" height="38" rx="4" fill="#fff" stroke="#26a69a" stroke-width="2"/><rect x="26" y="12" width="12" height="10" fill="#26a69a"/><rect x="29" y="4" width="6" height="8" fill="#00796b"/><path d="M40 8l10-4M40 8l11 2M40 8l9 7" stroke="#80cbc4" stroke-width="2"/>'),
+    tub: svg('<g transform="rotate(-30 32 32)"><path d="M10 22h34l8 6v8l-8 6H10z" fill="#fff" stroke="#7e57c2" stroke-width="2"/><rect x="52" y="28" width="8" height="8" rx="1" fill="#7e57c2"/><rect x="14" y="26" width="18" height="12" fill="#d1c4e9"/><rect x="6" y="22" width="4" height="20" fill="#b39ddb"/></g>'),
+    sac: svg('<rect x="14" y="8" width="36" height="48" rx="3" fill="#ffe0b2" stroke="#fb8c00" stroke-width="2"/><path d="M14 14h36M14 50h36" stroke="#fb8c00" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="8" fill="#fff" stroke="#fb8c00" stroke-width="2"/>'),
+    bot: svg('<rect x="26" y="4" width="12" height="8" rx="2" fill="#555"/><path d="M24 12h16l4 10v34a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V22z" fill="#4fc3f7" stroke="#0288d1" stroke-width="2"/><rect x="23" y="30" width="18" height="14" rx="2" fill="#fff"/>'),
+    sup: svg('<path d="M24 50V24a8 14 0 0 1 16 0v26z" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/>')
+  };
+  const T = [[/کیپسول|Capsule/i,'cap','کیپسول'],[/انجیکشن|ٹیکہ|سرنج|پین|Injection/i,'inj','ٹیکہ'],[/قطرے|Drops/i,'drp','قطرے'],[/انہیلر|Inhaler/i,'inh','انہیلر'],[/اسپرے|Spray/i,'spr','اسپرے'],[/سپوزیٹری|Suppositor/i,'sup','سپوزیٹری'],
+    [/کریم|مرہم|جیل|جیلی|بام|لوشن|رول آن|ٹوتھ پیسٹ|Cream|Ointment|Gel/i,'tub','ٹیوب'],[/ساشے|پاؤڈر|چھلکا|Sachet/i,'sac','ساشے'],[/شیمپو|تیل|فیس واش|غرارے|مائع|محلول|Oil|Shampoo/i,'bot','بوتل'],[/شربت|Syrup|Suspension/i,'syr','شربت'],[/گولی|Tablet|Lozenge/i,'tab','گولی']];
+  const t = T.find(([re])=> re.test(f)) || T.find(([re])=> re.test(form || ''));
+  return t ? `<div class="med-shape">${S[t[1]]}<span>${escapeHtmlSearch(f || t[2])}</span></div>` : '';
+}
 function wajahFormFor(urdu, eng){
   for(const [re, f] of QM_FORM_WORDS) if(re.test(urdu)) return f;
   const ks = wajahMatchKeys(QM_MED_FORM, eng || '');
@@ -8144,7 +8167,7 @@ function wajahMedsHtml(n){
   const en = t=> `<bdi class="med-en" dir="ltr">${escapeHtmlSearch(t)}</bdi>`;
   // برانڈ ترتیب سے: پہلی پسند، نہ ملے تو دوسری، پھر تیسری — آخر میں: کسی معتبر کمپنی کی یہی (generic) دوا
   const ORD = ['1️⃣ پہلی پسند','2️⃣ پہلی نہ ملے تو','3️⃣ وہ بھی نہ ملے تو','4️⃣ پھر','5️⃣ پھر'];
-  const brandRows = (intl, pk, eng)=>{
+  const brandRows = (intl, pk, eng, form)=>{
     const list = [];
     // پاکستان میں آسانی سے ملنے والے برانڈ پہلے؛ وہی برانڈ دوبارہ بین الاقوامی میں نہیں
     // پاکستان میں ملنے والا بہترین برانڈ موجود ہو تو صرف وہی دکھائیں
@@ -8154,7 +8177,8 @@ function wajahMedsHtml(n){
       if(!list.some(x=> x.b.toLowerCase() === it.b.toLowerCase())) list.push(it);
     }));
     let html = list.map((x,i)=> row(ORD[i] || ((i+1) + '۔'),
-        `<div>برانڈ (بازار میں نام): ${en(x.b)}</div>`
+        medShapeIcon(form)
+      + `<div>برانڈ (بازار میں نام): ${en(x.b)}</div>`
       + (x.c ? `<div class="med-co">کمپنی: ${en(x.c)}</div>` : '')
       + (x.c && wajahCompanyCountry(x.c) ? `<div class="med-co">ملک: ${escapeHtmlSearch(wajahCompanyCountry(x.c))}</div>` : '')
       + (x.kind === 'پاکستانی' ? `<div class="med-co" style="color:#1e7a46; font-weight:700;">✅ پاکستان میں آسانی سے ملتی ہے</div>` : `<div class="med-co">بین الاقوامی برانڈ — پاکستان میں ہر جگہ ملنا ضروری نہیں</div>`))).join('');
@@ -8189,8 +8213,8 @@ function wajahMedsHtml(n){
         + row('دوا کا نام', `<b>${escapeHtmlSearch(urdu)}</b>${eng ? `<div style="margin-top:2px;">${en(eng)}</div>` : ''}`)
         + (purpose ? row('یہ دوا کس کام کی ہے', escapeHtmlSearch(purpose)) : '')
         + row('اس بیماری میں کیوں / کب', `<b>«${escapeHtmlSearch(wajahCurrent)}»</b>${note ? ' — ' + escapeHtmlSearch(note) : ' میں عام طور پر دی جاتی ہے'}`)
-        + (wajahFormFor(urdu, eng) ? row('💊 دوا کی شکل', `<b>${escapeHtmlSearch(wajahFormFor(urdu, eng))}</b>`) : '')
-        + brandRows(inf.intl, inf.pk, eng)
+        + (inf.intl || inf.pk ? '' : (wajahFormFor(urdu, eng) ? row('💊 دوا کی شکل', medShapeIcon(wajahFormFor(urdu, eng))) : ''))
+        + brandRows(inf.intl, inf.pk, eng, wajahFormFor(urdu, eng))
 
         + (how ? row('کیسے، کتنی اور کتنی بار', escapeHtmlSearch(how)) : row('کیسے، کتنی اور کتنی بار', 'ڈاکٹر یا فارماسسٹ سے پوچھیں'))
         + (caution ? row('⚠ احتیاط', escapeHtmlSearch(caution)) : '')
