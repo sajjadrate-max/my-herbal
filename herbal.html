@@ -8225,8 +8225,7 @@ function wajahShow(n){
       <p style="font-size:.85rem; color:var(--muted);">${escapeHtmlSearch(c.desc)}</p></div>`).join('');
   html += wajahMedsHtml(n) + wajahSpecialistHtml(n);
   html += `<p style="text-align:center; color:#e0524f; font-size:.82rem; margin-top:6px;">⚠ یہ کوئی ڈاکٹر نہیں — صرف معلومات کے لیے ہے۔ دوا ڈاکٹر کے مشورے سے ہی لیں۔</p>` + back;
-  out.innerHTML = html + '<div class="dd-wrap"></div>';
-  herbalDiseaseDetail(n, out.querySelector('.dd-wrap'));
+  out.innerHTML = html; // AI والی تفصیل یہاں نہیں — سب دوائیں اوپر لکھی ہیں
   const hdr = document.querySelector('header');
   window.scrollTo({top: out.getBoundingClientRect().top + window.scrollY - (hdr && getComputedStyle(hdr).position === 'sticky' ? hdr.offsetHeight : 0) - 8, behavior:'smooth'});
 }
