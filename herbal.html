@@ -8166,7 +8166,7 @@ function wajahMedsHtml(n){
   const row = (label, val)=> `<div class="med-row"><div class="med-lbl">${label}</div><div class="med-val">${val}</div></div>`;
   const en = t=> `<bdi class="med-en" dir="ltr">${escapeHtmlSearch(t)}</bdi>`;
   // برانڈ ترتیب سے: پہلی پسند، نہ ملے تو دوسری، پھر تیسری — آخر میں: کسی معتبر کمپنی کی یہی (generic) دوا
-  const ORD = ['1️⃣ پہلی پسند','2️⃣ پہلی نہ ملے تو','3️⃣ وہ بھی نہ ملے تو','4️⃣ پھر','5️⃣ پھر'];
+  const ORD = ['🏷 برانڈ','🏷 یہ برانڈ نہ ملے تو','🏷 پھر','🏷 پھر','🏷 پھر'];
   const brandRows = (intl, pk, eng, form)=>{
     const list = [];
     // پاکستان میں آسانی سے ملنے والے برانڈ پہلے؛ وہی برانڈ دوبارہ بین الاقوامی میں نہیں
@@ -8178,7 +8178,7 @@ function wajahMedsHtml(n){
     }));
     let html = list.map((x,i)=> row(ORD[i] || ((i+1) + '۔'),
         medShapeIcon(form)
-      + `<div>برانڈ (بازار میں نام): ${en(x.b)}</div>`
+      + `<div style="font-size:1.05rem;"><b>${en(x.b)}</b></div>`
       + (x.c ? `<div class="med-co">کمپنی: ${en(x.c)}</div>` : '')
       + (x.c && wajahCompanyCountry(x.c) ? `<div class="med-co">ملک: ${escapeHtmlSearch(wajahCompanyCountry(x.c))}</div>` : '')
       + (x.kind === 'پاکستانی' ? `<div class="med-co" style="color:#1e7a46; font-weight:700;">✅ پاکستان میں آسانی سے ملتی ہے</div>` : `<div class="med-co">بین الاقوامی برانڈ — پاکستان میں ہر جگہ ملنا ضروری نہیں</div>`))).join('');
@@ -8222,9 +8222,14 @@ function wajahMedsHtml(n){
   return `<div class="mujarrab-card"><h4 style="color:var(--gold); margin-bottom:6px;">💊 علاج اور ادویات</h4>`
     + (m.intro ? `<div class="med-intro">ℹ️ ${escapeHtmlSearch(m.intro)}</div>` : '')
     + (always.length ? `<p style="font-size:.85rem; color:var(--gold-soft); font-weight:700;">✅ ہر حال میں ساتھ لیں:</p>${li(always.map(o=> o.x))}` : '')
-    + (ordered.length ? `<p style="font-size:.85rem; color:var(--gold-soft); font-weight:700;">دوائیں ترتیب سے — پہلی نہ ملے تو دوسری، دوسری بھی نہ ملے تو تیسری:</p>`
-        + ordered.map((o,i)=> `<div class="med-order"><div class="med-order-h">${['1️⃣ پہلی دوا','2️⃣ پہلی نہ ملے تو یہ','3️⃣ وہ بھی نہ ملے تو یہ','4️⃣ پھر یہ','5️⃣ پھر یہ','6️⃣ پھر یہ'][i] || ((i+1) + '۔ پھر یہ')}`
-          + `<span class="med-rx ${o.rx ? 'rx' : 'otc'}">${o.rx ? '🔴 صرف ڈاکٹر کے نسخے پر' : '🟢 عموماً بغیر نسخے'}</span></div>${li([o.x])}</div>`).join('') : '')
+    + (ordered.length ? (()=>{
+        // پہلی دوا سامنے؛ دوسری صرف تکون میں؛ تیسری اور آگے نہیں
+        const rxTag = o=> `<span class="med-rx ${o.rx ? 'rx' : 'otc'}">${o.rx ? '🔴 صرف ڈاکٹر کے نسخے پر' : '🟢 عموماً بغیر نسخے'}</span>`;
+        const first = ordered[0], second = ordered[1];
+        const nm = x=> String(x).replace(/\s*—.*$/, '');
+        return `<div class="med-order"><div class="med-order-h">💊 دوا${rxTag(first)}</div>${li([first.x])}</div>`
+          + (second ? `<details class="nk-det med-alt"><summary>🔁 یہ نہ ملے تو دوسری دوا: ${escapeHtmlSearch(nm(second.x))}</summary><div class="med-order"><div class="med-order-h">💊 دوسری دوا${rxTag(second)}</div>${li([second.x])}</div></details>` : '');
+      })() : '')
     + (tips.length ? `<p style="font-size:.85rem; color:var(--gold); font-weight:700;">🌿 تدابیر اور مشورہ:</p>${tips.map(t=> `<div class="med-card med-tip">${escapeHtmlSearch(t)}</div>`).join('')}` : '')
     + `<p style="font-size:.8rem; color:var(--muted); margin-bottom:6px;">🏷 برانڈ صرف بین الاقوامی اور پاکستان کی بڑی معیاری کمپنیوں کے، مثال کے طور پر لکھے ہیں۔ دوا خریدتے وقت پیکٹ پر اصل دوا (generic) کا نام ضرور ملائیں، اور جعلی دوا سے بچنے کے لیے معتبر میڈیکل اسٹور سے لیں۔</p>`
     + `<p style="font-size:.8rem; color:var(--muted); background:rgba(224,82,79,.06); border:1px solid var(--border); border-radius:8px; padding:8px 10px;">⚠ لکھی گئی مقدار صرف عام بالغ افراد کے لیے ہے؛ بچوں کی خوراک وزن کے مطابق ڈاکٹر بتائے۔ نسخے والی دوا کی مقدار ڈاکٹر ہی طے کرے — دوا شروع کرنے سے پہلے ڈاکٹر یا فارماسسٹ سے ضرور پوچھیں۔ حمل، دودھ پلانے، بچوں اور گردے/جگر/دل کے مریضوں میں خاص احتیاط۔</p></div>`;
