@@ -8211,7 +8211,7 @@ function wajahMedsHtml(n){
       const purpose = [...new Set(wajahMatchKeys(QM_MED_PURPOSE, eng || x).map(k=> QM_MED_PURPOSE[k]))].join('؛ ');
       return `<div class="med-card">`
         + row('دوا کا نام', `<b>${escapeHtmlSearch(urdu)}</b>${eng ? `<div style="margin-top:2px;">${en(eng)}</div>` : ''}`)
-        + row('یہ دوا کس کام کی ہے', (purpose ? `<div>${escapeHtmlSearch(purpose)}</div>` : '') + `<div><b>«${escapeHtmlSearch(wajahCurrent)}»</b>${note ? ' — ' + escapeHtmlSearch(note) : ' میں عام طور پر دی جاتی ہے'}</div>`)
+        + row('یہ دوا کس کام کی ہے', purpose ? escapeHtmlSearch(purpose + (note ? ' — ' + note : '')) : `<b>«${escapeHtmlSearch(wajahCurrent)}»</b>${note ? ' — ' + escapeHtmlSearch(note) : ' میں دی جاتی ہے'}`)
         + (inf.intl || inf.pk ? '' : (wajahFormFor(urdu, eng) ? row('💊 دوا کی شکل', medShapeIcon(wajahFormFor(urdu, eng))) : ''))
         + brandRows(inf.intl, inf.pk, eng, wajahFormFor(urdu, eng))
 
