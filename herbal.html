@@ -8176,7 +8176,8 @@ function wajahMedsHtml(n){
       const it = m ? {b:m[1], c:m[2], kind} : {b:part, c:'', kind};
       if(!list.some(x=> x.b.toLowerCase() === it.b.toLowerCase())) list.push(it);
     }));
-    let html = list.map((x,i)=> row(ORD[i] || ((i+1) + '۔'),
+    // صرف ایک (بہترین) برانڈ — دوسری پسند نیچے تکون میں الگ دوا کے طور پر
+    let html = list.slice(0, 1).map((x,i)=> row(ORD[i] || ((i+1) + '۔'),
         medShapeIcon(form)
       + `<div style="font-size:1.05rem;"><b>${en(x.b)}</b></div>`
       + (x.c ? `<div class="med-co">کمپنی: ${en(x.c)}</div>` : '')
