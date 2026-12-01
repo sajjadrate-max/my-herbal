@@ -257,7 +257,6 @@ function rxCoFilter(){
     <a onclick="showPage('ilaj')" id="nav-ilaj"><span class="ni">📋</span>فارمولے</a>
     <a onclick="showPage('wajah')" id="nav-wajah"><span class="ni">💊</span>انگریزی ادویات</a>
     <a onclick="showPage('banjh')" id="nav-banjh"><span class="ni">👨‍👩‍👧</span>بانجھ پن</a>
-    <a onclick="showPage('rxswap')" id="nav-rxswap"><span class="ni">🔁</span>انگریزی ادویات کی تبدیلی</a>
     <a onclick="showPage('hikmat')" id="nav-hikmat" style="grid-column:1 / -1;"><span class="ni">🎓</span>حکمت کورس</a>
   </nav>
 </header>
@@ -453,8 +452,18 @@ function rxCoFilter(){
   <div id="hkBooks"></div>
 </section>
 
-<section class="page-section" id="page-rxswap">
-  <h2 class="section-title">🔁 انگریزی ادویات کی تبدیلی</h2>
+
+
+<section class="page-section" id="page-banjh">
+  <h2 class="section-title">👨‍👩‍👧 بانجھ پن — میاں بیوی کے ٹیسٹ اور علاج</h2>
+  <div class="note">پہلے میاں بیوی کے نام لکھ کر کھاتہ بنائیں۔ ایک طرف مرد کے، دوسری طرف عورت کے ٹیسٹ مرحلہ وار ہیں۔ رپورٹ کی تصویر بھیجیں — ٹھیک ٹیسٹ پر سبز ✔، خراب پر سرخ ✖ لگے گا، کس بیماری کا علاج کرنا ہے اور اگلا کون سا ٹیسٹ کروانا ہے وہ بھی بتایا جائے گا۔ ہر کھاتے کا پورا ریکارڈ ہمیشہ محفوظ رہتا ہے۔ <b>رپورٹ کا فیصلہ مدد کے لیے ہے — حتمی رائے ڈاکٹر/معالج کی۔</b></div>
+  <div id="banjhRoot" style="margin-top:10px;"></div>
+</section>
+
+<section class="page-section" id="page-wajah">
+  <h2 class="section-title">💊 انگریزی ادویات</h2>
+  <div class="result-card" id="rxswapBox" style="margin-bottom:16px;">
+  <h3 style="color:var(--gold); text-align:center; margin:6px 0;">🔁 نسخے / بل کی ادویات کی تبدیلی</h3>
   <div class="note">ڈاکٹر کے نسخے یا میڈیکل اسٹور کے بل کی تصویر بھیجیں۔ ہر دوا پڑھ کر بتایا جائے گا کہ وہ کس کمپنی کی ہے، اور اگر لوکل کمپنی کی ہے تو <b>اچھی کمپنی کی بالکل وہی دوا</b> (وہی اصل نام، وہی طاقت، وہی شکل) بتائی جائے گی۔ صرف کمپنی بدلتی ہے، دوا، خوراک اور مدت وہی رہتی ہے جو ڈاکٹر نے لکھی۔</div>
   <details class="nk-det rx-cos" style="margin-bottom:14px; background:var(--card);">
     <summary>🏭 انگریزی ادویات کی اچھی اور بہترین کمپنیاں (67)</summary>
@@ -478,16 +487,8 @@ function rxCoFilter(){
   </div>
   <div id="rxResult" style="margin-top:16px;"></div>
   <p style="color:var(--muted); font-size:.78rem; background:rgba(224,82,79,.06); border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-top:12px;">⚠ تصویر کمپیوٹر (AI) پڑھتا ہے، جو غلطی کر سکتا ہے۔ نئی دوا خریدتے وقت پیکٹ پر <b>اصل دوا (generic) کا نام اور طاقت</b> ڈاکٹر کے لکھے سے ضرور ملائیں، اور فارماسسٹ یا ڈاکٹر سے تصدیق کر لیں۔ خوراک اور مدت خود نہ بدلیں۔</p>
-</section>
-
-<section class="page-section" id="page-banjh">
-  <h2 class="section-title">👨‍👩‍👧 بانجھ پن — میاں بیوی کے ٹیسٹ اور علاج</h2>
-  <div class="note">پہلے میاں بیوی کے نام لکھ کر کھاتہ بنائیں۔ ایک طرف مرد کے، دوسری طرف عورت کے ٹیسٹ مرحلہ وار ہیں۔ رپورٹ کی تصویر بھیجیں — ٹھیک ٹیسٹ پر سبز ✔، خراب پر سرخ ✖ لگے گا، کس بیماری کا علاج کرنا ہے اور اگلا کون سا ٹیسٹ کروانا ہے وہ بھی بتایا جائے گا۔ ہر کھاتے کا پورا ریکارڈ ہمیشہ محفوظ رہتا ہے۔ <b>رپورٹ کا فیصلہ مدد کے لیے ہے — حتمی رائے ڈاکٹر/معالج کی۔</b></div>
-  <div id="banjhRoot" style="margin-top:10px;"></div>
-</section>
-
-<section class="page-section" id="page-wajah">
-  <h2 class="section-title">💊 انگریزی ادویات</h2>
+</div>
+  <h3 style="color:var(--gold); text-align:center; margin:10px 0 4px;">💊 بیماریوں کی انگریزی ادویات</h3>
   <div class="note">ہر بیماری کمی کی وجہ سے نہیں ہوتی۔ ڈاکٹر پہلے بیماری کی اصل وجہ معلوم کرتے ہیں — انفیکشن، سوزش، خود مدافعتی، رکاوٹ، عضو کی خرابی، رسولی، چوٹ، موروثی، طرزِ زندگی، ذہنی یا کمی — کمی ان میں سے صرف ایک قسم ہے، اور اس کا علاج تب ہی کیا جاتا ہے جب ٹیسٹ میں کمی ثابت ہو جائے۔ جدید طب کا اصول ہے: "پہلے وجہ معلوم کرو، پھر علاج کرو"۔ <b>یہ صفحہ صرف معلومات کے لیے ہے، تشخیص یا علاج کا متبادل نہیں — صحیح تشخیص اور دوا کے لیے ہمیشہ ڈاکٹر سے رجوع کریں۔</b></div>
 
 <details class="nk-det" id="vitDetail" style="margin:0 0 12px; background:var(--card);"><summary>📘 وٹامنز اور معدنیات کی مکمل تفصیل — مزاج، کمی کی علامات، غذا، ٹیسٹ</summary>
@@ -898,7 +899,7 @@ document.addEventListener('DOMContentLoaded', herbalOfflineBar);
 
 // ---------- PAGE NAVIGATION ----------
 function showPage(id, fromPop){
-  if(id === 'kami') id = 'wajah'; // کمی والا صفحہ اب "بیماریاں — کمی اور ادویات" میں شامل
+  if(id === 'kami' || id === 'rxswap') id = 'wajah'; // کمی والا صفحہ اب "بیماریاں — کمی اور ادویات" میں شامل
   // فون کا واپسی (←) بٹن: ہر صفحہ تاریخ میں درج، تاکہ واپسی پر ایپ بند ہونے کے بجائے پچھلا صفحہ کھلے
   if(!fromPop){ try{ const cur = history.state || {}; if(cur.hp !== id || cur.sub) history.pushState({ hp: id }, '', location.pathname + location.search); }catch(e){} }
   // بھاری فہرستیں صرف اپنا صفحہ کھلنے پر بنائیں
