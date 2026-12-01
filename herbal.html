@@ -271,6 +271,12 @@ function rxCoFilter(){
     <p style="color:var(--gold-soft); font-size:1.3rem; margin-bottom:14px;">قانون مفرد اعضاء</p>
     <p>حکیم صابر رحمۃ اللہ علیہ کے قانون کے مطابق مزاج، غذا اور علاج کا مکمل نظام</p>
   </div>
+  <div style="background:var(--card); border:1px solid var(--gold); border-radius:10px; padding:12px 16px; margin:0 0 16px; text-align:center;">
+    <h4 style="color:var(--gold-soft); margin-bottom:6px; font-size:1rem;">📥 پوری ویب سائٹ آف لائن</h4>
+    <p style="color:var(--muted); font-size:.8rem; margin-bottom:8px;">سب صفحات، فارمولے، نسخے اور کتابوں کا متن خود ہی فون میں محفوظ ہو جاتے ہیں۔ کتابوں کی اصل PDF (حکمت کورس سمیت) بھی انٹرنیٹ کے بغیر کھولنی ہوں تو ایک بار وائی فائی پر یہ بٹن دبائیں (تقریباً 140 MB)۔</p>
+    <button type="button" class="btn" onclick="herbalSaveAllOffline(this)">📥 سب کتابیں آف لائن محفوظ کریں</button>
+    <div id="offSaveSt" style="font-size:.82rem; color:var(--gold-soft); margin-top:6px;"></div>
+  </div>
   <div id="apkBox" style="background:var(--card); border:1px solid var(--gold); border-radius:10px; padding:14px 16px; margin:0 0 16px; text-align:center;">
     <h4 style="color:var(--gold-soft); margin-bottom:6px; font-size:1rem;">📱 My Herbal کی Android ایپ</h4>
     <p style="color:var(--muted); font-size:.8rem; margin-bottom:10px;">بٹن دبا کر APK ڈاؤن لوڈ کریں، پھر فائل کھول کر انسٹال کریں (فون پوچھے تو "نامعلوم ذرائع سے انسٹال" کی اجازت دیں)۔ ویب سائٹ کی ہر نئی تبدیلی ایپ میں خود آ جاتی ہے۔</p>
@@ -7029,21 +7035,54 @@ function pmIsBlockedBook(name){ return PM_BLOCKED_BOOKS.includes(String(name||''
 async function pmDiscoverBuiltinDataFiles(){
   try{
     const res = await pmWithTimeout(fetch('https://api.github.com/repos/sajjadrate-max/my-herbal/contents/books'), 8000);
-    if(!res.ok) return PM_BUILTIN_DATA_FILES;
+    if(!res.ok) return pmSavedRepoList();
     const items = await res.json();
-    if(!Array.isArray(items)) return PM_BUILTIN_DATA_FILES;
+    if(!Array.isArray(items)) return pmSavedRepoList();
     // ریپو میں موجود سب PDF فائلوں کے نام یاد رکھیں — تاکہ "کھولیں" سے پہلے معلوم ہو کہ اصل PDF موجود ہے یا نہیں
     window.PM_REPO_PDFS = items.filter(it=> it && it.type === 'file' && /\.pdf$/i.test(it.name)).map(it=> it.name);
     const jsonFiles = items
       .filter(it=> it && it.type === 'file' && /^pm-data-.*\.json$/i.test(it.name))
       .map(it=> it.name);
     // ریپو کی سب فائلیں + مستقل فہرست — دونوں کا مجموعہ، تاکہ کوئی کتاب کبھی نہ چھوٹے
+    try{ localStorage.setItem('pmRepoList', JSON.stringify({ pdfs: window.PM_REPO_PDFS, json: jsonFiles })); }catch(e){}
     return [...new Set(PM_BUILTIN_DATA_FILES.concat(jsonFiles))].filter(n=> !pmIsBlockedBook(n));
   }catch(e){
     // GitHub سے خودکار فہرست نہ ملے تو خاموشی سے محفوظ (fallback) فہرست استعمال کر لیں —
     // یہ نارمل ہے (خاص طور پر جب فائل براہِ راست پری ویو میں کھولی جائے)، اس لیے کنسول میں کچھ نہیں دکھاتے
-    return PM_BUILTIN_DATA_FILES;
+    return pmSavedRepoList();
   }
+}
+// آف لائن: پچھلی بار انٹرنیٹ پر ملی کتابوں کی فہرست — تاکہ نیٹ کے بغیر بھی سب کتابیں لوڈ ہوں
+function pmSavedRepoList(){
+  try{
+    const d = JSON.parse(localStorage.getItem('pmRepoList') || 'null');
+    if(d && Array.isArray(d.json)){
+      if(Array.isArray(d.pdfs) && !window.PM_REPO_PDFS) window.PM_REPO_PDFS = d.pdfs;
+      return [...new Set(PM_BUILTIN_DATA_FILES.concat(d.json))].filter(n=> !pmIsBlockedBook(n));
+    }
+  }catch(e){}
+  return PM_BUILTIN_DATA_FILES;
+}
+// 📥 سب کتابوں کی PDF ایک ساتھ فون میں محفوظ — اس کے بعد ہر کتاب انٹرنیٹ کے بغیر کھلے
+async function herbalSaveAllOffline(btn){
+  const st = document.getElementById('offSaveSt');
+  if(!navigator.onLine){ st.textContent = 'No internet 🛜 — محفوظ کرنے کے لیے انٹرنیٹ آن کریں'; return; }
+  if(!('caches' in window)){ st.textContent = 'یہ براؤزر آف لائن محفوظ نہیں کر سکتا'; return; }
+  btn.disabled = true;
+  try{ if(!window.PM_REPO_PDFS) await pmDiscoverBuiltinDataFiles(); }catch(e){}
+  const urls = new Set(['books/hikmat_class1.pdf', 'books/hikmat_class2.pdf']);
+  (window.PM_REPO_PDFS || []).filter(n=> !pmIsBlockedBook(n)).forEach(n=> urls.add(herbalPdfUrl(n)));
+  Object.values(PM_BUILTIN_PDF_PARTS || {}).forEach(parts=> (parts || []).forEach(p=> p && p.file && urls.add(herbalPdfUrl(p.file))));
+  const list = [...urls]; let done = 0, fail = 0;
+  for(const u of list){
+    try{
+      if(!(await herbalCachedPdf(u))){ const r = await fetch(herbalCacheMark(u)); if(!r.ok) throw 0; await r.arrayBuffer(); }
+    }catch(e){ fail++; }
+    done++; st.textContent = `محفوظ ہو رہی ہیں: ${done} / ${list.length}` + (fail ? ` (${fail} نہیں ہوئیں)` : '');
+  }
+  st.textContent = fail ? `✅ ${done - fail} کتابیں محفوظ — ${fail} نہیں ہوئیں، بعد میں دوبارہ دبائیں` : `✅ سب ${done} کتابیں فون میں محفوظ — اب انٹرنیٹ کے بغیر بھی کھلیں گی`;
+  try{ localStorage.setItem('offSavedAt', Date.now()); }catch(e){}
+  btn.disabled = false;
 }
 // صرف اصل ویب سائٹ پر ہی کتابوں کی ڈیٹا فائلیں لوڈ کریں — فائل کو براہِ راست پری ویو (مثلاً ایپ کے اندر)
 // میں کھولنے پر یہ فائلیں ساتھ موجود نہیں ہوتیں، اس لیے وہاں لوڈ کی کوشش ہی نہ کریں (تاکہ کوئی ایرر نہ آئے)

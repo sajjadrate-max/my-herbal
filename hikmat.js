@@ -103,7 +103,9 @@
       e.pdfDoc = parts ? herbalMakeMultiPartPdfDoc(parts) : await pdfjsLib.getDocument({ url: herbalPdfAbs(herbalPdfUrl(path)), rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true }).promise;
       return e.pdfDoc;
     }
-    if(!DOCS[c.file]) DOCS[c.file] = pdfjsLib.getDocument({ url: '/' + c.file }).promise;
+    // پوری فائل ایک بار فون میں محفوظ (hc=1) — پھر انٹرنیٹ کے بغیر بھی کھلے
+    if(!DOCS[c.file]) DOCS[c.file] = fetch('/' + c.file + '?hc=1').then(r=>{ if(!r.ok) throw new Error('فائل نہیں ملی'); return r.arrayBuffer(); }).then(b=> pdfjsLib.getDocument({ data: new Uint8Array(b) }).promise);
+    DOCS[c.file].catch(()=>{ delete DOCS[c.file]; });
     return DOCS[c.file];
   }
   async function show(){
