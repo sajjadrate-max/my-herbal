@@ -8158,8 +8158,6 @@ function wajahMedsHtml(n){
       + (x.c ? `<div class="med-co">کمپنی: ${en(x.c)}</div>` : '')
       + (x.c && wajahCompanyCountry(x.c) ? `<div class="med-co">ملک: ${escapeHtmlSearch(wajahCompanyCountry(x.c))}</div>` : '')
       + (x.kind === 'پاکستانی' ? `<div class="med-co" style="color:#1e7a46; font-weight:700;">✅ پاکستان میں آسانی سے ملتی ہے</div>` : `<div class="med-co">بین الاقوامی برانڈ — پاکستان میں ہر جگہ ملنا ضروری نہیں</div>`))).join('');
-    if(eng) html += row(list.length ? 'کوئی برانڈ نہ ملے تو' : 'برانڈ',
-        `<div>کسی بھی معتبر کمپنی کی یہی دوا لیں — پیکٹ پر اوپر لکھا انگریزی نام دیکھیں۔</div><div class="med-co">اصل دوا یہی ہے، صرف کمپنی بدلتی ہے۔</div>`);
     return html;
   };
   // دوا وہ ہے جس کی شکل، استعمال یا برانڈ معلوم ہو — باقی (ٹیسٹ، آپریشن، مشورہ) "تدابیر" میں
