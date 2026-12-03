@@ -482,15 +482,15 @@
     bg_m:/blood\s*group|abo|\brh\b/i, bg_f:/blood\s*group|abo|\brh\b/i, e2_m:/estradiol|oestradiol|\be2\b/i, trus:/trus|transrectal|prostat|seminal\s*vesic/i,
     thal_m:/electrophoresis|hba2|thalass/i, thal_f:/electrophoresis|hba2|thalass/i, insulin:/insulin|homa/i, lipid:/lipid|cholesterol|triglycer|\bldl\b|\bhdl\b/i,
     ohp17:/17.?oh|hydroxyprogest/i, ft4:/free\s*t4|\bft4\b|thyroxine|anti.?tpo|peroxidase/i, apla:/lupus|anticoagulant|cardiolipin|\bacl\b|phospholipid|b2.?gp/i, karyo_f:/karyo|chromosom/i, pap:/pap|cervical\s*cytolog|liquid.?based/i,
-    semen:/semen|seminal|sperm/i, semen2:/semen|seminal|sperm/i, semen_cs:/semen.*(culture|c\s*\/\s*s)|seminal.*culture/i,
+    semen:/^(?!.*(antibod|\bmar\b|dna|frag|culture|c\s*\/\s*s)).*(semen|seminal|sperm)/i, semen2:/^(?!.*(antibod|\bmar\b|dna|frag|culture|c\s*\/\s*s)).*(semen|seminal|sperm)/i, semen_cs:/semen.*(culture|c\s*\/\s*s)|seminal.*culture/i,
     urine_m:/urine|urinalysis|پیشاب/i, urine_f:/urine|urinalysis|پیشاب/i, ucs_m:/urine.*(culture|c\s*\/\s*s)/i, ucs_f:/urine.*(culture|c\s*\/\s*s)/i,
-    cbc_m:/\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram/i, cbc_f:/\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram/i,
+    cbc_m:/^(?!.*(electrophor|hba2|thalass|a1c)).*(\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram)/i, cbc_f:/^(?!.*(electrophor|hba2|thalass|a1c)).*(\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram)/i,
     sugar_m:/hba1c|a1c|glucose|blood\s*sugar|\bfbs\b|\brbs\b|ogtt|fasting|random\s*sugar/i, sugar_f:/hba1c|a1c|glucose|blood\s*sugar|\bfbs\b|\brbs\b|ogtt|fasting|random\s*sugar/i,
     fsh_m:/\bfsh\b|follicle\s*stim/i, lh_m:/\blh\b|luteini/i, testo:/testosterone/i, prl_m:/prolactin|\bprl\b/i, prl_f:/prolactin|\bprl\b/i,
-    tsh_m:/\btsh\b|thyroid/i, tsh_f:/\btsh\b|thyroid/i, us_scrotal:/scrot|testi|doppler|varico/i, peu:/post.?ejac/i,
+    tsh_m:/\btsh\b|thyroid\s*stim/i, tsh_f:/\btsh\b|thyroid\s*stim/i, us_scrotal:/scrot|testi|doppler|varico/i, peu:/post.?ejac/i,
     asa:/anti.?sperm|\bmar\b|antibod/i, dfi:/dna\s*frag|\bdfi\b/i, karyo_m:/karyo|chromosom/i, ymicro:/micro.?deletion|\bazf\b|y.?chrom/i,
     viral_m:/hbs|hcv|hiv|hepatitis/i, viral_f:/hbs|hcv|hiv|hepatitis/i,
-    tvs:/ultra|sono|\btvs\b|pelvi|uterus|ovar|\bafc\b|scan|endometri/i, d2:/\bfsh\b|\blh\b|estradiol|oestradiol|\be2\b/i,
+    tvs:/^(?!.*(saline|\b3d\b|follic|tracking|hsg|hystero)).*(ultra|sono|\btvs\b|pelvi|uterus|ovar|\bafc\b|scan|endometri)/i, d2:/\bfsh\b|\blh\b|estradiol|oestradiol|\be2\b|luteini|follicle\s*stim/i,
     amh:/\bamh\b|m(u|ü)llerian/i, prog21:/^(?!.*17.?oh)(?!.*hydroxy).*progesterone/i, hvs:/\bhvs\b|vaginal|swab|endocerv/i,
     chlamydia:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i, sti_m:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i,
     hsg:/\bhsg\b|hystero.?salp|tub(e|al)/i, rubella:/rubella/i, follicle:/follic|tracking|ovulation\s*scan/i,
@@ -869,7 +869,9 @@
       // پرانا نتیجہ ہی دہرایا گیا (اس رپورٹ میں نہیں چھپا) — نظر انداز
       const old0 = c[s].tests[x.id];
       if(old0 && old0.status && old0.status === x.status && String(old0.value || '').trim() === String(x.value || '').trim() && (!pr || !fitsT(x.id, pr))) return false;
-      if(!pr || !ALL[x.id] || fitsT(x.id, pr)) return true;
+      if(!ALL[x.id]) return false;
+      if(!pr){ if(old0 && old0.status) return false; return true; } // نام نہ بتایا: پہلے سے ہو چکے ٹیسٹ کو نہ بدلیں
+      if(fitsT(x.id, pr)) return true;
       const ok2 = Object.keys(ALL).find(k=> ALL[k].side === s && fitsT(k, pr) && IDRE[k]);
       if(ok2){ moved.push(pr + ' → ' + ALL[ok2].en); x.id = ok2; return true; }
       d.other.push({ name: pr, value: x.value, status: x.status, note: x.note }); return false;
@@ -885,7 +887,7 @@
     (d.other || []).forEach(x=>{
       if(x.status !== 'ok' && x.status !== 'bad'){ const tx = (x.note || '') + ' ' + (x.value || ''); x.status = /زیادہ|کم|high|low|abnormal|خراب|انفیکشن/i.test(tx) ? 'bad' : /نارمل|normal|ٹھیک|within|صحیح/i.test(tx) ? 'ok' : ''; }
       if(x.status === 'ok' || x.status === 'bad'){
-        const id = keyFor(s, x.name), rec = { status: x.status, value: x.value || '', note: x.note || '', date: Date.now(), rep: repT };
+        const id = Object.keys(IDRE).find(k=> ALL[k] && ALL[k].side === s && IDRE[k].test(x.name || '') && fitsT(k, x.name || '')) || '', rec = { status: x.status, value: x.value || '', note: x.note || '', date: Date.now(), rep: repT };
         if(id) c[s].tests[id] = rec; else c[s].extra[x.name] = rec;
       }
       const ln = x.name + (x.value ? ': ' + x.value : '') + (x.note ? ' — ' + x.note : '');
