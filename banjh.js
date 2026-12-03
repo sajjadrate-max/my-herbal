@@ -658,7 +658,8 @@
           <div class="bj-cnt"><span class="ok">✓ صحیح: ${okD.length} (${po}٪)</span><span class="bad">✗ خراب: ${badD.length} (${pb}٪)</span><span class="pd">⏳ باقی: ${pendN}</span></div>
           ${dn ? `<div class="bj-bar" style="background:linear-gradient(to left, #1f9d55 0 ${po}%, #e0524f ${po}% 100%);"></div>
           <div class="bj-hint">جو ${dn} ٹیسٹ ہو چکے ان میں سے <b style="color:#1f9d55;">${po}٪ صحیح</b> اور <b style="color:#e0524f;">${pb}٪ خراب</b> · کل ${tot} میں سے ${dn} ٹیسٹ ہو گئے (${pd}٪ مکمل)</div>` : '<div class="bj-hint">ابھی کوئی ٹیسٹ نہیں ہوا</div>'}
-        </div>`; })()}
+        </div>` + (dn ? `<details class="bj-tdet bj-sum"><summary>📋 سب نتیجوں کا خلاصہ — ویلیو اور فیصلہ ایک نظر میں</summary>
+          <table class="bj-st"><tr><th>ٹیسٹ</th><th>ویلیو</th><th>فیصلہ</th></tr>${okD.concat(badD).map(d=> `<tr class="${d.r.status}"><td dir="ltr">${esc(d.en)}</td><td dir="ltr">${esc(d.r.value || '—')}</td><td>${d.r.status === 'ok' ? '✓' : '✗'} ${esc(d.r.note || '')}${d.r.manual ? ' <small>(خود ٹک)</small>' : ''}</td></tr>`).join('')}</table></details>` : ''); })()}
       <div class="bj-box ok"><div class="bj-bh">✅ صحیح ٹیسٹ (${okD.length}) — دوبارہ کروانے کی ضرورت نہیں</div>
         ${okD.length ? okD.map(row).join('') : '<div class="bj-hint">ابھی کوئی ٹیسٹ صحیح نہیں آیا — نارمل رپورٹ بھیجیں تو یہاں سبز ✓ کے ساتھ آ جائے گا۔</div>'}
       </div>
@@ -1042,6 +1043,7 @@
   .bj-test.ok{background:rgba(31,157,85,.08);} .bj-test.bad{background:rgba(224,82,79,.08);} .bj-test.nx{background:rgba(201,130,27,.1);}
   .bj-en{font-family:Poppins, Arial, sans-serif; font-size:.95rem; display:inline-block; direction:ltr; unicode-bidi:isolate;}
   .bj-sum{border:2px solid var(--gold); border-radius:10px; padding:6px 8px; margin-bottom:8px; background:var(--card);}
+  .bj-st{width:100%; border-collapse:collapse; font-size:.8rem; background:#fff;} .bj-st th, .bj-st td{border:1px solid var(--border); padding:3px 5px; vertical-align:top; color:#222;} .bj-st tr.bad td:last-child{color:#c0392b;} .bj-st tr.ok td:last-child{color:#1e7a46;} .bj-st th{background:var(--card);} .bj-st tr.bad td{background:rgba(224,82,79,.08);} .bj-st tr.ok td{background:rgba(31,157,85,.06);}
   .bj-cnt{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0;}
   .bj-cnt span{border-radius:12px; padding:1px 10px; font-weight:700; font-size:.85rem; color:#fff;}
   .bj-cnt .ok{background:#1f9d55;} .bj-cnt .bad{background:#e0524f;} .bj-cnt .pd{background:#8a8a8a;}
