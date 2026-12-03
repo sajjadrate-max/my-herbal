@@ -496,15 +496,46 @@
     hsg:/\bhsg\b|hystero.?salp|tub(e|al)/i, rubella:/rubella/i, follicle:/follic|tracking|ovulation\s*scan/i,
     androgen:/testosterone|dhea/i, vitd:/vitamin\s*d|25.?oh|calcifer/i, sis:/saline|\bsis\b|sono.?hyst/i, hysteroscopy:/hysteroscop/i, laparoscopy:/laparoscop/i
   };
-  // Day-21 Progesterone: لیب کی حد (1.2–15.9) نہیں — بانجھ پن کا معیار: 10 سے کم = خراب
-  function progRule(r){
-    if(!r) return r;
-    const m = String(r.value || '').replace(',', '.').match(/(\d+(\.\d+)?)/); if(!m) return r;
-    const v = parseFloat(m[1]); if(isNaN(v)) return r;
-    if(v < 3) return Object.assign({}, r, { status:'bad', note:'3 سے کم — انڈا نہیں بنا (Ovulation نہیں ہوئی)' });
-    if(v < 10) return Object.assign({}, r, { status:'bad', note:'3–10 کے درمیان — انڈا بنا مگر کمزور (10 سے زیادہ ہونا چاہیے)' });
-    return Object.assign({}, r, { status:'ok', note: r.note && r.status === 'ok' ? r.note : '10 سے زیادہ — انڈا ٹھیک بنا' });
+  // ---------- ٹیسٹ کی ویلیو کا پکا فیصلہ (بانجھ پن کے معیار سے) — AI یا لیب کی حد کچھ بھی کہے ----------
+  const numAfter = (txt, re)=>{ const m = String(txt || '').replace(/,(?=\d{3}\b)/g, '').match(new RegExp('(?:' + re.source + ')[^0-9<>]{0,25}([<>]?)\\s*(\\d+(?:\\.\\d+)?)', 'i')); return m ? parseFloat(m[m.length - 1]) : null; };
+  const firstNum = txt=>{ const m = String(txt || '').replace(/,(?=\d{3}\b)/g, '').match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : null; };
+  const maxRange = txt=>{ const m = String(txt || '').match(/(\d+)\s*[-–]\s*(\d+)/); return m ? Math.max(+m[1], +m[2]) : firstNum(txt); };
+  // ہر ٹیسٹ: ویلیو سے [bad?, نوٹ] — null = فیصلہ نہیں (AI والا رہنے دیں)
+  const RULES = {
+    prog21: v=>{ const x = firstNum(v); if(x == null) return null; return x < 3 ? [1, '3 سے کم — انڈا نہیں بنا (Ovulation نہیں ہوئی)'] : x < 10 ? [1, '3–10 کے درمیان — انڈا بنا مگر کمزور (10 سے زیادہ ہونا چاہیے)'] : [0, '10 سے زیادہ — انڈا ٹھیک بنا']; },
+    prl_f: v=>{ let x = firstNum(v); if(x == null) return null; if(/m?[iuµ]u|miu|mu\/l/i.test(v) || x > 150) x = x / 21.2; return x > 25 ? [1, 'پرولیکٹن زیادہ (25 ng/ml سے اوپر) — انڈا بننے میں رکاوٹ'] : [0, 'نارمل (25 ng/ml سے کم)']; },
+    prl_m: v=>{ let x = firstNum(v); if(x == null) return null; if(/m?[iuµ]u|miu|mu\/l/i.test(v) || x > 150) x = x / 21.2; return x > 20 ? [1, 'پرولیکٹن زیادہ (20 ng/ml سے اوپر)'] : [0, 'نارمل']; },
+    tsh_f: v=>{ const x = firstNum(v); if(x == null) return null; return x < 0.4 ? [1, 'TSH کم — تھائیرائیڈ زیادہ'] : x > 4 ? [1, 'TSH زیادہ — تھائیرائیڈ کم'] : x > 2.5 ? [0, 'نارمل مگر حمل کے لیے 2.5 سے کم بہتر — Anti-TPO دیکھ لیں'] : [0, 'نارمل — حمل کے لیے بھی ٹھیک (2.5 سے کم)']; },
+    tsh_m: v=>{ const x = firstNum(v); if(x == null) return null; return x < 0.4 || x > 4 ? [1, 'TSH حد سے باہر (0.4–4.0)'] : [0, 'نارمل']; },
+    amh: v=>{ let x = firstNum(v); if(x == null) return null; if(/pmol/i.test(v)) x = x / 7.14; return x < 1 ? [1, 'AMH کم (1 سے کم) — انڈوں کا ذخیرہ کم'] : x > 4 ? [0, '4 سے زیادہ — ذخیرہ کافی، مگر PCOS کا شبہ'] : [0, 'نارمل (1–4)']; },
+    d2: v=>{ const f = numAfter(v, /\bfsh\b/), l = numAfter(v, /\blh\b/), e = numAfter(v, /estradiol|\be2\b/); if(f == null && e == null) return null;
+      if(f != null && f > 10) return [1, 'FSH 10 سے زیادہ — انڈوں کا ذخیرہ کم'];
+      if(e != null && e > 80) return [1, 'Estradiol 80 سے زیادہ (دن 2–3 پر) — FSH کو چھپا سکتا ہے'];
+      if(f != null && l != null && l > 2 * f) return [1, 'LH، FSH سے دگنا سے زیادہ — PCOS کا شبہ'];
+      return [0, 'نارمل (FSH 10 سے کم)']; },
+    fsh_m: v=>{ const x = firstNum(v); if(x == null) return null; return x > 12 ? [1, 'FSH زیادہ — خصیہ سپرم کم بنا رہا ہے'] : x < 1.5 ? [1, 'FSH کم — دماغی غدود سے حکم کم'] : [0, 'نارمل (1.5–12)']; },
+    lh_m: v=>{ const x = firstNum(v); if(x == null) return null; return x > 9 || x < 1.5 ? [1, 'LH حد سے باہر (1.5–9)'] : [0, 'نارمل']; },
+    testo: v=>{ let x = firstNum(v); if(x == null) return null; if(/ng\s*\/\s*ml/i.test(v)) x = x * 100; else if(/nmol/i.test(v) || x < 50) x = x * 28.8; return x < 300 ? [1, 'ٹیسٹوسٹیرون کم (300 ng/dl سے کم)'] : [0, 'نارمل (300 ng/dl سے زیادہ)']; },
+    e2_m: v=>{ const x = firstNum(v); if(x == null) return null; return x > 40 ? [1, 'مرد میں Estradiol زیادہ (40 سے اوپر)'] : [0, 'نارمل']; },
+    sugar_f: v=>{ const a = numAfter(v, /a1c/), f = numAfter(v, /fbs|fasting|نہار/); if(a == null && f == null) return null; if((a != null && a >= 5.7) || (f != null && f >= 100)) return [1, (a != null && a >= 6.5) || (f != null && f >= 126) ? 'شوگر (ذیابیطس)' : 'شوگر کی سرحد (Prediabetes)']; return [0, 'نارمل']; },
+    cbc_f: v=>{ const h = numAfter(v, /h(a)?emoglobin|\bhb\b|ہیموگلوبن/); if(h == null) return null; return h < 12 ? [1, 'خون کی کمی (Hb 12 سے کم)'] : [0, 'Hb نارمل']; },
+    cbc_m: v=>{ const h = numAfter(v, /h(a)?emoglobin|\bhb\b|ہیموگلوبن/); if(h == null) return null; return h < 13 ? [1, 'خون کی کمی (Hb 13 سے کم)'] : [0, 'Hb نارمل']; },
+    vitd: v=>{ const x = firstNum(v); if(x == null) return null; return x < 20 ? [1, 'وٹامن ڈی کی کمی (20 سے کم)'] : x < 30 ? [1, 'وٹامن ڈی ناکافی (20–30)'] : [0, 'نارمل (30 سے زیادہ)']; },
+    insulin: v=>{ const i = numAfter(v, /insulin/), h = numAfter(v, /homa/); if(i == null && h == null) return null; return (h != null && h > 2.5) || (i != null && i > 25) ? [1, 'انسولین کی مزاحمت'] : [0, 'نارمل']; },
+    ohp17: v=>{ const x = firstNum(v); if(x == null) return null; return x > 2 ? [1, '17-OHP زیادہ — CAH کا شبہ'] : [0, 'نارمل']; },
+    rubella: v=>{ const x = firstNum(v); if(/negative|non.?reactive|منفی/i.test(v)) return [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ']; if(x == null) return null; return x < 10 ? [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ'] : [0, 'حفاظت موجود']; },
+    urine_f: v=>{ const p = /پس|pus/i.test(v) ? maxRange(String(v).split(/پس\s*سیلز|pus\s*cells?/i)[1]) : null; if(p == null) return null; return p > 5 ? [1, 'پیشاب میں پس سیلز زیادہ (5 سے اوپر)'] : null; },
+    urine_m: v=>{ const p = /پس|pus/i.test(v) ? maxRange(String(v).split(/پس\s*سیلز|pus\s*cells?/i)[1]) : null; if(p == null) return null; return p > 5 ? [1, 'پیشاب میں پس سیلز زیادہ (5 سے اوپر)'] : null; }
+  };
+  RULES.sugar_m = RULES.sugar_f;
+  function applyRule(id, r){
+    if(!r || r.manual || !RULES[id]) return r;
+    let out; try{ out = RULES[id](String(r.value || '')); }catch(e){ out = null; }
+    if(!out) return r;
+    const st = out[0] ? 'bad' : 'ok';
+    return Object.assign({}, r, { status: st, note: st === r.status && r.note && st === 'bad' ? r.note : out[1] });
   }
+  function progRule(r){ return applyRule('prog21', r); }
   const fitsT = (id, printed)=> !IDRE[id] || (IDRE[id].test(printed) && !(/^(urine_m|urine_f|semen|semen2)$/.test(id) && /culture|c\s*\/\s*s/i.test(printed)));
   const KEYMAP = { m:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_m'],[/urine|پیشاب/i,'urine_m'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_m'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_m'],[/prolactin|پرولیکٹن/i,'prl_m'],[/\btsh\b|thyroid stimulating/i,'tsh_m'],[/testosterone|ٹیسٹوسٹیرون/i,'testo'],[/\bfsh\b|follicle stimulating/i,'fsh_m'],[/\blh\b|luteini/i,'lh_m'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'sti_m'],[/semen|سیمن|sperm|سپرم/i,'semen'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_m']],
                    f:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_f'],[/urine|پیشاب/i,'urine_f'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_f'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_f'],[/prolactin|پرولیکٹن/i,'prl_f'],[/\btsh\b|thyroid stimulating/i,'tsh_f'],[/\bamh\b|m[uü]ll?erian|انڈوں کا ذخیرہ/i,'amh'],[/progesterone|پروجیسٹرون/i,'prog21'],[/vitamin\s*d|25.?oh|وٹامن ڈی/i,'vitd'],[/rubella|روبیلا/i,'rubella'],[/\bhsg\b|hysterosalping/i,'hsg'],[/vaginal swab|\bhvs\b/i,'hvs'],[/testosterone|dhea|ٹیسٹوسٹیرون/i,'androgen'],[/\bfsh\b|\blh\b|estradiol|\be2\b|follicle stimulating|luteini/i,'d2'],[/ultrasound|\btvs\b|الٹراساؤنڈ|sonograph/i,'tvs'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_f'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'chlamydia']] };
@@ -512,7 +543,7 @@
   // پرانے ریکارڈ سے: جو ٹیسٹ رپورٹ میں آ چکے مگر فہرست میں نشان نہیں لگا، ان پر ✓/✗ لگائیں
   function migrate(c){
     let changed = false;
-    if(c.f && c.f.tests && c.f.tests.prog21 && !c.f.tests.prog21.manual){ const n = progRule(c.f.tests.prog21); if(n.status !== c.f.tests.prog21.status){ c.f.tests.prog21 = n; changed = true; } }
+    ['m','f'].forEach(sd=>{ const T = (c[sd] && c[sd].tests) || {}; Object.keys(T).forEach(id=>{ const n = applyRule(id, T[id]); if(n !== T[id] && n.status !== T[id].status){ T[id] = n; changed = true; } }); });
     ['m','f'].forEach(s=>{
       const t = c[s].tests, ex = c[s].extra || {};
       Object.keys(ex).forEach(k=>{ const id = keyFor(s, k); if(id && !(t[id] && t[id].status) && ex[k].status){ t[id] = Object.assign({}, ex[k]); delete ex[k]; changed = true; } });
@@ -890,7 +921,7 @@
       if(!ALL[x.id] || ALL[x.id].side !== s) return;
       if(x.status !== 'ok' && x.status !== 'bad') return;
       c[s].tests[x.id] = { status: x.status, value: x.value || '', note: x.note || '', date: Date.now(), rep: repT };
-      if(x.id === 'prog21'){ c[s].tests.prog21 = progRule(c[s].tests.prog21); x.status = c[s].tests.prog21.status; x.note = c[s].tests.prog21.note; }
+      c[s].tests[x.id] = applyRule(x.id, c[s].tests[x.id]); x.status = c[s].tests[x.id].status; x.note = c[s].tests[x.id].note;
       const ln = ALL[x.id].name + (x.value ? ': ' + x.value : '') + (x.note ? ' — ' + x.note : '');
       lines.push((x.status === 'ok' ? '✓ ' : '✗ ') + ln); (x.status === 'ok' ? okL : badL).push(ln);
     });
