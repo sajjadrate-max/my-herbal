@@ -12,6 +12,7 @@
         ['ucs_m','Urine C/S (Culture & Sensitivity)','پیشاب کا کلچر — صرف اگر Urine Complete Examination خراب آئے','Urine Complete Examination میں پس سیلز زیادہ ہوں تو لازمی — کون سا جراثیم ہے اور کون سی اینٹی بائیوٹک اثر کرے گی'],
         ['cbc_m','CBC','خون کا مکمل ٹیسٹ','خون کی کمی یا جسم میں انفیکشن تو نہیں'],
         ['sugar_m','HbA1c / Blood Sugar','شوگر کا ٹیسٹ','شوگر سے کمزوری، انزال کی خرابی اور سپرم کمزور ہوتے ہیں'],
+        ['bg_m','Blood Group & Rh','بلڈ گروپ','بیوی کا Rh منفی (Negative) ہو اور شوہر کا مثبت تو حمل میں بیوی کو خاص ٹیکہ (Anti-D) لگتا ہے'],
       ]},
       { st:'مرحلہ 2 — ہارمون (اگر سیمن خراب ہو)', items:[
         ['semen2','Repeat Semen Analysis (2nd time)','وہی سیمن ٹیسٹ دوسری بار — صرف اگر پہلا خراب آیا','پہلی رپورٹ خراب ہو تو 2–3 ماہ بعد تصدیق — ایک سپرم کو بن کر تیار ہونے میں تقریباً 3 ماہ لگتے ہیں، اس لیے علاج یا بیماری کا اثر رپورٹ میں 3 ماہ بعد نظر آتا ہے'],
@@ -19,12 +20,14 @@
         ['lh_m','LH','ٹیسٹوسٹیرون بنانے کا حکم دینے والا ہارمون','FSH کے ساتھ دیکھا جاتا ہے کہ خرابی خصیے میں ہے یا دماغی غدود میں — خاص طور پر جب ٹیسٹوسٹیرون کم ہو'],
         ['testo','Total Testosterone','مردانہ ہارمون (صبح 8–10 بجے)','کم ہو تو کمزوری، خواہش کی کمی اور سپرم کم۔ نارمل تقریباً 300–1000 ng/dl۔ ⚠ کم ہو تب بھی بانجھ مرد کو ٹیسٹوسٹیرون خود نہ دیں — سپرم بننا رک جاتا ہے؛ ماہر hCG یا Clomiphene دیتا ہے'],
         ['prl_m','Prolactin','پرولیکٹن ہارمون (یہ مرد میں بھی ہوتا ہے)','جب ٹیسٹوسٹیرون کم ہو یا خواہش کم ہو — زیادہ ہو تو کمزوری اور سپرم کی کمی'],
-        ['tsh_m','TSH','تھائیرائیڈ کا ٹیسٹ','مردوں میں معمول کا ٹیسٹ نہیں — صرف تھائیرائیڈ کی علامات (تھکن، وزن کی تبدیلی، گردن میں سوجن) ہوں تو']
+        ['tsh_m','TSH','تھائیرائیڈ کا ٹیسٹ','مردوں میں معمول کا ٹیسٹ نہیں — صرف تھائیرائیڈ کی علامات (تھکن، وزن کی تبدیلی، گردن میں سوجن) ہوں تو'],
+        ['e2_m','Estradiol (E2)','زنانہ ہارمون (مرد میں) — صرف اگر ٹیسٹوسٹیرون خراب ہو','موٹاپا یا چھاتی بڑھنا — E2 زیادہ ہو تو ٹیسٹوسٹیرون اور سپرم کم ہوتے ہیں'],
       ]},
       { st:'مرحلہ 3 — وجہ کی تلاش', items:[
         ['us_scrotal','Scrotal Ultrasound / Doppler','خصیوں کا الٹراساؤنڈ / ڈوپلر','ویریکوسیل (خصیے کی رگوں کا پھولنا) — سپرم کی کمی کی عام وجہ؛ خصیے کا سائز اور رکاوٹ'],
         ['semen_cs','Semen Culture & Sensitivity','سیمن کلچر','سیمن میں پس سیلز زیادہ ہوں تو انفیکشن کا جراثیم معلوم کرنا'],
         ['peu','Post-Ejaculatory Urine','انزال کے بعد پیشاب کا ٹیسٹ','سیمن کی مقدار بہت کم ہو تو دیکھا جاتا ہے کہ مادہ پیچھے مثانے میں تو نہیں جا رہا'],
+        ['trus','Transrectal Ultrasound (TRUS)','غدود (پروسٹیٹ) اور منی کی نالیوں کا الٹراساؤنڈ — صرف اگر سیمن خراب ہو','سیمن کی مقدار بہت کم (1.4ml سے کم) یا سپرم صفر ہوں تو نالی بند تو نہیں'],
         ['sti_m','Chlamydia & Gonorrhea PCR (CTNG)','کلیمیڈیا، سوزاک، ٹرائیکوموناس کا ٹیسٹ (پیشاب سے) — صرف اگر بیوی میں مثبت آئے یا علامت ہو','بیوی کا ٹیسٹ منفی ہو اور مرد کو کوئی شکایت نہ ہو تو لازمی نہیں · بیوی میں مثبت ہو تو شوہر کا علاج ویسے بھی ساتھ کریں (ٹیسٹ ہو یا نہ ہو) · مرد میں جلن، عضو سے پانی/پیپ، یا سیمن/پیشاب میں پس سیلز زیادہ ہوں تو کروائیں'],
         ['asa','Anti-Sperm Antibodies (MAR test)','سپرم کے خلاف اینٹی باڈیز','سپرم آپس میں چپکے ہوں (agglutination) تو']
       ]},
@@ -32,7 +35,8 @@
         ['dfi','Sperm DNA Fragmentation (DFI)','سپرم کے DNA کی ٹوٹ پھوٹ','رپورٹ نارمل ہو پھر بھی حمل نہ ہو، یا بار بار حمل ضائع ہو'],
         ['karyo_m','Karyotype','کروموسوم کا ٹیسٹ','سپرم بالکل نہ ہوں (Azoospermia) یا 5 ملین/ml سے کم ہوں'],
         ['ymicro','Y-Chromosome Microdeletion','Y کروموسوم کا ٹیسٹ','Azoospermia یا سپرم 1 ملین/ml سے کم ہوں — سپرم بننے کا جینیاتی مسئلہ'],
-        ['viral_m','HBsAg, Anti-HCV, HIV','ہیپاٹائٹس بی، سی اور HIV','IUI / IVF / ICSI سے پہلے لازمی']
+        ['viral_m','HBsAg, Anti-HCV, HIV','ہیپاٹائٹس بی، سی اور HIV','IUI / IVF / ICSI سے پہلے لازمی'],
+        ['thal_m','Hb Electrophoresis','تھیلیسیمیا کا ٹیسٹ','اگر CBC میں MCV کم ہو یا خاندان میں تھیلیسیمیا ہو — میاں بیوی دونوں مائنر ہوں تو بچے کو میجر کا خطرہ']
       ]}
     ],
     f: [
@@ -46,7 +50,8 @@
         ['sugar_f','HbA1c / Blood Sugar','شوگر کا ٹیسٹ','شوگر اور انسولین کی مزاحمت PCOS کے ساتھ عام ہے'],
         ['urine_f','Urine Complete Examination','پیشاب کا ٹیسٹ (کچھ لیب Urine Complete Examination یا Urine D/R بھی لکھتی ہیں)','پہلے یہی ٹیسٹ؛ پس سیلز زیادہ آئیں تو Urine C/S لازمی — پیشاب کی نالی کا انفیکشن (پس سیلز) — حمل سے پہلے ختم ہونا ضروری'],
         ['ucs_f','Urine C/S (Culture & Sensitivity)','پیشاب کا کلچر — صرف اگر Urine Complete Examination خراب آئے','Urine Complete Examination میں پس سیلز زیادہ ہوں تو لازمی — کون سا جراثیم ہے اور کون سی اینٹی بائیوٹک اثر کرے گی'],
-        ['prog21','Day-21 Progesterone (Mid-luteal)','انڈا بننے کی تصدیق کا ٹیسٹ','صرف باقاعدہ ماہواری میں — ماہواری آنے سے 7 دن پہلے (28 دن کے سائیکل میں 21واں دن)؛ بے قاعدہ ہو تو اس کی جگہ فولیکل ٹریکنگ۔ 10 ng/ml سے زیادہ = انڈا بنا اور پھٹا (Ovulation)؛ کم = انڈا نہیں بن رہا']
+        ['prog21','Day-21 Progesterone (Mid-luteal)','انڈا بننے کی تصدیق کا ٹیسٹ','صرف باقاعدہ ماہواری میں — ماہواری آنے سے 7 دن پہلے (28 دن کے سائیکل میں 21واں دن)؛ بے قاعدہ ہو تو اس کی جگہ فولیکل ٹریکنگ۔ 10 ng/ml سے زیادہ = انڈا بنا اور پھٹا (Ovulation)؛ کم = انڈا نہیں بن رہا'],
+        ['bg_f','Blood Group & Rh','بلڈ گروپ','Rh منفی (Negative) ہو تو حمل میں خاص ٹیکہ (Anti-D) لگتا ہے — پہلے سے معلوم ہونا ضروری'],
       ]},
       { st:'مرحلہ 2 — نالیاں اور انفیکشن (ضروری — چاہے پہلا مرحلہ ٹھیک ہو)', always:true, items:[
         ['chlamydia','Chlamydia & Gonorrhea PCR (CTNG)','کلیمیڈیا، سوزاک، ٹرائیکوموناس کا ٹیسٹ (پیشاب سے)','کلیمیڈیا، سوزاک اور ٹرائیکوموناس — جنسی انفیکشن جو اکثر بغیر علامت ہوتے ہیں اور نالیاں بند کرتے ہیں؛ Urine Complete Examination سے نہیں پکڑے جاتے · ایک میں بھی مثبت ہو تو میاں بیوی دونوں کا علاج ساتھ · HSG سے پہلے لازمی'],
@@ -57,13 +62,21 @@
       { st:'مرحلہ 3 — اگر انڈا نہ بنے / PCOS', items:[
         ['follicle','Follicular Tracking','انڈے کی نشوونما کا الٹراساؤنڈ','ماہواری کے 10ویں دن سے — انڈا 18–24mm بن کر پھٹتا ہے یا نہیں'],
         ['androgen','Testosterone / DHEA-S','مردانہ ہارمون (عورت میں)','چہرے پر بال، دانے، بے قاعدہ ماہواری — PCOS کی تصدیق'],
-        ['vitd','Vitamin D','وٹامن ڈی','کمی سے انڈے کی کوالٹی اور حمل ٹھہرنے پر اثر']
+        ['vitd','Vitamin D','وٹامن ڈی','کمی سے انڈے کی کوالٹی اور حمل ٹھہرنے پر اثر'],
+        ['insulin','Fasting Insulin / HOMA-IR','انسولین کا ٹیسٹ (نہار منہ) — PCOS میں','PCOS یا موٹاپے میں انسولین کی مزاحمت — ہو تو Metformin مفید'],
+        ['lipid','Lipid Profile','کولیسٹرول کا ٹیسٹ (نہار منہ) — PCOS یا موٹاپے میں','PCOS میں چکنائی (Triglycerides) اکثر زیادہ ہوتی ہے'],
+        ['ohp17','17-OH Progesterone','غدود کا ٹیسٹ — صرف اگر مردانہ ہارمون زیادہ ہو','PCOS جیسی ایک اور بیماری (CAH) کو الگ کرنا'],
+        ['ft4','Free T4 + Anti-TPO','تھائیرائیڈ کا مزید ٹیسٹ — صرف اگر TSH خراب ہو','تھائیرائیڈ کی خرابی کس قسم کی ہے؛ Anti-TPO مثبت ہو تو حمل ضائع ہونے کا خطرہ']
       ]},
       { st:'مرحلہ 4 — ماہر کے ٹیسٹ', items:[
         ['sis','Saline Sonography / 3D Ultrasound','بچہ دانی کا خاص الٹراساؤنڈ','بچہ دانی کے اندر پولیپ، پردہ (Septum) یا چپکاؤ'],
         ['hysteroscopy','Hysteroscopy','بچہ دانی کے اندر کیمرے سے معائنہ','اندر کی رکاوٹ دیکھنا اور اسی وقت ٹھیک کرنا'],
         ['laparoscopy','Laparoscopy','پیٹ میں کیمرے سے معائنہ','اینڈومیٹریوسس، نالیوں کی رکاوٹ اور چپکاؤ'],
-        ['viral_f','HBsAg, Anti-HCV, HIV','ہیپاٹائٹس بی، سی اور HIV','IUI / IVF / ICSI اور حمل سے پہلے لازمی']
+        ['viral_f','HBsAg, Anti-HCV, HIV','ہیپاٹائٹس بی، سی اور HIV','IUI / IVF / ICSI اور حمل سے پہلے لازمی'],
+        ['thal_f','Hb Electrophoresis','تھیلیسیمیا کا ٹیسٹ','اگر CBC میں MCV کم ہو یا خاندان میں تھیلیسیمیا ہو — میاں بیوی دونوں مائنر ہوں تو بچے کو میجر کا خطرہ'],
+        ['apla','Antiphospholipid Antibodies (Lupus Anticoagulant, aCL)','خون جمنے کی خرابی کا ٹیسٹ — صرف اگر 2 یا زیادہ بار حمل ضائع ہوا ہو','بار بار حمل ضائع ہونے کی ایک قابلِ علاج وجہ'],
+        ['karyo_f','Karyotype','کروموسوم کا ٹیسٹ — صرف اگر بار بار حمل ضائع ہو یا 40 سے پہلے ماہواری بند','میاں بیوی دونوں کا — جینیاتی وجہ'],
+        ['pap','Pap Smear','بچہ دانی کے منہ کا ٹیسٹ (21 سال سے اوپر)','کینسر سے پہلے کی تبدیلی — ہر 3 سال؛ IVF سے پہلے بھی']
       ]}
     ]
   };
@@ -181,6 +194,19 @@
   // ---------- ہر ٹیسٹ کی تفصیل: کس چیز سے، کب، کہاں، تیاری ----------
   const LAB = 'کسی بھی معتبر (کمپیوٹرائزڈ) لیبارٹری سے';
   const INFO = {
+    bg_m:      ['🩸 خون (انگلی یا رگ سے)', 'کسی بھی وقت', LAB, 'کوئی تیاری نہیں — زندگی میں ایک بار کافی'],
+    bg_f:      ['🩸 خون (انگلی یا رگ سے)', 'کسی بھی وقت', LAB, 'کوئی تیاری نہیں — زندگی میں ایک بار کافی'],
+    e2_m:      ['🩸 خون', 'صبح', LAB, 'ٹیسٹوسٹیرون کے ساتھ ایک ہی سوئی'],
+    trus:      ['🩺 الٹراساؤنڈ (پاخانے کے راستے سے)', 'کسی بھی دن', 'یورولوجسٹ / ریڈیالوجسٹ', 'ڈاکٹر کی ہدایت کے مطابق'],
+    thal_m:    ['🩸 خون', 'کسی بھی وقت', LAB, 'کوئی تیاری نہیں — زندگی میں ایک بار'],
+    thal_f:    ['🩸 خون', 'کسی بھی وقت (آئرن کی کمی ہو تو پہلے پوری کریں)', LAB, 'کوئی تیاری نہیں — زندگی میں ایک بار'],
+    insulin:   ['🩸 خون', 'صبح نہار منہ (8–12 گھنٹے بھوکا)', LAB, 'شوگر (FBS) کے ساتھ ایک ہی سوئی — HOMA-IR دونوں سے نکلتا ہے'],
+    lipid:     ['🩸 خون', 'صبح نہار منہ (10–12 گھنٹے بھوکا)', LAB, 'رات کو چکنائی والا کھانا نہ کھائیں'],
+    ohp17:     ['🩸 خون', 'صبح، ماہواری کے دن 2–5', LAB, 'کوئی خاص تیاری نہیں'],
+    ft4:       ['🩸 خون', 'کسی بھی وقت', LAB, 'تھائیرائیڈ کی گولی ٹیسٹ کے بعد کھائیں'],
+    apla:      ['🩸 خون (دو بار، 12 ہفتے کے فرق سے)', 'حمل کے بغیر وقت میں', 'بڑی لیبارٹری', 'خون پتلا کرنے والی دوا کا ڈاکٹر کو بتائیں'],
+    karyo_f:   ['🩸 خون', 'کسی بھی وقت', 'بڑی لیبارٹری (جینیاتی)', 'رپورٹ 2–4 ہفتے'],
+    pap:       ['🩺 بچہ دانی کے منہ سے نمونہ (لیڈی ڈاکٹر لیتی ہیں)', 'ماہواری ختم ہونے کے 5–10 دن بعد', 'گائنی کلینک', '2 دن پہلے سے ہمبستری اور اندرونی دوا نہیں'],
     semen:     ['🧪 مادہ منویہ (سیمن) — لیب کے صاف ڈبے میں ہاتھ سے نکال کر', '2 سے 5 دن پرہیز کے بعد؛ نمونہ 1 گھنٹے کے اندر لیب پہنچے (بہتر لیب ہی میں دیں)', LAB + ' — Andrology / Semen lab', 'پرہیز کے دن پورے کریں؛ کنڈوم یا تیل/کریم استعمال نہ کریں؛ بخار کے بعد 3 ماہ رک کر'],
     urine_m:   ['🧪 پیشاب', 'صبح کا پہلا پیشاب بہترین، مگر لازمی نہیں — دن کا کوئی بھی تازہ پیشاب چل جاتا ہے', LAB, 'پہلے جگہ پانی سے دھو لیں · شروع کا تھوڑا پیشاب نیچے گرا دیں، درمیان والا صاف ڈبے میں (Midstream) · نمونہ 1 گھنٹے کے اندر لیب پہنچے'],
     cbc_m:     ['🩸 خون (بازو کی رگ سے) — اس میں شوگر شامل نہیں، شوگر الگ ٹیسٹ ہے', 'کسی بھی وقت — شوگر کے ساتھ ایک ہی سوئی/نمونے سے', LAB, 'کوئی خاص تیاری نہیں'],
@@ -226,6 +252,12 @@
   // ---------- نارمل حد (بالغ؛ لیب کے طریقے سے تھوڑا فرق ہو سکتا ہے — رپورٹ پر لکھی حد کو ترجیح) ----------
   const SEMEN_N = 'مقدار 1.4 ml یا زیادہ · تعداد 16 ملین/ml یا زیادہ · کل سپرم 39 ملین+ · کل حرکت 42٪+ · آگے بڑھنے والی حرکت 30٪+ · صحیح بناوٹ 4٪+ · زندہ 54٪+ · pH 7.2+ · پس سیلز 1 ملین/ml سے کم (WHO 2021)';
   const NORMAL = {
+    bg_m: 'کوئی بھی گروپ نارمل — صرف Rh (+/−) دیکھنا ضروری', bg_f: 'کوئی بھی گروپ نارمل — Rh منفی ہو تو حمل میں Anti-D ٹیکہ',
+    e2_m: '10–40 pg/ml', trus: 'نالیاں کھلی، کوئی سسٹ یا رکاوٹ نہیں',
+    thal_m: 'HbA2 3.5٪ سے کم (زیادہ = تھیلیسیمیا مائنر)', thal_f: 'HbA2 3.5٪ سے کم (زیادہ = تھیلیسیمیا مائنر)',
+    insulin: 'نہار منہ انسولین 25 سے کم · HOMA-IR 2.5 سے کم', lipid: 'Cholesterol 200 سے کم · Triglycerides 150 سے کم · LDL 130 سے کم · HDL 50 سے زیادہ',
+    ohp17: '2 ng/ml سے کم (10 سے زیادہ = CAH)', ft4: 'Free T4 0.8–1.8 ng/dl · Anti-TPO منفی (35 سے کم)',
+    apla: 'سب منفی (Negative)', karyo_f: '46,XX (نارمل)', pap: 'NILM (کوئی خرابی نہیں)',
     semen: SEMEN_N, semen2: SEMEN_N,
     ucs_m: 'No growth (کوئی جراثیم نہیں) — جراثیم اُگے تو S (Sensitive) والی اینٹی بائیوٹک',
     ucs_f: 'No growth (کوئی جراثیم نہیں) — جراثیم اُگے تو S (Sensitive) والی اینٹی بائیوٹک',
@@ -269,6 +301,8 @@
   };
   // ---------- لیبارٹری کو بتانے / پرچی پر لکھوانے والا نام ----------
   const LABNAME = {
+    bg_m:'Blood Group & Rh', bg_f:'Blood Group & Rh', e2_m:'Estradiol (E2)', trus:'TRUS (Transrectal Ultrasound)', thal_m:'Hb Electrophoresis', thal_f:'Hb Electrophoresis',
+    insulin:'Fasting Insulin + Blood Sugar Fasting (HOMA-IR)', lipid:'Lipid Profile', ohp17:'17-OH Progesterone', ft4:'Free T4 + Anti-TPO', apla:'Lupus Anticoagulant + Anticardiolipin (aCL)', karyo_f:'Karyotyping (Chromosome Analysis)', pap:'Pap Smear',
     semen:'Semen Analysis', semen2:'Semen Analysis', urine_m:'Urine Complete Examination', urine_f:'Urine Complete Examination', ucs_m:'Urine Culture (Urine C/S)', ucs_f:'Urine Culture (Urine C/S)',
     cbc_m:'CBC', cbc_f:'CBC', sugar_m:'HbA1c + Blood Sugar Fasting', sugar_f:'HbA1c + Blood Sugar Fasting',
     fsh_m:'FSH', lh_m:'LH', testo:'Testosterone', prl_m:'Prolactin', tsh_m:'TSH',
@@ -445,6 +479,9 @@
   // رپورٹ میں فہرست سے باہر کے نام سے آیا ٹیسٹ ← فہرست کا ٹیسٹ (مثلاً "Urine Pus Cells" ← Urine Complete Examination)
   // ہر ٹیسٹ کے لیے رپورٹ پر چھپنے والے نام — انہی سے پکا کہ نتیجہ صحیح خانے میں جائے
   const IDRE = {
+    bg_m:/blood\s*group|abo|\brh\b/i, bg_f:/blood\s*group|abo|\brh\b/i, e2_m:/estradiol|oestradiol|\be2\b/i, trus:/trus|transrectal|prostat|seminal\s*vesic/i,
+    thal_m:/electrophoresis|hba2|thalass/i, thal_f:/electrophoresis|hba2|thalass/i, insulin:/insulin|homa/i, lipid:/lipid|cholesterol|triglycer|\bldl\b|\bhdl\b/i,
+    ohp17:/17.?oh|hydroxyprogest/i, ft4:/free\s*t4|\bft4\b|thyroxine|anti.?tpo|peroxidase/i, apla:/lupus|anticoagulant|cardiolipin|\bacl\b|phospholipid|b2.?gp/i, karyo_f:/karyo|chromosom/i, pap:/pap|cervical\s*cytolog|liquid.?based/i,
     semen:/semen|seminal|sperm/i, semen2:/semen|seminal|sperm/i, semen_cs:/semen.*(culture|c\s*\/\s*s)|seminal.*culture/i,
     urine_m:/urine|urinalysis|پیشاب/i, urine_f:/urine|urinalysis|پیشاب/i, ucs_m:/urine.*(culture|c\s*\/\s*s)/i, ucs_f:/urine.*(culture|c\s*\/\s*s)/i,
     cbc_m:/\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram/i, cbc_f:/\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram/i,
@@ -454,7 +491,7 @@
     asa:/anti.?sperm|\bmar\b|antibod/i, dfi:/dna\s*frag|\bdfi\b/i, karyo_m:/karyo|chromosom/i, ymicro:/micro.?deletion|\bazf\b|y.?chrom/i,
     viral_m:/hbs|hcv|hiv|hepatitis/i, viral_f:/hbs|hcv|hiv|hepatitis/i,
     tvs:/ultra|sono|\btvs\b|pelvi|uterus|ovar|\bafc\b|scan|endometri/i, d2:/\bfsh\b|\blh\b|estradiol|oestradiol|\be2\b/i,
-    amh:/\bamh\b|m(u|ü)llerian/i, prog21:/progesterone/i, hvs:/\bhvs\b|vaginal|swab|endocerv/i,
+    amh:/\bamh\b|m(u|ü)llerian/i, prog21:/^(?!.*17.?oh)(?!.*hydroxy).*progesterone/i, hvs:/\bhvs\b|vaginal|swab|endocerv/i,
     chlamydia:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i, sti_m:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i,
     hsg:/\bhsg\b|hystero.?salp|tub(e|al)/i, rubella:/rubella/i, follicle:/follic|tracking|ovulation\s*scan/i,
     androgen:/testosterone|dhea/i, vitd:/vitamin\s*d|25.?oh|calcifer/i, sis:/saline|\bsis\b|sono.?hyst/i, hysteroscopy:/hysteroscop/i, laparoscopy:/laparoscop/i
@@ -497,7 +534,7 @@
   };
   // اگلا ٹیسٹ: AI نے جو کہا وہ، ورنہ پہلے مرحلے کا جو ٹیسٹ ابھی نہیں ہوا
   // "دوبارہ سیمن" صرف تب دکھے جب پہلا سیمن خراب آیا ہو (ٹھیک ہو تو دوبارہ کی ضرورت نہیں)
-  const DEP = { semen2:'semen', ucs_m:'urine_m', ucs_f:'urine_f' };
+  const DEP = { semen2:'semen', ucs_m:'urine_m', ucs_f:'urine_f', e2_m:'testo', trus:'semen', ohp17:'androgen', ft4:'tsh_f' };
   function hiddenT(t, id){
     if(id === 'sti_m'){ if(t[id] && t[id].status) return false; const f = (CUR && CUR.f && CUR.f.tests) || {}; const bad = k=> t[k] && t[k].status === 'bad';
       return !((f.chlamydia && f.chlamydia.status === 'bad') || bad('semen') || bad('urine_m') || bad('semen_cs')); }
@@ -541,7 +578,7 @@
       semen:'سپرم کم / کمزور', semen2:'سپرم کم / کمزور', semen_cs:'سیمن میں انفیکشن (پس)',
       sugar_f:'شوگر', sugar_m:'شوگر', cbc_f:'خون کی کمی', cbc_m:'خون کی کمی', vitd:'وٹامن ڈی کی کمی',
       testo:'ٹیسٹوسٹیرون کم', androgen:'PCOS — مردانہ ہارمون زیادہ (انڈا نہ بننا)',
-      hvs:'ویجائنل انفیکشن / لیکوریا', amh:'AMH کم (انڈوں کا ذخیرہ کم)', hsg:'نالیاں بند (HSG خراب)'
+      hvs:'ویجائنل انفیکشن / لیکوریا', insulin:'انسولین کی مزاحمت (PCOS)', lipid:'کولیسٹرول / چکنائی زیادہ', ft4:'TSH زیادہ (تھائیرائیڈ کم)', thal_f:'تھیلیسیمیا مائنر', thal_m:'تھیلیسیمیا مائنر', e2_m:'ایسٹراڈیول زیادہ (مرد)', amh:'AMH کم (انڈوں کا ذخیرہ کم)', hsg:'نالیاں بند (HSG خراب)'
     };
     const tsh = d=> /^tsh/.test(d.key) && /کم|low|<\s*0\.[0-3]/i.test(d.r.value || '') && !/زیادہ|high/i.test(d.r.value || '') ? 'تھائیرائیڈ زیادہ (TSH کم)' : null;
     const sti = d=> /^(chlamydia|sti_m)$/.test(d.key) ? (/gonorr|سوزاک|NG\s*(det|pos)/i.test((d.r.value || '') + (d.r.note || '')) ? (/chlamyd|کلیمیڈیا|CT\s*(det|pos)/i.test((d.r.value || '') + (d.r.note || '')) ? 'کلیمیڈیا اور سوزاک' : 'سوزاک') : 'کلیمیڈیا') : null;
