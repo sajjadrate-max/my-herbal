@@ -522,6 +522,10 @@
     cbc_m: v=>{ const h = numAfter(v, /h(a)?emoglobin|\bhb\b|ہیموگلوبن/); if(h == null) return null; return h < 13 ? [1, 'خون کی کمی (Hb 13 سے کم)'] : [0, 'Hb نارمل']; },
     vitd: v=>{ const x = firstNum(v); if(x == null) return null; return x < 20 ? [1, 'وٹامن ڈی کی کمی (20 سے کم)'] : x < 30 ? [1, 'وٹامن ڈی ناکافی (20–30)'] : [0, 'نارمل (30 سے زیادہ)']; },
     insulin: v=>{ const i = numAfter(v, /insulin/), h = numAfter(v, /homa/); if(i == null && h == null) return null; return (h != null && h > 2.5) || (i != null && i > 25) ? [1, 'انسولین کی مزاحمت'] : [0, 'نارمل']; },
+    androgen: v=>{ const d = numAfter(v, /dhea/), t0 = numAfter(v, /testosterone/); if(d == null && t0 == null) return null;
+      let t = t0; if(t != null && t > 5) t = t / 100; // ng/dl → ng/ml
+      const hi = []; if(d != null && d > 350) hi.push('DHEA-S زیادہ (' + d + ')'); if(t != null && t > 0.8) hi.push('Testosterone زیادہ (' + t0 + ')');
+      return hi.length ? [1, hi.join('، ') + ' — مردانہ ہارمون زیادہ، PCOS کا شبہ'] : [0, 'نارمل — مردانہ ہارمون ٹھیک']; },
     ohp17: v=>{ const x = firstNum(v); if(x == null) return null; return x > 2 ? [1, '17-OHP زیادہ — CAH کا شبہ'] : [0, 'نارمل']; },
     rubella: v=>{ const x = firstNum(v); if(/negative|non.?reactive|منفی/i.test(v)) return [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ']; if(x == null) return null; return x < 10 ? [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ'] : [0, 'حفاظت موجود']; },
     urine_f: v=>{ const p = /پس|pus/i.test(v) ? maxRange(String(v).split(/پس\s*سیلز|pus\s*cells?/i)[1]) : null; if(p == null) return null; return p > 5 ? [1, 'پیشاب میں پس سیلز زیادہ (5 سے اوپر)'] : null; },
