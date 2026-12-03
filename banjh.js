@@ -829,6 +829,9 @@
     d.other = d.other || [];
     d.results = (d.results || []).filter(x=>{
       const pr = String(x.printed || '').trim();
+      // پرانا نتیجہ ہی دہرایا گیا (اس رپورٹ میں نہیں چھپا) — نظر انداز
+      const old0 = c[s].tests[x.id];
+      if(old0 && old0.status && old0.status === x.status && String(old0.value || '').trim() === String(x.value || '').trim() && (!pr || !fitsT(x.id, pr))) return false;
       if(!pr || !ALL[x.id] || fitsT(x.id, pr)) return true;
       const ok2 = Object.keys(ALL).find(k=> ALL[k].side === s && fitsT(k, pr) && IDRE[k]);
       if(ok2){ moved.push(pr + ' → ' + ALL[ok2].en); x.id = ok2; return true; }
