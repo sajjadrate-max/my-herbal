@@ -496,6 +496,15 @@
     hsg:/\bhsg\b|hystero.?salp|tub(e|al)/i, rubella:/rubella/i, follicle:/follic|tracking|ovulation\s*scan/i,
     androgen:/testosterone|dhea/i, vitd:/vitamin\s*d|25.?oh|calcifer/i, sis:/saline|\bsis\b|sono.?hyst/i, hysteroscopy:/hysteroscop/i, laparoscopy:/laparoscop/i
   };
+  // Day-21 Progesterone: لیب کی حد (1.2–15.9) نہیں — بانجھ پن کا معیار: 10 سے کم = خراب
+  function progRule(r){
+    if(!r) return r;
+    const m = String(r.value || '').replace(',', '.').match(/(\d+(\.\d+)?)/); if(!m) return r;
+    const v = parseFloat(m[1]); if(isNaN(v)) return r;
+    if(v < 3) return Object.assign({}, r, { status:'bad', note:'3 سے کم — انڈا نہیں بنا (Ovulation نہیں ہوئی)' });
+    if(v < 10) return Object.assign({}, r, { status:'bad', note:'3–10 کے درمیان — انڈا بنا مگر کمزور (10 سے زیادہ ہونا چاہیے)' });
+    return Object.assign({}, r, { status:'ok', note: r.note && r.status === 'ok' ? r.note : '10 سے زیادہ — انڈا ٹھیک بنا' });
+  }
   const fitsT = (id, printed)=> !IDRE[id] || (IDRE[id].test(printed) && !(/^(urine_m|urine_f|semen|semen2)$/.test(id) && /culture|c\s*\/\s*s/i.test(printed)));
   const KEYMAP = { m:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_m'],[/urine|پیشاب/i,'urine_m'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_m'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_m'],[/prolactin|پرولیکٹن/i,'prl_m'],[/\btsh\b|thyroid stimulating/i,'tsh_m'],[/testosterone|ٹیسٹوسٹیرون/i,'testo'],[/\bfsh\b|follicle stimulating/i,'fsh_m'],[/\blh\b|luteini/i,'lh_m'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'sti_m'],[/semen|سیمن|sperm|سپرم/i,'semen'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_m']],
                    f:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_f'],[/urine|پیشاب/i,'urine_f'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_f'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_f'],[/prolactin|پرولیکٹن/i,'prl_f'],[/\btsh\b|thyroid stimulating/i,'tsh_f'],[/\bamh\b|m[uü]ll?erian|انڈوں کا ذخیرہ/i,'amh'],[/progesterone|پروجیسٹرون/i,'prog21'],[/vitamin\s*d|25.?oh|وٹامن ڈی/i,'vitd'],[/rubella|روبیلا/i,'rubella'],[/\bhsg\b|hysterosalping/i,'hsg'],[/vaginal swab|\bhvs\b/i,'hvs'],[/testosterone|dhea|ٹیسٹوسٹیرون/i,'androgen'],[/\bfsh\b|\blh\b|estradiol|\be2\b|follicle stimulating|luteini/i,'d2'],[/ultrasound|\btvs\b|الٹراساؤنڈ|sonograph/i,'tvs'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_f'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'chlamydia']] };
@@ -503,6 +512,7 @@
   // پرانے ریکارڈ سے: جو ٹیسٹ رپورٹ میں آ چکے مگر فہرست میں نشان نہیں لگا، ان پر ✓/✗ لگائیں
   function migrate(c){
     let changed = false;
+    if(c.f && c.f.tests && c.f.tests.prog21 && !c.f.tests.prog21.manual){ const n = progRule(c.f.tests.prog21); if(n.status !== c.f.tests.prog21.status){ c.f.tests.prog21 = n; changed = true; } }
     ['m','f'].forEach(s=>{
       const t = c[s].tests, ex = c[s].extra || {};
       Object.keys(ex).forEach(k=>{ const id = keyFor(s, k); if(id && !(t[id] && t[id].status) && ex[k].status){ t[id] = Object.assign({}, ex[k]); delete ex[k]; changed = true; } });
@@ -880,6 +890,7 @@
       if(!ALL[x.id] || ALL[x.id].side !== s) return;
       if(x.status !== 'ok' && x.status !== 'bad') return;
       c[s].tests[x.id] = { status: x.status, value: x.value || '', note: x.note || '', date: Date.now(), rep: repT };
+      if(x.id === 'prog21'){ c[s].tests.prog21 = progRule(c[s].tests.prog21); x.status = c[s].tests.prog21.status; x.note = c[s].tests.prog21.note; }
       const ln = ALL[x.id].name + (x.value ? ': ' + x.value : '') + (x.note ? ' — ' + x.note : '');
       lines.push((x.status === 'ok' ? '✓ ' : '✗ ') + ln); (x.status === 'ok' ? okL : badL).push(ln);
     });
