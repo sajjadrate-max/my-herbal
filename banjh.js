@@ -312,9 +312,22 @@
     });
     return dbp;
   }
-  async function all(){ const d = await db(); return new Promise((ok, no)=>{ const q = d.transaction('cases').objectStore('cases').getAll(); q.onsuccess = ()=> ok(q.result || []); q.onerror = ()=> no(q.error); }); }
-  async function put(c){ c.updated = Date.now(); setTimeout(()=> cloudSoon(), 0); const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').put(c); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
-  async function del(id){ const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').delete(id); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
+  // دوسری کاپی (تصویروں کے بغیر) — اگر فون کا اصل ریکارڈ خالی ملے تو خود واپس
+  const MIR = 'banjhMirror';
+  let mirT = null;
+  function mirrorSoon(){ clearTimeout(mirT); mirT = setTimeout(async ()=>{ try{ const cs = await all0(); localStorage.setItem(MIR, JSON.stringify(cs.map(c=> Object.assign({}, c, { log: (c.log || []).map(e=> Object.assign({}, e, { imgs: [], img: undefined })) })))); }catch(e){} }, 1500); }
+  let mirChecked = false;
+  async function all(){
+    const cs = await all0();
+    if(!mirChecked){ mirChecked = true;
+      try{ const m = JSON.parse(localStorage.getItem(MIR) || '[]'); const miss = m.filter(c=> c && c.id && !cs.some(x=> x.id === c.id));
+        if(miss.length && !cs.length){ const d = await db(); await new Promise(ok=>{ const t = d.transaction('cases', 'readwrite'); miss.forEach(c=> t.objectStore('cases').put(c)); t.oncomplete = ok; t.onerror = ok; }); return all0(); } }catch(e){}
+    }
+    return cs;
+  }
+  async function all0(){ const d = await db(); return new Promise((ok, no)=>{ const q = d.transaction('cases').objectStore('cases').getAll(); q.onsuccess = ()=> ok(q.result || []); q.onerror = ()=> no(q.error); }); }
+  async function put(c){ c.updated = Date.now(); setTimeout(()=>{ cloudSoon(); mirrorSoon(); }, 0); const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').put(c); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
+  async function del(id){ setTimeout(()=>{ mirrorSoon(); cloudSoon(); }, 300); const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').delete(id); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
   async function get(id){ return (await all()).find(c=> c.id === id); }
 
   let CUR = null, TAB = 'm';
@@ -356,7 +369,7 @@
   function paintCloud(){
     const el = document.getElementById('bjCloudSt'); if(!el) return;
     const pin = localStorage.getItem(BK_PIN), at = +localStorage.getItem(BK_AT) || 0, er = localStorage.getItem(BK_ERR);
-    el.innerHTML = !pin ? 'ابھی بند ہے — نیچے اپنا PIN لکھ کر چالو کریں' : (er ? `<span style="color:#e0524f;">⚠ ${esc(er)}</span>` : (at ? `✅ چالو — آخری بیک اپ: ${new Date(at).toLocaleString('en-GB')}` : '⏳ چالو — پہلا بیک اپ ہو رہا ہے'));
+    el.innerHTML = !pin ? '<span style="color:#e0524f; font-weight:700;">⚠ ابھی بند ہے — نیچے اپنا PIN لکھ کر چالو کریں</span>' : (er ? `<span style="color:#e0524f;">⚠ ${esc(er)}</span>` : (at ? `✅ چالو — آخری بیک اپ: ${new Date(at).toLocaleString('en-GB')}` : '⏳ چالو — پہلا بیک اپ ہو رہا ہے'));
   }
   window.banjhCloudOn = async ()=>{
     const v = (document.getElementById('bjPin').value || '').trim();
