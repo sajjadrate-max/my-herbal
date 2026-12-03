@@ -456,6 +456,7 @@
         const p = logParse(e);
         [['ok', p.ok], ['bad', p.bad]].forEach(([st, arr])=> arr.forEach(line=>{
           const id = keyFor(s, line); if(!id || (t[id] && t[id].status)) return;
+          const cl = (c[s].cleared || {})[id]; if(cl && (e.t || 0) <= cl) return; // صارف نے ڈیلیٹ کیا — دوبارہ خود نہ لگے
           const m = line.match(/^[^:]*:\s*(.*?)(?:\s+—\s+(.*))?$/);
           t[id] = { status: st, value: m ? m[1] : '', note: m && m[2] ? m[2] : '', date: e.t }; changed = true;
         }));
@@ -509,7 +510,7 @@
       const ok = d.r.status === 'ok';
       const head = ALL[d.key] ? labLine(d.key) + (d.r.status === 'bad' ? followLine(d.key) : '') : '';
       const detail = `${d.r.status === 'bad' ? followWhy(d.key) : ''}
-        ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) + `<label class="bj-tup" onclick="event.stopPropagation()">📷 نئی رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${d.key}')"></label>` : ''}`;
+        ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) + `<label class="bj-tup" onclick="event.stopPropagation()">📷 نئی رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${d.key}')"></label> <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelResult('${s}','${d.key}')">🗑 نتیجہ ڈیلیٹ کریں</button>` : ''}`;
       return `<div class="bj-done ${d.r.status}" onclick="${d.tap}"><span class="bj-big ${d.r.status}">${ok ? '✓' : '✗'}</span><span class="bj-no ${d.r.status}">${i + 1}</span><span class="bj-pill ${d.r.status}">${ok ? '✓ صحیح' : '✗ خراب'}</span>
         <div class="bj-tb">${d.r.manual ? `<div><span class="bj-man">✋ آپ نے خود ٹک کیا</span>${ALL[d.key] ? ` <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhUndo('${s}','${d.key}')">↩ ٹک واپس لیں</button>` : ''}</div>` : ''}<b class="bj-en" dir="ltr">${esc(d.en)}</b>${d.ur ? ` <span class="bj-ur">— ${esc(d.ur)}</span>` : ''}
         ${ok ? `<details class="bj-tdet bj-okdet" onclick="event.stopPropagation()"><summary>تفصیل دیکھیں — ویلیو، رپورٹ، لیب نام</summary><div class="bj-okin">${head}${detail}</div></details>` : head + moreBox(detail, 'ویلیو، رپورٹ اور تفصیل دیکھیں')}</div></div>`;
@@ -625,7 +626,7 @@
     const list = reportsFor(c, s, id); if(!list.length) return '';
     const n = list.reduce((a, e)=> a + e.imgs.length, 0);
     return `<details class="bj-tdet bj-rdet" onclick="event.stopPropagation()"><summary>📄 بھیجی گئی رپورٹ دیکھیں (${n})</summary>
-      ${list.map(e=> `<div class="bj-rd">📅 ${new Date(e.t).toLocaleString('en-GB')}</div><div class="bj-imgs">${e.imgs.map(u=> `<img src="${u}" alt="رپورٹ" class="bj-thumb" onclick="event.stopPropagation(); banjhView(this.src)">`).join('')}</div>`).join('')}
+      ${list.map(e=> `<div class="bj-rd">📅 ${new Date(e.t).toLocaleString('en-GB')} <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelRep('${s}', ${+e.t})">🗑 یہ رپورٹ ڈیلیٹ کریں</button></div><div class="bj-imgs">${e.imgs.map(u=> `<img src="${u}" alt="رپورٹ" class="bj-thumb" onclick="event.stopPropagation(); banjhView(this.src)">`).join('')}</div>`).join('')}
       <div class="bj-hint" style="padding:0 10px 8px;">تصویر پر ٹیپ کریں — پورا صفحہ کھل جائے گا</div></details>`;
   }
   function logParse(e){
@@ -703,9 +704,27 @@
     await put(c); render();
   };
   // غلطی سے لگا ٹک واپس: ٹیسٹ دوبارہ "باقی" میں
+  // بھیجی گئی رپورٹ ڈیلیٹ: رپورٹ اور اسی سے لگے سب ✓/✗ ہٹ جائیں — ٹیسٹ دوبارہ "باقی" میں، علاج خود بدل جائے
+  window.banjhDelRep = async (s, t)=>{
+    const c = CUR; if(!c) return;
+    const hit = Object.keys(c[s].tests || {}).filter(k=> c[s].tests[k] && c[s].tests[k].rep === t);
+    const names = hit.map(k=> ALL[k] ? ALL[k].en : k);
+    if(!confirm('یہ رپورٹ ڈیلیٹ کریں؟' + (names.length ? '\n\nاس رپورٹ سے لگے یہ نتیجے بھی ہٹ جائیں گے:\n• ' + names.join('\n• ') : ''))) return;
+    hit.forEach(k=>{ delete c[s].tests[k]; (c[s].cleared = c[s].cleared || {})[k] = Date.now(); });
+    const ex = c[s].extra || {}; Object.keys(ex).forEach(k=>{ if(ex[k] && ex[k].rep === t) delete ex[k]; });
+    c.log = (c.log || []).filter(e=> !(e.side === s && +e.t === +t));
+    if(c[s].treat) c[s].treat = [];
+    await put(c); render();
+  };
+  // کسی ٹیسٹ کا نتیجہ (✓ یا ✗) ہٹائیں — ٹیسٹ دوبارہ "باقی ٹیسٹ" میں
+  window.banjhDelResult = async (s, id)=>{
+    const c = CUR; if(!c || !c[s].tests[id]) return;
+    if(!confirm((ALL[id] ? ALL[id].en : id) + '\n\nاس ٹیسٹ کا نتیجہ ڈیلیٹ کریں؟ ٹیسٹ دوبارہ "باقی ٹیسٹ" میں چلا جائے گا۔')) return;
+    delete c[s].tests[id]; (c[s].cleared = c[s].cleared || {})[id] = Date.now(); await put(c); render();
+  };
   window.banjhUndo = async (s, id)=>{
     if(!confirm(ALL[id].en + '\n\nیہ ٹک واپس لے لیں؟ ٹیسٹ دوبارہ "باقی ٹیسٹ" میں چلا جائے گا۔')) return;
-    const c = CUR; delete c[s].tests[id];
+    const c = CUR; delete c[s].tests[id]; (c[s].cleared = c[s].cleared || {})[id] = Date.now();
     c.log.push({ t:Date.now(), side:s, text: ALL[id].name + ': ٹک واپس لیا (خود)' });
     await put(c); render();
   };
