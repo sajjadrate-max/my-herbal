@@ -33,8 +33,23 @@ export const maxDuration = 60;
 
 // ===== بانجھ پن: لیب رپورٹ کی تصویر پڑھ کر ہر ٹیسٹ ٹھیک/خراب، کس بیماری کا علاج کرنا ہے، اور اگلا ٹیسٹ =====
 // مریض کا نام نہیں بھیجا جاتا؛ تصویر صرف پڑھی جاتی ہے، کہیں محفوظ نہیں ہوتی۔ دوا/نسخہ AI نہیں بتاتا — صرف بیماری کا نام۔
+// بانجھ پن کے کھاتوں کا خودکار بیک اپ — فون پر PIN سے پہلے ہی خفیہ (AES) کیا ہوا؛ یہاں صرف بند ڈبہ محفوظ ہوتا ہے، پڑھا نہیں جا سکتا
+async function banjhBackup(req, res, b) {
+  if (!process.env.GITHUB_TOKEN) return res.status(500).json({ error: 'سرور پر GITHUB_TOKEN سیٹ نہیں' });
+  if (b.key !== (process.env.ILAJ_KEY || 'owner-Bhatti786')) return res.status(403).json({ error: 'اجازت نہیں' });
+  const id = String(b.id || ''), data = String(b.data || ''), iv = String(b.iv || '');
+  if (!/^[a-f0-9]{32}$/.test(id) || !/^[A-Za-z0-9+/=]{16,4200000}$/.test(data) || !/^[A-Za-z0-9+/=]{12,40}$/.test(iv)) return res.status(400).json({ error: 'غلط بیک اپ' });
+  const path = 'backups/banjh-' + id + '.json';
+  let sha;
+  try { sha = (await upGh('/contents/' + path + '?ref=' + BRANCH)).sha; } catch (e) { if (e.status !== 404) throw e; }
+  const body = JSON.stringify({ v: 1, iv, data, at: Date.now() });
+  await upGh('/contents/' + path, { method: 'PUT', body: JSON.stringify(Object.assign({ message: 'banjh backup', content: Buffer.from(body).toString('base64'), branch: BRANCH }, sha ? { sha } : {})) });
+  return res.status(200).json({ ok: true, at: Date.now() });
+}
 async function banjhReport(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'صرف POST' });
+  { const b0 = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    if (b0.action === 'backup') { try { return await banjhBackup(req, res, b0); } catch (e) { return res.status(500).json({ error: 'بیک اپ نہیں ہو سکا: ' + (e.message || e) }); } } }
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return res.status(500).json({ error: 'سرور پر OPENAI_API_KEY سیٹ نہیں ہے۔' });
   try {

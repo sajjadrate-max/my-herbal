@@ -313,7 +313,7 @@
     return dbp;
   }
   async function all(){ const d = await db(); return new Promise((ok, no)=>{ const q = d.transaction('cases').objectStore('cases').getAll(); q.onsuccess = ()=> ok(q.result || []); q.onerror = ()=> no(q.error); }); }
-  async function put(c){ c.updated = Date.now(); const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').put(c); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
+  async function put(c){ c.updated = Date.now(); setTimeout(()=> cloudSoon(), 0); const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').put(c); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
   async function del(id){ const d = await db(); return new Promise((ok, no)=>{ const t = d.transaction('cases', 'readwrite'); t.objectStore('cases').delete(id); t.oncomplete = ()=> ok(); t.onerror = ()=> no(t.error); }); }
   async function get(id){ return (await all()).find(c=> c.id === id); }
 
@@ -321,9 +321,71 @@
   const root = ()=> document.getElementById('banjhRoot');
   const fmtD = t=> new Date(t).toLocaleDateString('en-GB');
 
+
+  // ---------- ☁️ خودکار بیک اپ: ہر تبدیلی کے بعد PIN سے خفیہ کر کے ویب سائٹ کے ریکارڈ میں ----------
+  // PIN صرف اسی فون میں؛ سرور / GitHub پر صرف بند (خفیہ) ڈبہ — PIN کے بغیر کوئی نہیں پڑھ سکتا
+  const BK_PIN = 'banjhPin', BK_AT = 'banjhBkAt', BK_ERR = 'banjhBkErr';
+  const enc = new TextEncoder(), b64 = u8=>{ let s = ''; for(let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); };
+  const unb64 = t=> Uint8Array.from(atob(t), ch=> ch.charCodeAt(0));
+  async function bkId(pin){ const h = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('myherbal-banjh-id|' + pin))); return [...h].slice(0, 16).map(x=> x.toString(16).padStart(2, '0')).join(''); }
+  async function bkKey(pin){
+    const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name:'PBKDF2', salt: enc.encode('myherbal-banjh-salt'), iterations: 150000, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+  }
+  let cloudT = null, cloudBusy = false;
+  function cloudSoon(){ if(!localStorage.getItem(BK_PIN)) return; clearTimeout(cloudT); cloudT = setTimeout(()=> cloudSave(false), 4000); }
+  async function cloudSave(loud){
+    const pin = localStorage.getItem(BK_PIN); if(!pin || cloudBusy) return;
+    if(!navigator.onLine){ localStorage.setItem(BK_ERR, 'انٹرنیٹ آنے پر بیک اپ ہو گا'); paintCloud(); return; }
+    cloudBusy = true;
+    try{
+      let cases = await all();
+      let json = JSON.stringify({ v:1, at: Date.now(), cases });
+      // تصویریں بہت بڑی ہوں تو بیک اپ میں صرف ریکارڈ (تصویریں فون میں رہتی ہیں)
+      if(json.length > 2800000) json = JSON.stringify({ v:1, at: Date.now(), noImgs: true, cases: cases.map(c=> Object.assign({}, c, { log: (c.log || []).map(e=> Object.assign({}, e, { imgs: [], img: undefined })) })) });
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await bkKey(pin), enc.encode(json)));
+      const r = await fetch('/api/notify-disease?banjh=1', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ action:'backup', key: (typeof HERBAL_OWNER_KEY !== 'undefined' ? HERBAL_OWNER_KEY : ''), id: await bkId(pin), iv: b64(iv), data: b64(ct) }) });
+      const d = await r.json().catch(()=> ({}));
+      if(!r.ok || !d.ok) throw new Error(d.error || ('سرور ' + r.status));
+      localStorage.setItem(BK_AT, Date.now()); localStorage.removeItem(BK_ERR);
+      if(loud) alert('✅ بیک اپ ہو گیا');
+    }catch(e){ localStorage.setItem(BK_ERR, e.message || String(e)); if(loud) alert('⚠ بیک اپ نہیں ہوا: ' + (e.message || e)); }
+    cloudBusy = false; paintCloud();
+  }
+  function paintCloud(){
+    const el = document.getElementById('bjCloudSt'); if(!el) return;
+    const pin = localStorage.getItem(BK_PIN), at = +localStorage.getItem(BK_AT) || 0, er = localStorage.getItem(BK_ERR);
+    el.innerHTML = !pin ? 'ابھی بند ہے — نیچے اپنا PIN لکھ کر چالو کریں' : (er ? `<span style="color:#e0524f;">⚠ ${esc(er)}</span>` : (at ? `✅ چالو — آخری بیک اپ: ${new Date(at).toLocaleString('en-GB')}` : '⏳ چالو — پہلا بیک اپ ہو رہا ہے'));
+  }
+  window.banjhCloudOn = async ()=>{
+    const v = (document.getElementById('bjPin').value || '').trim();
+    if(v.length < 6){ alert('PIN کم از کم 6 حروف/ہندسے کا رکھیں (اور اسے کہیں لکھ کر محفوظ رکھیں)'); return; }
+    localStorage.setItem(BK_PIN, v); localStorage.removeItem(BK_ERR); paintCloud();
+    alert('PIN یاد رکھیں: ' + v + '\nنئے فون پر یہی PIN لکھ کر سارے کھاتے واپس آئیں گے۔ PIN بھول گئے تو بیک اپ نہیں کھلے گا۔');
+    await cloudSave(true); list();
+  };
+  window.banjhCloudNow = ()=> cloudSave(true);
+  window.banjhCloudRestore = async ()=>{
+    const v = (document.getElementById('bjPin').value || localStorage.getItem(BK_PIN) || '').trim();
+    if(!v){ alert('پہلے وہی PIN لکھیں جو بیک اپ بناتے وقت رکھا تھا'); return; }
+    try{
+      const id = await bkId(v);
+      const r = await fetch('https://raw.githubusercontent.com/sajjadrate-max/my-herbal/main/backups/banjh-' + id + '.json?t=' + Date.now(), { cache:'no-store' });
+      if(!r.ok) throw new Error(r.status === 404 ? 'اس PIN کا کوئی بیک اپ نہیں ملا (یا ابھی چند منٹ پہلے بنا ہو تو تھوڑی دیر بعد)' : ('ڈاؤن لوڈ نہیں ہوا ' + r.status));
+      const f = await r.json();
+      const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: unb64(f.iv) }, await bkKey(v), unb64(f.data)).catch(()=>{ throw new Error('PIN غلط ہے'); });
+      const d = JSON.parse(new TextDecoder().decode(pt));
+      const have = await all(); let n = 0;
+      for(const c of (d.cases || [])){ const h = have.find(x=> x.id === c.id); if(!h || (c.updated || 0) > (h.updated || 0)){ const dd = await db(); await new Promise(ok=>{ const t = dd.transaction('cases', 'readwrite'); t.objectStore('cases').put(c); t.oncomplete = ok; t.onerror = ok; }); n++; } }
+      if(!localStorage.getItem(BK_PIN)) localStorage.setItem(BK_PIN, v);
+      alert('✅ ' + n + ' کھاتے واپس آ گئے' + (d.noImgs ? ' (رپورٹوں کی تصویریں بیک اپ میں نہیں تھیں)' : ''));
+      list();
+    }catch(e){ alert('⚠ ' + (e.message || e)); }
+  };
   // ---------- کیسوں کی فہرست ----------
   async function list(){
-    CUR = null;
+    CUR = null; if(localStorage.getItem(BK_PIN) && localStorage.getItem(BK_ERR)) cloudSoon();
     const el = root(); if(!el) return;
     let cases = [];
     try{ cases = (await all()).sort((a, b)=> (b.updated || 0) - (a.updated || 0)); }catch(e){ el.innerHTML = '<p style="color:#e0524f; text-align:center;">⚠ اس فون میں ریکارڈ محفوظ کرنے کی اجازت نہیں (پرائیویٹ موڈ؟)</p>'; return; }
@@ -334,11 +396,22 @@
       </div>
       ${cases.length ? `<input id="bjFind" class="search" type="search" placeholder="🔍 نام سے کھاتہ تلاش کریں..." oninput="banjhFind()" style="display:block; width:100%; box-sizing:border-box; margin:10px 0;">` : ''}
       <div id="bjList">${cases.map(c=> card(c)).join('') || '<p style="text-align:center; color:var(--muted);">ابھی کوئی کھاتہ نہیں — اوپر میاں بیوی کے نام لکھ کر بنائیں۔</p>'}</div>
+      <div class="bj-cloud"><b>☁️ خودکار بیک اپ</b> — ہر تبدیلی کے بعد خود محفوظ؛ فون بدلنے یا ایپ صاف ہونے پر بھی واپس
+        <div id="bjCloudSt" class="bj-hint" style="margin:4px 0;"></div>
+        <input id="bjPin" class="search" type="password" placeholder="🔑 اپنا PIN (کم از کم 6 حروف/ہندسے)" style="display:block; width:100%; box-sizing:border-box; margin:4px 0;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn" onclick="banjhCloudOn()">☁️ چالو کریں</button>
+          <button type="button" class="btn secondary" onclick="banjhCloudNow()">⬆ ابھی بیک اپ</button>
+          <button type="button" class="btn secondary" onclick="banjhCloudRestore()">⬇ بیک اپ سے واپس لائیں</button>
+        </div>
+        <div class="bj-hint" style="margin-top:4px;">🔒 ریکارڈ آپ کے PIN سے خفیہ ہو کر جاتا ہے — PIN کے بغیر کوئی نہیں پڑھ سکتا۔ PIN لکھ کر سنبھال لیں۔</div>
+      </div>
       <div class="bj-backup">
         <button type="button" class="btn secondary" onclick="banjhExport()">📤 بیک اپ فائل بنائیں</button>
         <label class="btn secondary" style="cursor:pointer;">📥 بیک اپ واپس لگائیں<input type="file" accept=".json,application/json" hidden onchange="banjhImport(this)"></label>
       </div>
       <p class="bj-note">🔒 یہ ریکارڈ صرف اسی فون میں محفوظ ہے، ویب سائٹ پر نہیں جاتا۔ فون بدلنے یا ایپ صاف کرنے سے پہلے "بیک اپ فائل" ضرور بنا لیں۔</p>`;
+    paintCloud();
   }
   function counts(c, s){
     const t = (c[s] && c[s].tests) || {}; let ok = 0, bad = 0;
@@ -807,6 +880,7 @@
   .bj-bt{width:100%; border-collapse:collapse; margin:4px 0; font-size:.88rem; background:#fff;} .bj-bt th, .bj-bt td{border:1px solid #d7e3f4; padding:4px 8px; text-align:right;} .bj-bt th{background:#eef4fc; color:#2a5ea8; white-space:nowrap; width:1%;} .bj-bt .bj-brand{font-size:1.05rem;}
   .bj-bt.alt th{width:auto; text-align:center;} .bj-bt.alt td{text-align:center;} .bj-an{font-size:.75rem; color:#b03a37;}
   .bj-gen{font-size:.8rem; color:var(--muted); margin:2px 0 4px;} .bj-altp{background:#e8f6ee; border-radius:8px; padding:4px 6px; margin:6px 0;} .bj-altt{color:#1e7a46; font-weight:700; font-size:.85rem; margin-bottom:2px;}
+  .bj-cloud{border:1px solid #64b5f6; background:rgba(100,181,246,.08); border-radius:10px; padding:8px 10px; margin:10px 0; font-size:.88rem;}
   .bj-treat{background:rgba(224,82,79,.08); border:1px solid #e0524f; border-radius:10px; padding:6px 10px; font-size:.88rem; margin-bottom:6px;}
   .bj-treat ul{margin:4px 18px 0 0; padding:0;}
   .bj-up{display:block; text-align:center; margin:8px 0; cursor:pointer;}
