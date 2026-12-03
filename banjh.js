@@ -303,6 +303,8 @@
   let dbp = null;
   function db(){
     if(dbp) return dbp;
+    // براؤزر جگہ کم ہونے پر خود ریکارڈ نہ مٹائے — مستقل محفوظ رکھنے کی درخواست
+    try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
     dbp = new Promise((ok, no)=>{
       const r = indexedDB.open('banjhDB', 1);
       r.onupgradeneeded = ()=> r.result.createObjectStore('cases', { keyPath:'id' });
