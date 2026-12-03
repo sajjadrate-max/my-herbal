@@ -877,9 +877,21 @@
       img.src = u;
     });
   }
+  // بہت سی رپورٹیں ایک ساتھ: 3، 3 کر کے باری باری پڑھیں — ہر ٹیسٹ اپنے خانے میں
   window.banjhReport = async (s, input, target)=>{
-    const files = Array.from(input.files || []).slice(0, 3); input.value = '';
-    if(!files.length) return;
+    const all0 = Array.from(input.files || []); input.value = '';
+    if(!all0.length) return;
+    if(all0.length > 3){
+      for(let i = 0; i < all0.length; i += 3){
+        const part = all0.slice(i, i + 3);
+        const el = document.getElementById('bjStatus_' + s);
+        if(el){ el.style.color = 'var(--muted)'; el.textContent = `⏳ رپورٹیں پڑھی جا رہی ہیں: ${Math.min(i + 3, all0.length)} / ${all0.length}`; }
+        await banjhReport(s, { files: part, set value(v){} }, target);
+      }
+      const el = document.getElementById('bjStatus_' + s); if(el){ el.style.color = 'var(--leaf)'; el.textContent = `✅ ${all0.length} رپورٹیں پڑھ لیں — ہر ٹیسٹ اپنے خانے میں لگ گیا`; }
+      return;
+    }
+    const files = all0;
     const c = CUR, st = document.getElementById('bjStatus_' + s);
     const say = (t, col)=>{ const e = document.getElementById('bjStatus_' + s); if(e){ e.style.color = col || 'var(--muted)'; e.textContent = t; } };
     if(!navigator.onLine){ say('No internet 🛜 — رپورٹ پڑھنے کے لیے انٹرنیٹ آن کریں (باقی سب آف لائن چلتا ہے)', '#e0524f'); return; }
