@@ -510,9 +510,9 @@
       const ok = d.r.status === 'ok';
       const head = ALL[d.key] ? labLine(d.key) + (d.r.status === 'bad' ? followLine(d.key) : '') : '';
       const detail = `${d.r.status === 'bad' ? followWhy(d.key) : ''}
-        ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) + `<label class="bj-tup" onclick="event.stopPropagation()">📷 نئی رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${d.key}')"></label> <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelResult('${s}','${d.key}')">🗑 نتیجہ ڈیلیٹ کریں</button>` : ''}`;
+        ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) + `<button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelResult('${s}','${d.key}')">🗑 نتیجہ ڈیلیٹ کریں</button>` : ''}`;
       return `<div class="bj-done ${d.r.status}" onclick="${d.tap}"><span class="bj-big ${d.r.status}">${ok ? '✓' : '✗'}</span><span class="bj-no ${d.r.status}">${i + 1}</span><span class="bj-pill ${d.r.status}">${ok ? '✓ صحیح' : '✗ خراب'}</span>
-        <div class="bj-tb">${d.r.manual ? `<div><span class="bj-man">✋ آپ نے خود ٹک کیا</span>${ALL[d.key] ? ` <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhUndo('${s}','${d.key}')">↩ ٹک واپس لیں</button>` : ''}</div>` : ''}<b class="bj-en" dir="ltr">${esc(d.en)}</b>${d.ur ? ` <span class="bj-ur">— ${esc(d.ur)}</span>` : ''}
+        <div class="bj-tb">${d.r.manual ? `<div><span class="bj-man">✋ آپ نے خود ٹک کیا</span>${ALL[d.key] ? ` <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhUndo('${s}','${d.key}')">↩ ٹک واپس لیں</button>` : ''}</div>` : ''}<b class="bj-en" dir="ltr">${esc(d.en)}</b>${d.ur ? ` <span class="bj-ur">— ${esc(d.ur)}</span>` : ''}${ALL[d.key] ? ` <label class="bj-tup bj-tup-h" onclick="event.stopPropagation()">📷 رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${d.key}')"></label>` : ''}
         ${ok ? `<details class="bj-tdet bj-okdet" onclick="event.stopPropagation()"><summary>تفصیل دیکھیں — ویلیو، رپورٹ، لیب نام</summary><div class="bj-okin">${head}${detail}</div></details>` : head + moreBox(detail, 'ویلیو، رپورٹ اور تفصیل دیکھیں')}</div></div>`;
     };
     // علاج صرف ابھی خراب ٹیسٹوں کا — جو ٹیسٹ صحیح ہو گیا اس کی بیماری/دوا نہیں
@@ -543,10 +543,9 @@
         const uId = s === 'm' ? 'urine_m' : 'urine_f';
         const sugarNote = (id === 'sugar_m' || id === 'sugar_f') && !st && t[uId] && t[uId].status
           ? `<div class="bj-info">ℹ پیشاب کی رپورٹ میں "Sugar: Nil" ہو تو اچھی بات ہے — مگر یہ <b>پیشاب</b> کی شوگر ہے۔ پیشاب میں شوگر تب آتی ہے جب خون کی شوگر بہت زیادہ (تقریباً 180 سے اوپر) ہو، اس لیے PCOS اور انسولین مزاحمت جیسی ہلکی خرابی اس سے پتا نہیں چلتی۔ خون کا HbA1c / شوگر ٹیسٹ الگ ضروری ہے۔</div>` : '';
-        return `<div class="bj-test${st ? ' ' + st : ''}${!st && nxt.has(id) ? ' nx' : ''}" onclick="banjhTest('${s}','${id}')">${big}${icon}<div class="bj-tb">${pill}${gi === 0 ? '<span class="bj-basic">⭐ BASIC</span> ' : ''}<b class="bj-en" dir="ltr">${esc(en)}</b><div class="bj-ur">${esc(ur)}</div>${labLine(id)}${followLine(id)}
+        return `<div class="bj-test${st ? ' ' + st : ''}${!st && nxt.has(id) ? ' nx' : ''}" onclick="banjhTest('${s}','${id}')">${big}${icon}<div class="bj-tb">${pill}${gi === 0 ? '<span class="bj-basic">⭐ BASIC</span> ' : ''}<b class="bj-en" dir="ltr">${esc(en)}</b> <label class="bj-tup bj-tup-h" onclick="event.stopPropagation()">📷 رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label><div class="bj-ur">${esc(ur)}</div>${labLine(id)}${followLine(id)}
           ${moreBox(`${followWhy(id)}${hint ? `<div class="bj-hint">❓ کیوں: ${esc(hint)}</div>` : ''}${sugarNote}${infoHtml(id)}
-          <button type="button" class="bj-mok" onclick="event.stopPropagation(); banjhOk('${s}','${id}')">✓ رپورٹ صحیح تھی — خود سبز ٹک کریں</button>
-          <label class="bj-tup" onclick="event.stopPropagation()">📷 اس ٹیسٹ کی رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label>`)}</div></div>`;
+          <button type="button" class="bj-mok" onclick="event.stopPropagation(); banjhOk('${s}','${id}')">✓ رپورٹ صحیح تھی — خود سبز ٹک کریں</button>`)}</div></div>`;
       }).join('');
       if(doneN === g.items.filter(([id])=> !hiddenT(t, id)).length) return `<div class="bj-stage"><div class="bj-st done">${gi === 0 ? '⭐ ' : ''}${esc(g.st)} — ✓ سب ٹیسٹ ہو گئے (اوپر)</div></div>`;
       return `<div class="bj-stage"><div class="bj-st">${gi === 0 ? '⭐ ' : ''}${esc(g.st)}${doneN ? ` <small>(${doneN} ہو گئے — اوپر)</small>` : ''}</div>${rows}</div>`;
@@ -944,6 +943,7 @@
   .bj-big.ok{color:#1f9d55;} .bj-big.bad{color:#e0524f;}
   .bj-pill{white-space:normal !important;}
   .bj-info{background:#e8f1fb; border:1px solid #2b6cb0; color:#1e4e8c; border-radius:8px; padding:4px 8px; font-size:.78rem; line-height:1.8; margin-top:4px;}
+  .bj-tup-h{margin:2px 4px 0; vertical-align:middle; background:var(--gold) !important; color:#fff !important;}
   .bj-tup{display:inline-block; margin-top:6px; border:1px solid var(--gold); color:var(--gold); background:var(--card); border-radius:14px; padding:2px 12px; font-size:.78rem; cursor:pointer;}
   .bj-idet{border-color:var(--gold) !important;} .bj-idet > summary{font-size:.82rem !important; color:var(--gold) !important; padding:5px 8px !important;}
   .bj-idet > summary::before{color:var(--gold) !important;}
