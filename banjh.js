@@ -409,16 +409,6 @@
       </div>
       ${cases.length ? `<input id="bjFind" class="search" type="search" placeholder="🔍 نام سے کھاتہ تلاش کریں..." oninput="banjhFind()" style="display:block; width:100%; box-sizing:border-box; margin:10px 0;">` : ''}
       <div id="bjList">${cases.map(c=> card(c)).join('') || '<p style="text-align:center; color:var(--muted);">ابھی کوئی کھاتہ نہیں — اوپر میاں بیوی کے نام لکھ کر بنائیں۔</p>'}</div>
-      <div class="bj-cloud"><b>☁️ خودکار بیک اپ</b> — ہر تبدیلی کے بعد خود محفوظ؛ فون بدلنے یا ایپ صاف ہونے پر بھی واپس
-        <div id="bjCloudSt" class="bj-hint" style="margin:4px 0;"></div>
-        <input id="bjPin" class="search" type="password" placeholder="🔑 اپنا PIN (کم از کم 6 حروف/ہندسے)" style="display:block; width:100%; box-sizing:border-box; margin:4px 0;">
-        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
-          <button type="button" class="btn" onclick="banjhCloudOn()">☁️ چالو کریں</button>
-          <button type="button" class="btn secondary" onclick="banjhCloudNow()">⬆ ابھی بیک اپ</button>
-          <button type="button" class="btn secondary" onclick="banjhCloudRestore()">⬇ بیک اپ سے واپس لائیں</button>
-        </div>
-        <div class="bj-hint" style="margin-top:4px;">🔒 ریکارڈ آپ کے PIN سے خفیہ ہو کر جاتا ہے — PIN کے بغیر کوئی نہیں پڑھ سکتا۔ PIN لکھ کر سنبھال لیں۔</div>
-      </div>
       <div class="bj-backup">
         <button type="button" class="btn secondary" onclick="banjhExport()">📤 بیک اپ فائل بنائیں</button>
         <label class="btn secondary" style="cursor:pointer;">📥 بیک اپ واپس لگائیں<input type="file" accept=".json,application/json" hidden onchange="banjhImport(this)"></label>
