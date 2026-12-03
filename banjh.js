@@ -46,7 +46,8 @@
         ['amh','AMH (Anti-Müllerian Hormone)','انڈوں کا ذخیرہ','بیضہ دانی میں کتنے انڈے باقی ہیں۔ تقریباً 1–3.5 ng/ml نارمل؛ کم = ذخیرہ کم، بہت زیادہ = PCOS'],
         ['tsh_f','TSH','تھائیرائیڈ کا ٹیسٹ','تھائیرائیڈ کی خرابی سے انڈا نہیں بنتا اور حمل ضائع ہو سکتا ہے۔ حمل کے لیے 2.5 سے کم بہتر'],
         ['prl_f','Prolactin','پرولیکٹن ہارمون','زیادہ ہو تو انڈا نہیں بنتا اور ماہواری بے قاعدہ ہو جاتی ہے'],
-        ['androgen','Testosterone / DHEA-S','مردانہ ہارمون (عورت میں)','چہرے پر بال، دانے، بے قاعدہ ماہواری — PCOS کی تصدیق'],
+        ['androgen','Testosterone','مردانہ ہارمون (عورت میں) — بیضہ دانی سے','زیادہ ہو تو اکثر PCOS — چہرے پر بال، دانے، بے قاعدہ ماہواری'],
+        ['dheas','DHEA-S','مردانہ ہارمون (عورت میں) — گردوں کے اوپر والے غدود (Adrenal) سے','زیادہ ہو تو Adrenal کی طرف سے مردانہ ہارمون زیادہ — PCOS میں بھی ہو سکتا ہے'],
         ['cbc_f','CBC / Hemoglobin','خون کا مکمل ٹیسٹ','خون کی کمی — حمل سے پہلے پوری ہونی چاہیے'],
         ['sugar_f','HbA1c / Blood Sugar','شوگر کا ٹیسٹ','شوگر اور انسولین کی مزاحمت PCOS کے ساتھ عام ہے'],
         ['urine_f','Urine Complete Examination','پیشاب کا ٹیسٹ (کچھ لیب Urine Complete Examination یا Urine D/R بھی لکھتی ہیں)','پہلے یہی ٹیسٹ؛ پس سیلز زیادہ آئیں تو Urine C/S لازمی — پیشاب کی نالی کا انفیکشن (پس سیلز) — حمل سے پہلے ختم ہونا ضروری'],
@@ -242,7 +243,8 @@
     hsg:       ['☢ ایکسرے (رنگ ڈال کر) — نالیوں کا', 'ماہواری ختم ہونے کے بعد دن 7 سے 10 (حمل کے امکان سے پہلے)', 'ریڈیالوجی سینٹر — لیڈی ڈاکٹر کے ساتھ', 'اس مہینے ماہواری کے بعد سے ہمبستری نہ کریں؛ ڈاکٹر کے کہنے پر درد کی گولی پہلے'],
     rubella:   ['🩸 خون', 'کسی بھی وقت (حمل سے پہلے)', LAB, 'کوئی خاص تیاری نہیں'],
     follicle:  ['📡 الٹراساؤنڈ (اندرونی بہتر) — کئی بار', 'ماہواری کے دن 9–10 سے شروع، ہر 2–3 دن بعد، انڈا پھٹنے تک', 'لیڈی گائناکالوجسٹ / الٹراساؤنڈ سینٹر', 'مثانہ خالی'],
-    androgen:  ['🩸 خون', 'ماہواری کے دن 2 سے 5، صبح', LAB, 'کوئی خاص تیاری نہیں'],
+    androgen:  ['🩸 خون', 'ماہواری کے دن 2 سے 5، صبح', LAB, 'کوئی خاص تیاری نہیں — DHEA-S کے ساتھ ایک ہی سوئی'],
+    dheas:     ['🩸 خون', 'کسی بھی دن، بہتر صبح', LAB, 'کوئی خاص تیاری نہیں — Testosterone کے ساتھ ایک ہی سوئی'],
     vitd:      ['🩸 خون', 'کسی بھی وقت', LAB, 'کوئی خاص تیاری نہیں'],
     sis:       ['📡 الٹراساؤنڈ (بچہ دانی میں نمکین پانی ڈال کر) / 3D', 'ماہواری ختم ہونے کے بعد دن 6 سے 10', 'لیڈی گائناکالوجسٹ / بڑا الٹراساؤنڈ سینٹر', 'ہمبستری سے پرہیز (اس مہینے)'],
     hysteroscopy:['🔭 بچہ دانی کے اندر کیمرا (چھوٹا آپریشن)', 'ماہواری ختم ہونے کے بعد دن 6 سے 10', 'گائناکالوجسٹ — ہسپتال میں', 'ڈاکٹر کے مطابق خالی پیٹ؛ بے ہوشی دی جا سکتی ہے'],
@@ -292,7 +294,8 @@
     hsg: 'دونوں نالیاں کھلی (رنگ پیٹ میں آزادانہ جائے — Free spill) · بچہ دانی کی بناوٹ نارمل',
     rubella: 'IgG 10 IU/ml یا زیادہ = حفاظت موجود (کم ہو تو ٹیکہ)',
     follicle: 'ایک بڑا انڈا 18–24 mm تک بن کر پھٹ جائے · بچہ دانی کی تہہ (Endometrium) 7–8 mm یا زیادہ',
-    androgen: 'Testosterone (عورت) تقریباً 15–70 ng/dl (0.15–0.7 ng/ml) · DHEA-S عمر کے مطابق تقریباً 35–430 µg/dl',
+    androgen: 'عورت میں 0.07–0.8 ng/ml (7–80 ng/dl) — 0.8 سے زیادہ = زیادہ',
+    dheas: 'عورت میں تقریباً 35–350 µg/dl (عمر کے مطابق) — 350 سے زیادہ = زیادہ',
     vitd: '30–100 ng/ml (20–29 = ناکافی · 20 سے کم = کمی)',
     sis: 'بچہ دانی کے اندر کوئی پولیپ، رسولی یا پردہ نہیں',
     hysteroscopy: 'بچہ دانی اندر سے نارمل، نالیوں کے منہ کھلے',
@@ -310,7 +313,7 @@
     dfi:'Sperm DNA Fragmentation', karyo_m:'Karyotyping (Chromosome Analysis)', ymicro:'Y-Chromosome Microdeletion', viral_m:'HBsAg, Anti-HCV, HIV',
     tvs:'Ultrasound Pelvis (TVS)', d2:'FSH, LH, Estradiol — Day 2', amh:'AMH', tsh_f:'TSH', prl_f:'Prolactin',
     prog21:'Progesterone (Day 21)', hvs:'HVS Culture (High Vaginal Swab)', chlamydia:'Chlamydia + Gonorrhea PCR (Urine)', sti_m:'Chlamydia + Gonorrhea PCR (Urine)',
-    hsg:'HSG', rubella:'Rubella IgG', follicle:'Follicle Scan (Follicular Tracking)', androgen:'Testosterone + DHEA-S',
+    hsg:'HSG', rubella:'Rubella IgG', follicle:'Follicle Scan (Follicular Tracking)', androgen:'Testosterone', dheas:'DHEA-S (DHEA Sulphate)',
     vitd:'Vitamin D', sis:'Saline Infusion Sonography', hysteroscopy:'Diagnostic Hysteroscopy', laparoscopy:'Diagnostic Laparoscopy', viral_f:'HBsAg, Anti-HCV, HIV'
   };
   // رپورٹ خراب آئے تو اگلا لازمی ٹیسٹ
@@ -494,7 +497,7 @@
     amh:/\bamh\b|m(u|ü)llerian/i, prog21:/^(?!.*17.?oh)(?!.*hydroxy).*progesterone/i, hvs:/\bhvs\b|vaginal|swab|endocerv/i,
     chlamydia:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i, sti_m:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i,
     hsg:/\bhsg\b|hystero.?salp|tub(e|al)/i, rubella:/rubella/i, follicle:/follic|tracking|ovulation\s*scan/i,
-    androgen:/testosterone|dhea/i, vitd:/vitamin\s*d|25.?oh|calcifer/i, sis:/saline|\bsis\b|sono.?hyst/i, hysteroscopy:/hysteroscop/i, laparoscopy:/laparoscop/i
+    androgen:/^(?!.*dhea).*testosterone/i, dheas:/dhea/i, vitd:/vitamin\s*d|25.?oh|calcifer/i, sis:/saline|\bsis\b|sono.?hyst/i, hysteroscopy:/hysteroscop/i, laparoscopy:/laparoscop/i
   };
   // ---------- ٹیسٹ کی ویلیو کا پکا فیصلہ (بانجھ پن کے معیار سے) — AI یا لیب کی حد کچھ بھی کہے ----------
   const numAfter = (txt, re)=>{ const m = String(txt || '').replace(/,(?=\d{3}\b)/g, '').match(new RegExp('(?:' + re.source + ')[^0-9<>]{0,25}([<>]?)\\s*(\\d+(?:\\.\\d+)?)', 'i')); return m ? parseFloat(m[m.length - 1]) : null; };
@@ -522,10 +525,10 @@
     cbc_m: v=>{ const h = numAfter(v, /h(a)?emoglobin|\bhb\b|ہیموگلوبن/); if(h == null) return null; return h < 13 ? [1, 'خون کی کمی (Hb 13 سے کم)'] : [0, 'Hb نارمل']; },
     vitd: v=>{ const x = firstNum(v); if(x == null) return null; return x < 20 ? [1, 'وٹامن ڈی کی کمی (20 سے کم)'] : x < 30 ? [1, 'وٹامن ڈی ناکافی (20–30)'] : [0, 'نارمل (30 سے زیادہ)']; },
     insulin: v=>{ const i = numAfter(v, /insulin/), h = numAfter(v, /homa/); if(i == null && h == null) return null; return (h != null && h > 2.5) || (i != null && i > 25) ? [1, 'انسولین کی مزاحمت'] : [0, 'نارمل']; },
-    androgen: v=>{ const d = numAfter(v, /dhea/), t0 = numAfter(v, /testosterone/); if(d == null && t0 == null) return null;
-      let t = t0; if(t != null && t > 5) t = t / 100; // ng/dl → ng/ml
-      const hi = []; if(d != null && d > 350) hi.push('DHEA-S زیادہ (' + d + ')'); if(t != null && t > 0.8) hi.push('Testosterone زیادہ (' + t0 + ')');
-      return hi.length ? [1, hi.join('، ') + ' — مردانہ ہارمون زیادہ، PCOS کا شبہ'] : [0, 'نارمل — مردانہ ہارمون ٹھیک']; },
+    androgen: v=>{ let t = numAfter(v, /testosterone/); if(t == null) t = /dhea/i.test(v) ? null : firstNum(v); if(t == null) return null; const t0 = t; if(/ng\s*\/\s*dl/i.test(v) || t > 5) t = t / 100;
+      return t > 0.8 ? [1, 'Testosterone زیادہ (' + t0 + ') — مردانہ ہارمون زیادہ، PCOS کا شبہ'] : [0, 'نارمل']; },
+    dheas: v=>{ let d = numAfter(v, /dhea/); if(d == null) d = /testosterone/i.test(v) ? null : firstNum(v); if(d == null) return null;
+      return d > 350 ? [1, 'DHEA-S زیادہ (' + d + ') — Adrenal سے مردانہ ہارمون زیادہ'] : [0, 'نارمل']; },
     ohp17: v=>{ const x = firstNum(v); if(x == null) return null; return x > 2 ? [1, '17-OHP زیادہ — CAH کا شبہ'] : [0, 'نارمل']; },
     rubella: v=>{ const x = firstNum(v); if(/negative|non.?reactive|منفی/i.test(v)) return [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ']; if(x == null) return null; return x < 10 ? [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ'] : [0, 'حفاظت موجود']; },
     urine_f: v=>{ const p = /پس|pus/i.test(v) ? maxRange(String(v).split(/پس\s*سیلز|pus\s*cells?/i)[1]) : null; if(p == null) return null; return p > 5 ? [1, 'پیشاب میں پس سیلز زیادہ (5 سے اوپر)'] : null; },
@@ -542,11 +545,19 @@
   function progRule(r){ return applyRule('prog21', r); }
   const fitsT = (id, printed)=> !IDRE[id] || (IDRE[id].test(printed) && !(/^(urine_m|urine_f|semen|semen2)$/.test(id) && /culture|c\s*\/\s*s/i.test(printed)));
   const KEYMAP = { m:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_m'],[/urine|پیشاب/i,'urine_m'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_m'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_m'],[/prolactin|پرولیکٹن/i,'prl_m'],[/\btsh\b|thyroid stimulating/i,'tsh_m'],[/testosterone|ٹیسٹوسٹیرون/i,'testo'],[/\bfsh\b|follicle stimulating/i,'fsh_m'],[/\blh\b|luteini/i,'lh_m'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'sti_m'],[/semen|سیمن|sperm|سپرم/i,'semen'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_m']],
-                   f:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_f'],[/urine|پیشاب/i,'urine_f'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_f'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_f'],[/prolactin|پرولیکٹن/i,'prl_f'],[/\btsh\b|thyroid stimulating/i,'tsh_f'],[/\bamh\b|m[uü]ll?erian|انڈوں کا ذخیرہ/i,'amh'],[/progesterone|پروجیسٹرون/i,'prog21'],[/vitamin\s*d|25.?oh|وٹامن ڈی/i,'vitd'],[/rubella|روبیلا/i,'rubella'],[/\bhsg\b|hysterosalping/i,'hsg'],[/vaginal swab|\bhvs\b/i,'hvs'],[/testosterone|dhea|ٹیسٹوسٹیرون/i,'androgen'],[/\bfsh\b|\blh\b|estradiol|\be2\b|follicle stimulating|luteini/i,'d2'],[/ultrasound|\btvs\b|الٹراساؤنڈ|sonograph/i,'tvs'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_f'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'chlamydia']] };
+                   f:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_f'],[/urine|پیشاب/i,'urine_f'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_f'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_f'],[/prolactin|پرولیکٹن/i,'prl_f'],[/\btsh\b|thyroid stimulating/i,'tsh_f'],[/\bamh\b|m[uü]ll?erian|انڈوں کا ذخیرہ/i,'amh'],[/progesterone|پروجیسٹرون/i,'prog21'],[/vitamin\s*d|25.?oh|وٹامن ڈی/i,'vitd'],[/rubella|روبیلا/i,'rubella'],[/\bhsg\b|hysterosalping/i,'hsg'],[/vaginal swab|\bhvs\b/i,'hvs'],[/dhea/i,'dheas'],[/testosterone|ٹیسٹوسٹیرون/i,'androgen'],[/\bfsh\b|\blh\b|estradiol|\be2\b|follicle stimulating|luteini/i,'d2'],[/ultrasound|\btvs\b|الٹراساؤنڈ|sonograph/i,'tvs'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_f'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'chlamydia']] };
   function keyFor(s, name){ const k = (KEYMAP[s] || []).find(([re])=> re.test(name)); return k && ALL[k[1]] ? k[1] : ''; }
   // پرانے ریکارڈ سے: جو ٹیسٹ رپورٹ میں آ چکے مگر فہرست میں نشان نہیں لگا، ان پر ✓/✗ لگائیں
   function migrate(c){
     let changed = false;
+    // پرانا "Testosterone / DHEA-S" ایک خانے میں تھا — اب الگ الگ
+    if(c.f && c.f.tests && c.f.tests.androgen && !c.f.tests.dheas && /dhea/i.test(c.f.tests.androgen.value || '')){
+      const o = c.f.tests.androgen, v = String(o.value || '');
+      const dPart = (v.match(/dhea[^،,;]*/i) || [''])[0], tPart = (v.match(/testosterone[^،,;]*/i) || [''])[0];
+      c.f.tests.dheas = Object.assign({}, o, { value: dPart || v, manual: false });
+      if(tPart) c.f.tests.androgen = Object.assign({}, o, { value: tPart }); else delete c.f.tests.androgen;
+      changed = true;
+    }
     ['m','f'].forEach(sd=>{ const T = (c[sd] && c[sd].tests) || {}; Object.keys(T).forEach(id=>{ const n = applyRule(id, T[id]); if(n !== T[id] && n.status !== T[id].status){ T[id] = n; changed = true; } }); });
     ['m','f'].forEach(s=>{
       const t = c[s].tests, ex = c[s].extra || {};
@@ -579,7 +590,7 @@
   };
   // اگلا ٹیسٹ: AI نے جو کہا وہ، ورنہ پہلے مرحلے کا جو ٹیسٹ ابھی نہیں ہوا
   // "دوبارہ سیمن" صرف تب دکھے جب پہلا سیمن خراب آیا ہو (ٹھیک ہو تو دوبارہ کی ضرورت نہیں)
-  const DEP = { semen2:'semen', ucs_m:'urine_m', ucs_f:'urine_f', e2_m:'testo', trus:'semen', ohp17:'androgen', ft4:'tsh_f' };
+  const DEP = { semen2:'semen', ucs_m:'urine_m', ucs_f:'urine_f', e2_m:'testo', trus:'semen', ohp17:'dheas', ft4:'tsh_f' };
   function hiddenT(t, id){
     if(id === 'sti_m'){ if(t[id] && t[id].status) return false; const f = (CUR && CUR.f && CUR.f.tests) || {}; const bad = k=> t[k] && t[k].status === 'bad';
       return !((f.chlamydia && f.chlamydia.status === 'bad') || bad('semen') || bad('urine_m') || bad('semen_cs')); }
@@ -622,7 +633,7 @@
       urine_f:'پیشاب کا انفیکشن (پس سیلز)', urine_m:'پیشاب کا انفیکشن (پس سیلز)', ucs_f:'پیشاب کا انفیکشن (پس سیلز)', ucs_m:'پیشاب کا انفیکشن (پس سیلز)',
       semen:'سپرم کم / کمزور', semen2:'سپرم کم / کمزور', semen_cs:'سیمن میں انفیکشن (پس)',
       sugar_f:'شوگر', sugar_m:'شوگر', cbc_f:'خون کی کمی', cbc_m:'خون کی کمی', vitd:'وٹامن ڈی کی کمی',
-      testo:'ٹیسٹوسٹیرون کم', androgen:'PCOS — مردانہ ہارمون زیادہ (انڈا نہ بننا)',
+      testo:'ٹیسٹوسٹیرون کم', androgen:'PCOS — مردانہ ہارمون زیادہ (انڈا نہ بننا)', dheas:'DHEA-S زیادہ — مردانہ ہارمون (PCOS / Adrenal)',
       hvs:'ویجائنل انفیکشن / لیکوریا', insulin:'انسولین کی مزاحمت (PCOS)', lipid:'کولیسٹرول / چکنائی زیادہ', ft4:'TSH زیادہ (تھائیرائیڈ کم)', thal_f:'تھیلیسیمیا مائنر', thal_m:'تھیلیسیمیا مائنر', e2_m:'ایسٹراڈیول زیادہ (مرد)', amh:'AMH کم (انڈوں کا ذخیرہ کم)', hsg:'نالیاں بند (HSG خراب)'
     };
     const tsh = d=> /^tsh/.test(d.key) && /کم|low|<\s*0\.[0-3]/i.test(d.r.value || '') && !/زیادہ|high/i.test(d.r.value || '') ? 'تھائیرائیڈ زیادہ (TSH کم)' : null;
