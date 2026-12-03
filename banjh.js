@@ -443,6 +443,23 @@
 
   // ---------- ایک کھاتہ ----------
   // رپورٹ میں فہرست سے باہر کے نام سے آیا ٹیسٹ ← فہرست کا ٹیسٹ (مثلاً "Urine Pus Cells" ← Urine Complete Examination)
+  // ہر ٹیسٹ کے لیے رپورٹ پر چھپنے والے نام — انہی سے پکا کہ نتیجہ صحیح خانے میں جائے
+  const IDRE = {
+    semen:/semen|seminal|sperm/i, semen2:/semen|seminal|sperm/i, semen_cs:/semen.*(culture|c\s*\/\s*s)|seminal.*culture/i,
+    urine_m:/urine|urinalysis|پیشاب/i, urine_f:/urine|urinalysis|پیشاب/i, ucs_m:/urine.*(culture|c\s*\/\s*s)/i, ucs_f:/urine.*(culture|c\s*\/\s*s)/i,
+    cbc_m:/\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram/i, cbc_f:/\bcbc\b|blood\s*count|h(a)?emoglobin|\bhb\b|haemogram|hemogram/i,
+    sugar_m:/hba1c|a1c|glucose|blood\s*sugar|\bfbs\b|\brbs\b|ogtt|fasting|random\s*sugar/i, sugar_f:/hba1c|a1c|glucose|blood\s*sugar|\bfbs\b|\brbs\b|ogtt|fasting|random\s*sugar/i,
+    fsh_m:/\bfsh\b|follicle\s*stim/i, lh_m:/\blh\b|luteini/i, testo:/testosterone/i, prl_m:/prolactin|\bprl\b/i, prl_f:/prolactin|\bprl\b/i,
+    tsh_m:/\btsh\b|thyroid/i, tsh_f:/\btsh\b|thyroid/i, us_scrotal:/scrot|testi|doppler|varico/i, peu:/post.?ejac/i,
+    asa:/anti.?sperm|\bmar\b|antibod/i, dfi:/dna\s*frag|\bdfi\b/i, karyo_m:/karyo|chromosom/i, ymicro:/micro.?deletion|\bazf\b|y.?chrom/i,
+    viral_m:/hbs|hcv|hiv|hepatitis/i, viral_f:/hbs|hcv|hiv|hepatitis/i,
+    tvs:/ultra|sono|\btvs\b|pelvi|uterus|ovar|\bafc\b|scan|endometri/i, d2:/\bfsh\b|\blh\b|estradiol|oestradiol|\be2\b/i,
+    amh:/\bamh\b|m(u|ü)llerian/i, prog21:/progesterone/i, hvs:/\bhvs\b|vaginal|swab|endocerv/i,
+    chlamydia:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i, sti_m:/chlamyd|gonorr|ctng|trichom|\bct\b|\bng\b/i,
+    hsg:/\bhsg\b|hystero.?salp|tub(e|al)/i, rubella:/rubella/i, follicle:/follic|tracking|ovulation\s*scan/i,
+    androgen:/testosterone|dhea/i, vitd:/vitamin\s*d|25.?oh|calcifer/i, sis:/saline|\bsis\b|sono.?hyst/i, hysteroscopy:/hysteroscop/i, laparoscopy:/laparoscop/i
+  };
+  const fitsT = (id, printed)=> !IDRE[id] || (IDRE[id].test(printed) && !(/^(urine_m|urine_f|semen|semen2)$/.test(id) && /culture|c\s*\/\s*s/i.test(printed)));
   const KEYMAP = { m:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_m'],[/urine|پیشاب/i,'urine_m'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_m'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_m'],[/prolactin|پرولیکٹن/i,'prl_m'],[/\btsh\b|thyroid stimulating/i,'tsh_m'],[/testosterone|ٹیسٹوسٹیرون/i,'testo'],[/\bfsh\b|follicle stimulating/i,'fsh_m'],[/\blh\b|luteini/i,'lh_m'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'sti_m'],[/semen|سیمن|sperm|سپرم/i,'semen'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_m']],
                    f:[[/urine\s*(c\/s|culture)|urine.*culture|پیشاب.*کلچر/i,'ucs_f'],[/urine|پیشاب/i,'urine_f'],[/\bcbc\b|h(a)?emoglobin|\bhb\b|خون کا مکمل/i,'cbc_f'],[/hba1c|blood sugar|glucose|\bbsr\b|\bfbs\b|خون کی شوگر/i,'sugar_f'],[/prolactin|پرولیکٹن/i,'prl_f'],[/\btsh\b|thyroid stimulating/i,'tsh_f'],[/\bamh\b|m[uü]ll?erian|انڈوں کا ذخیرہ/i,'amh'],[/progesterone|پروجیسٹرون/i,'prog21'],[/vitamin\s*d|25.?oh|وٹامن ڈی/i,'vitd'],[/rubella|روبیلا/i,'rubella'],[/\bhsg\b|hysterosalping/i,'hsg'],[/vaginal swab|\bhvs\b/i,'hvs'],[/testosterone|dhea|ٹیسٹوسٹیرون/i,'androgen'],[/\bfsh\b|\blh\b|estradiol|\be2\b|follicle stimulating|luteini/i,'d2'],[/ultrasound|\btvs\b|الٹراساؤنڈ|sonograph/i,'tvs'],[/hbsag|hcv|hiv|hepatitis|ہیپاٹائٹس/i,'viral_f'],[/chlamydia|gonorr|trichomonas|ct\/ng|کلیمیڈیا|سوزاک|ٹرائیکو/i,'chlamydia']] };
   function keyFor(s, name){ const k = (KEYMAP[s] || []).find(([re])=> re.test(name)); return k && ALL[k[1]] ? k[1] : ''; }
@@ -807,6 +824,16 @@
       if(!r.ok || d.error){ say('⚠ ' + (d.error || ('خرابی ' + r.status)), '#e0524f'); return; }
     }catch(e){ say('No internet 🛜 — انٹرنیٹ آن کر کے دوبارہ کوشش کریں', '#e0524f'); return; }
     const lines = [], okL = [], badL = [], repT = Date.now();
+    // رپورٹ پر چھپا نام اسی ٹیسٹ کا ہے؟ نہیں تو صحیح ٹیسٹ میں، ورنہ "دوسرے" میں — غلط جگہ کبھی نہیں
+    const moved = [];
+    d.other = d.other || [];
+    d.results = (d.results || []).filter(x=>{
+      const pr = String(x.printed || '').trim();
+      if(!pr || !ALL[x.id] || fitsT(x.id, pr)) return true;
+      const ok2 = Object.keys(ALL).find(k=> ALL[k].side === s && fitsT(k, pr) && IDRE[k]);
+      if(ok2){ moved.push(pr + ' → ' + ALL[ok2].en); x.id = ok2; return true; }
+      d.other.push({ name: pr, value: x.value, status: x.status, note: x.note }); return false;
+    });
     (d.results || []).forEach(x=>{
       if(!ALL[x.id] || ALL[x.id].side !== s) return;
       if(x.status !== 'ok' && x.status !== 'bad') return;
@@ -826,7 +853,8 @@
       if(x.status === 'ok') okL.push(ln); else if(x.status === 'bad') badL.push(ln);
     });
     // خانے سے بھیجی رپورٹ: AI نے اس ٹیسٹ کا الگ نتیجہ نہ دیا ہو تو پوری رپورٹ کا فیصلہ اسی ٹیسٹ پر
-    if(target && ALL[target] && !(d.results || []).some(x=> x.id === target)){
+    const tgtMiss = target && ALL[target] && !(d.results || []).some(x=> x.id === target);
+    if(tgtMiss && false){
       const all = (d.results || []).concat(d.other || []).filter(x=> x.status === 'ok' || x.status === 'bad');
       if(all.length){
         const bad = all.filter(x=> x.status === 'bad');
@@ -852,6 +880,7 @@
     c.log.push({ t: repT, side: s, imgs: thumbs, hashes, text, summary: d.summary || '', ok: okL, bad: badL, treat: c[s].treat.slice(), next: c[s].next.map(id=> ALL[id].name) });
     await put(c);
     render();
+    if(tgtMiss && lines.length){ say('ℹ یہ رپورٹ "' + ALL[target].en + '" کی نہیں لگتی — رپورٹ پر جو ٹیسٹ چھپے تھے، نتیجہ انہی کے خانوں میں لگا دیا', '#c9821b'); return; }
     say(lines.length ? '✅ رپورٹ پڑھ لی — نتیجہ اوپر لگ گیا' : '⚠ اس تصویر میں فہرست کا کوئی ٹیسٹ صاف نہیں پڑھا جا سکا — صاف تصویر بھیجیں یا ٹیسٹ پر ٹیپ کر کے خود لکھیں', lines.length ? 'var(--leaf)' : '#c9821b');
   };
 

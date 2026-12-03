@@ -73,10 +73,11 @@ async function banjhReport(req, res) {
 5) "next": فہرست کے صرف id — مرحلہ وار اگلے کون سے ٹیسٹ کروانے چاہئیں (ابھی تک نہ ہوئے ہوں)۔ سب بنیادی ٹیسٹ ٹھیک ہوں تو اگلے مرحلے پر صرف تب جائیں جب واقعی ضروری ہو۔ خرابی ہو تو اس کی وجہ ڈھونڈنے والا ٹیسٹ (مثلاً سیمن خراب → ہارمون، ویریکوسیل کا الٹراساؤنڈ؛ پس سیلز → سیمن کلچر؛ سپرم صفر → FSH، کیریو ٹائپ، Y مائیکرو ڈیلیشن)۔ 0 سے 4 id۔
 6) "summary": اردو میں 1–2 جملے کہ رپورٹ میں کیا ملا اور آگے کیا کرنا ہے۔
 ہر عبارت اردو رسم الخط میں (ٹیسٹ کے انگریزی مخففات جیسے FSH، AMH، TSH ٹھیک ہیں)۔
-صرف JSON: {"results":[{"id":"semen","status":"bad","value":"...","note":"..."}],"other":[{"name":"...","value":"...","note":"..."}],"treat":["..."],"next":["fsh_m"],"summary":"..."}`;
+7) ہر result میں "printed": رپورٹ پر چھپا ہوا اس ٹیسٹ کا اصل نام بالکل ویسا ہی (مثلاً "S. Prolactin"، "FSH"، "Urine Examination")۔ کوئی id صرف تب دیں جب رپورٹ پر چھپا نام واقعی اسی ٹیسٹ کا ہو — مثلاً Prolactin کی رپورٹ کو FSH/LH/E2 (d2) میں نہ ڈالیں، اور Day-2 والا id صرف تب جب FSH/LH/Estradiol چھپے ہوں۔ شک ہو تو other میں دیں۔
+صرف JSON: {"results":[{"id":"semen","printed":"Semen Analysis","status":"bad","value":"...","note":"..."}],"other":[{"name":"...","value":"...","note":"..."}],"treat":["..."],"next":["fsh_m"],"summary":"..."}`;
     // کسی خاص ٹیسٹ کے خانے سے بھیجی گئی رپورٹ: اسی ٹیسٹ کی مانی جائے، رپورٹ پر نام کچھ بھی لکھا ہو
     const target = tests.find(t => t.id === String(b.target || ''));
-    const content = [{ type: 'text', text: (target ? `⚠ یہ رپورٹ مالک نے "${target.name}" (id: ${target.id}) کے خانے سے بھیجی ہے — اسے اسی ٹیسٹ کی رپورٹ مانیں، چاہے رپورٹ پر نام مختلف یا غلط لکھا ہو۔ results میں لازمی id "${target.id}" کے ساتھ اس کا فیصلہ (ok/bad) دیں۔ رپورٹ میں اور ٹیسٹ بھی ہوں تو ان کے بھی دیں۔\n\n` : '') + 'ٹیسٹوں کی فہرست:\n' + tests.map(t => `${t.id} — مرحلہ ${t.stage} — ${t.name}${t.hint ? ' (' + t.hint + ')' : ''}`).join('\n')
+    const content = [{ type: 'text', text: (target ? `ℹ یہ رپورٹ "${target.name}" (id: ${target.id}) کے خانے سے بھیجی گئی ہے۔ اگر رپورٹ پر یہی ٹیسٹ چھپا ہے تو اسے id "${target.id}" سے دیں۔ اگر رپورٹ کسی اور ٹیسٹ کی ہے تو اسے اس کے اپنے صحیح id سے دیں — زبردستی "${target.id}" میں نہ ڈالیں۔\n\n` : '') + 'ٹیسٹوں کی فہرست:\n' + tests.map(t => `${t.id} — مرحلہ ${t.stage} — ${t.name}${t.hint ? ' (' + t.hint + ')' : ''}`).join('\n')
       + '\n\nپہلے کے نتیجے:\n' + (done.length ? done.map(t => `${t.id} ${t.name}: ${t.status === 'ok' ? 'ٹھیک' : 'خراب'} ${t.value}`).join('\n') : 'کوئی نہیں') + '\n\nرپورٹ کی تصویریں:' }];
     images.forEach(u => content.push({ type: 'image_url', image_url: { url: u, detail: 'high' } }));
     const r = await fetch('https://api.openai.com/v1/chat/completions', {
