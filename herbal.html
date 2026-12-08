@@ -8633,7 +8633,6 @@ async function ilajShow(n, keepScroll, fromPop){
   }).join('');
   // لکھنے کا ڈبہ
   if(ilajIsOwner()) html += ilajEditorHtml(blocks);
-  html += `<p style="text-align:center; color:#e0524f; font-size:.82rem; margin-top:6px;">⚠ دوا استعمال کرنے سے پہلے معالج سے مشورہ کریں۔</p>`;
   out.innerHTML = html;
   const ed = document.getElementById('ilajEditor'); if(ed){ ed.dataset.name = n; if(!ILAJ_NAMES.has(n)) ed.dataset.create = '1';
     // سائٹ کی اصل بیماریوں (اعضاء والی فہرست) کا نام نہیں بدلتا — باقی سب کا بدل سکتے ہیں
