@@ -728,7 +728,7 @@
         <div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div></div>` : ''}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
       ${stages || '<div class="bj-hint">✅ ابھی کوئی اور ٹیسٹ ضروری نہیں</div>'}
-      ${skipL.length ? `<details class="bj-tdet bj-skip" open><summary>⏸ ان ٹیسٹوں کی ابھی ضرورت نہیں (${skipL.length}) — کس ٹیسٹ کی وجہ سے اور کیوں</summary>${skipL.map(id=> `<div class="bj-skr"><b dir="ltr">${esc(ALL[id].en)}</b> — ${esc(ALL[id].ur)}${(n=> `<div class="bj-why"><span>🔎 کس ٹیسٹ کی وجہ سے:</span> <b dir="auto">${esc(n[0])}</b></div><div class="bj-why"><span>❓ کیوں ضرورت نہیں:</span> ${esc(n[1])}</div>`)(needInfo(c, s, id))}<label class="bj-tup" onclick="event.stopPropagation()">📷 پھر بھی رپورٹ ہو تو بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label></div>`).join('')}</details>` : ''}
+      ${skipL.length ? `<details class="bj-tdet bj-skip"><summary>⏸ ان ٹیسٹوں کی ابھی ضرورت نہیں (${skipL.length}) — کس ٹیسٹ کی وجہ سے اور کیوں</summary>${skipL.map(id=> `<div class="bj-skr"><b dir="ltr">${esc(ALL[id].en)}</b> — ${esc(ALL[id].ur)}${(n=> `<div class="bj-why"><span>🔎 کس ٹیسٹ کی وجہ سے:</span> <b dir="auto">${esc(n[0])}</b></div><div class="bj-why"><span>❓ کیوں ضرورت نہیں:</span> ${esc(n[1])}</div>`)(needInfo(c, s, id))}<label class="bj-tup" onclick="event.stopPropagation()">📷 پھر بھی رپورٹ ہو تو بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label></div>`).join('')}</details>` : ''}
     </div>`;
   }
   // فہرست سے باہر والا ٹیسٹ (رپورٹ سے آیا): نتیجہ بدلیں یا ہٹائیں
