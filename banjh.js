@@ -595,6 +595,16 @@
     if(id === 'sti_m'){ if(t[id] && t[id].status) return false; const f = (CUR && CUR.f && CUR.f.tests) || {}; const bad = k=> t[k] && t[k].status === 'bad';
       return !((f.chlamydia && f.chlamydia.status === 'bad') || bad('semen') || bad('urine_m') || bad('semen_cs')); }
     const d = DEP[id]; return !!d && !(t[id] && t[id].status) && !(t[d] && t[d].status === 'bad'); }
+  // ایک ہی چیز دیکھنے والے ٹیسٹ — ان میں سے ایک صحیح آ جائے تو دوسرا کروانے کی ضرورت نہیں
+  const ALT = {
+    prog21: [['follicle', 'دونوں انڈا بننے (Ovulation) کی تصدیق کرتے ہیں']],
+    follicle: [['prog21', 'دونوں انڈا بننے (Ovulation) کی تصدیق کرتے ہیں']],
+    hsg: [['laparoscopy', 'دونوں نالیاں کھلی ہیں یا بند دیکھتے ہیں — Laparoscopy زیادہ پکا ٹیسٹ ہے']],
+    laparoscopy: [['hsg', 'نالیاں HSG میں کھلی آ گئیں — Laparoscopy صرف اینڈومیٹریوسس کے شبہ یا ماہر کے کہنے پر']],
+    sis: [['hysteroscopy', 'دونوں بچہ دانی کا اندر دیکھتے ہیں — Hysteroscopy زیادہ پکا ٹیسٹ ہے'], ['hsg', 'HSG میں بچہ دانی کا اندر بھی نظر آ جاتا ہے']],
+    hysteroscopy: [['sis', 'دونوں بچہ دانی کا اندر دیکھتے ہیں — Saline Sono صحیح ہو تو Hysteroscopy کی ضرورت نہیں']],
+    semen2: [],
+  };
   // باقی ٹیسٹ: ہو چکے نتیجوں کو دیکھ کر — ابھی ضروری ہے یا نہیں؛ نہیں تو [کس ٹیسٹ کی وجہ سے, کیوں]
   function needInfo(c, s, id){
     const t = c[s].tests || {}, f = (c.f && c.f.tests) || {}, m = (c.m && c.m.tests) || {};
@@ -608,6 +618,7 @@
     const mcv = (()=>{ const x = (txt(cbcK).match(/mcv[^0-9]{0,10}(\d+(\.\d+)?)/i) || [])[1]; return x ? +x : null; })();
     const pcos = st('androgen') === 'bad' || st('dheas') === 'bad' || /PCOS|LH،?\s*FSH سے دگنا/i.test(txt('d2') + txt('amh') + txt('tvs'));
     const NOTEST = '— (کسی رپورٹ پر منحصر نہیں)';
+    for(const [k, why] of (ALT[id] || [])) if(st(k) === 'ok') return [lab(t, k), why + ' — ' + ALL[k].en + ' صحیح آ گیا، اس لیے یہ کروانے کی ضرورت نہیں'];
     if(s === 'm'){
       if(['fsh_m','lh_m','testo','prl_m'].includes(id)){
         if(!semen) return [SEM, 'پہلے سیمن ٹیسٹ کروائیں — سپرم کم یا کمزور آئیں تب ہی ہارمون دیکھے جاتے ہیں'];
@@ -694,7 +705,7 @@
         const uId = s === 'm' ? 'urine_m' : 'urine_f';
         const sugarNote = (id === 'sugar_m' || id === 'sugar_f') && !st && t[uId] && t[uId].status
           ? `<div class="bj-info">ℹ پیشاب کی رپورٹ میں "Sugar: Nil" ہو تو اچھی بات ہے — مگر یہ <b>پیشاب</b> کی شوگر ہے۔ پیشاب میں شوگر تب آتی ہے جب خون کی شوگر بہت زیادہ (تقریباً 180 سے اوپر) ہو، اس لیے PCOS اور انسولین مزاحمت جیسی ہلکی خرابی اس سے پتا نہیں چلتی۔ خون کا HbA1c / شوگر ٹیسٹ الگ ضروری ہے۔</div>` : '';
-        return `<div class="bj-test${st ? ' ' + st : ''}${!st && nxt.has(id) ? ' nx' : ''}" onclick="banjhTest('${s}','${id}')">${big}${icon}<div class="bj-tb">${pill}${gi === 0 ? '<span class="bj-basic">⭐ BASIC</span> ' : ''}<b class="bj-en" dir="ltr">${esc(en)}</b> <label class="bj-tup bj-tup-h" onclick="event.stopPropagation()">📷 رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label><div class="bj-ur">${esc(ur)}</div>${labLine(id)}${followLine(id)}
+        return `<div class="bj-test${st ? ' ' + st : ''}${!st && nxt.has(id) ? ' nx' : ''}" onclick="banjhTest('${s}','${id}')">${big}${icon}<div class="bj-tb">${pill}${gi === 0 ? '<span class="bj-basic">⭐ BASIC</span> ' : ''}<b class="bj-en" dir="ltr">${esc(en)}</b> <label class="bj-tup bj-tup-h" onclick="event.stopPropagation()">📷 رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label><div class="bj-ur">${esc(ur)}</div>${(ALT[id] || []).length ? `<div class="bj-alt1">🔁 ان میں سے ایک کافی: <b dir="ltr">${esc(en)}</b> یا ${(ALT[id]).map(([k])=> `<b dir="ltr">${esc(ALL[k].en)}</b>`).join(' یا ')} — ${esc(ALT[id][0][1])}</div>` : ''}${labLine(id)}${followLine(id)}
           ${moreBox(`${followWhy(id)}${hint ? `<div class="bj-hint">❓ کیوں: ${esc(hint)}</div>` : ''}${sugarNote}${infoHtml(id)}
           <button type="button" class="bj-mok" onclick="event.stopPropagation(); banjhOk('${s}','${id}')">✓ رپورٹ صحیح تھی — خود سبز ٹک کریں</button>`)}</div></div>`;
       }).join('');
@@ -1103,6 +1114,7 @@
   .bj-sum{border:2px solid var(--gold); border-radius:10px; padding:6px 8px; margin-bottom:8px; background:var(--card);}
   .bj-st{width:100%; border-collapse:collapse; font-size:.8rem; background:#fff;} .bj-st th, .bj-st td{border:1px solid var(--border); padding:3px 5px; vertical-align:top; color:#222;} .bj-st tr.bad td:last-child{color:#c0392b;} .bj-st tr.ok td:last-child{color:#1e7a46;} .bj-st th{background:var(--card);} .bj-st tr.bad td{background:rgba(224,82,79,.08);} .bj-st tr.ok td{background:rgba(31,157,85,.06);}
   .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
+  .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
   .bj-skr{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.85rem;} .bj-skip > summary{color:var(--muted) !important;}
   .bj-cnt{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0;}
   .bj-cnt span{border-radius:12px; padding:1px 10px; font-weight:700; font-size:.85rem; color:#fff;}
