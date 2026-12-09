@@ -595,37 +595,43 @@
     if(id === 'sti_m'){ if(t[id] && t[id].status) return false; const f = (CUR && CUR.f && CUR.f.tests) || {}; const bad = k=> t[k] && t[k].status === 'bad';
       return !((f.chlamydia && f.chlamydia.status === 'bad') || bad('semen') || bad('urine_m') || bad('semen_cs')); }
     const d = DEP[id]; return !!d && !(t[id] && t[id].status) && !(t[d] && t[d].status === 'bad'); }
-  // باقی ٹیسٹ: ہو چکے نتیجوں کو دیکھ کر — ابھی ضروری ہے یا نہیں (نہیں تو وجہ)
+  // باقی ٹیسٹ: ہو چکے نتیجوں کو دیکھ کر — ابھی ضروری ہے یا نہیں؛ نہیں تو [کس ٹیسٹ کی وجہ سے, کیوں]
   function needInfo(c, s, id){
     const t = c[s].tests || {}, f = (c.f && c.f.tests) || {}, m = (c.m && c.m.tests) || {};
     const st = k=> (t[k] && t[k].status) || '';
     const txt = k=> ((t[k] && (t[k].value + ' ' + t[k].note)) || '');
-    const semen = m.semen && m.semen.status, sTxt = m.semen ? (m.semen.value + ' ' + m.semen.note) : '';
+    const lab = (T, k)=> (ALL[k] ? ALL[k].en : k) + ' ' + (T[k] && T[k].status === 'ok' ? '✓ صحیح' : T[k] && T[k].status === 'bad' ? '✗ خراب' : '(ابھی نہیں ہوا)');
+    const semen = m.semen && m.semen.status, sTxt = m.semen ? (m.semen.value + ' ' + m.semen.note) : '', SEM = lab(m, 'semen');
     const azoo = /صفر|azoo|nil sperm|no sperm|سپرم نہیں/i.test(sTxt), lowVol = /مقدار\s*کم|volume.*(low|کم)|low\s*volume|hypospermia/i.test(sTxt);
     const pus = /پس|pus|wbc|leuko/i.test(sTxt) && semen === 'bad';
-    const mcv = (()=>{ const x = (txt(s === 'm' ? 'cbc_m' : 'cbc_f').match(/mcv[^0-9]{0,10}(\d+(\.\d+)?)/i) || [])[1]; return x ? +x : null; })();
+    const cbcK = s === 'm' ? 'cbc_m' : 'cbc_f';
+    const mcv = (()=>{ const x = (txt(cbcK).match(/mcv[^0-9]{0,10}(\d+(\.\d+)?)/i) || [])[1]; return x ? +x : null; })();
     const pcos = st('androgen') === 'bad' || st('dheas') === 'bad' || /PCOS|LH،?\s*FSH سے دگنا/i.test(txt('d2') + txt('amh') + txt('tvs'));
+    const NOTEST = '— (کسی رپورٹ پر منحصر نہیں)';
     if(s === 'm'){
-      if(['fsh_m','lh_m','testo','prl_m'].includes(id)){ if(!semen) return 'پہلے Semen Analysis — اسی سے پتہ چلے گا کہ ہارمون کی ضرورت ہے یا نہیں'; if(semen === 'ok') return 'Semen Analysis صحیح ہے — ہارمون ٹیسٹ کی ضرورت نہیں'; }
-      if(id === 'tsh_m' && !(st('prl_m') === 'bad' || st('testo') === 'bad')) return 'صرف اگر Prolactin یا Testosterone خراب ہو، یا تھائرائیڈ کی علامات ہوں';
-      if(id === 'us_scrotal' && semen !== 'bad') return semen ? 'Semen Analysis صحیح ہے — ضرورت نہیں' : 'صرف اگر Semen Analysis خراب آئے';
-      if(id === 'semen_cs' && !pus) return 'صرف اگر سیمن میں پس سیلز زیادہ ہوں';
-      if((id === 'peu' || id === 'trus') && !(lowVol || azoo)) return 'صرف اگر سیمن کی مقدار بہت کم یا سپرم صفر ہوں';
-      if(id === 'asa' && !/چپک|agglut/i.test(sTxt)) return 'صرف اگر سیمن رپورٹ میں سپرم آپس میں چپکے ہوں (Agglutination)';
-      if(id === 'dfi') return semen === 'ok' ? 'صرف اگر سب نارمل ہو پھر بھی سال بھر حمل نہ ٹھہرے یا بار بار حمل ضائع ہو' : 'ماہر کا ٹیسٹ — بعد میں، ضرورت ہو تو';
-      if((id === 'karyo_m' || id === 'ymicro') && !(azoo || /ملین[^0-9]{0,6}[0-4](\.\d+)?\b|\b[0-4](\.\d+)?\s*(ملین|million)/i.test(sTxt))) return 'صرف اگر سپرم صفر یا 5 ملین/ml سے کم ہوں';
-      if(id === 'viral_m' || id === 'bg_m') return 'IUI / IVF یا حمل سے پہلے — ابھی ضرورت نہیں';
-      if(id === 'thal_m' && !(mcv != null && mcv < 80) && !(f.thal_f && f.thal_f.status === 'bad')) return mcv != null ? 'CBC میں MCV نارمل (' + mcv + ') — ضرورت نہیں' : 'صرف اگر CBC میں MCV کم ہو یا بیوی میں تھیلیسیمیا مائنر ہو';
+      if(['fsh_m','lh_m','testo','prl_m'].includes(id)){
+        if(!semen) return [SEM, 'پہلے سیمن ٹیسٹ کروائیں — سپرم کم یا کمزور آئیں تب ہی ہارمون دیکھے جاتے ہیں'];
+        if(semen === 'ok') return [SEM, 'سپرم ٹھیک ہیں، اس لیے ہارمون کی خرابی کا شبہ نہیں'];
+      }
+      if(id === 'tsh_m' && !(st('prl_m') === 'bad' || st('testo') === 'bad')) return [lab(t, 'prl_m') + '، ' + lab(t, 'testo'), 'مرد میں TSH معمول کا ٹیسٹ نہیں — صرف Prolactin یا Testosterone خراب ہو یا تھکن، وزن بدلنا جیسی علامات ہوں'];
+      if(id === 'us_scrotal' && semen !== 'bad') return [SEM, semen ? 'سپرم ٹھیک ہیں — خصیے کی رگیں (ویریکوسیل) دیکھنے کی ضرورت نہیں' : 'خصیوں کا الٹراساؤنڈ تب کرواتے ہیں جب سیمن خراب آئے'];
+      if(id === 'semen_cs' && !pus) return [SEM, semen ? 'سیمن میں پس سیلز زیادہ نہیں — انفیکشن کا شبہ نہیں' : 'یہ صرف تب جب سیمن رپورٹ میں پس سیلز زیادہ آئیں'];
+      if((id === 'peu' || id === 'trus') && !(lowVol || azoo)) return [SEM, semen ? 'سیمن کی مقدار ٹھیک ہے اور سپرم موجود ہیں — نالی بند ہونے کا شبہ نہیں' : 'یہ صرف تب جب سیمن کی مقدار بہت کم یا سپرم صفر ہوں'];
+      if(id === 'asa' && !/چپک|agglut/i.test(sTxt)) return [SEM, semen ? 'سپرم آپس میں چپکے ہوئے نہیں (Agglutination نہیں) — اینٹی باڈیز کا شبہ نہیں' : 'یہ صرف تب جب سیمن رپورٹ میں سپرم آپس میں چپکے ہوں'];
+      if(id === 'dfi') return [SEM, semen === 'ok' ? 'سپرم ٹھیک ہیں — یہ صرف تب جب سب نارمل ہو پھر بھی سال بھر حمل نہ ٹھہرے یا بار بار حمل ضائع ہو' : 'ماہر کا ٹیسٹ — بعد کے مرحلے میں، ضرورت ہو تو'];
+      if((id === 'karyo_m' || id === 'ymicro') && !(azoo || /ملین[^0-9]{0,6}[0-4](\.\d+)?\b|\b[0-4](\.\d+)?\s*(ملین|million)/i.test(sTxt))) return [SEM, semen ? 'سپرم صفر یا بہت کم (5 ملین سے کم) نہیں — جینیاتی وجہ کا شبہ نہیں' : 'یہ صرف تب جب سپرم صفر یا 5 ملین/ml سے کم ہوں'];
+      if(id === 'viral_m' || id === 'bg_m') return [NOTEST, 'یہ IUI / IVF یا حمل سے پہلے کروایا جاتا ہے — ابھی کی تشخیص میں ضرورت نہیں'];
+      if(id === 'thal_m' && !(mcv != null && mcv < 80) && !(f.thal_f && f.thal_f.status === 'bad')) return [lab(t, cbcK) + (mcv != null ? ' (MCV ' + mcv + ')' : ''), mcv != null ? 'MCV نارمل ہے — تھیلیسیمیا مائنر کا شبہ نہیں' : 'یہ صرف تب جب CBC میں MCV کم ہو یا بیوی میں تھیلیسیمیا مائنر ہو'];
     } else {
-      if(id === 'hvs') return 'صرف اگر لیکوریا، بدبو، خارش یا جلن ہو';
-      if(id === 'follicle' && !(st('prog21') === 'bad' || pcos)) return st('prog21') === 'ok' ? 'Progesterone صحیح — انڈا بن رہا ہے، ضرورت نہیں' : 'صرف اگر Progesterone کم آئے یا ماہواری بے قاعدہ ہو';
-      if((id === 'insulin' || id === 'lipid') && !pcos) return 'صرف PCOS یا موٹاپے میں — مردانہ ہارمون نارمل ہیں';
-      if(id === 'vitd') return 'مددگار ٹیسٹ — ضروری نہیں، بعد میں کروا سکتے ہیں';
-      if(['sis','hysteroscopy','laparoscopy'].includes(id)) return 'ماہر کا فیصلہ — صرف اگر الٹراساؤنڈ یا HSG خراب ہو، یا علاج کے باوجود سال بھر حمل نہ ٹھہرے';
-      if(id === 'viral_f' || id === 'bg_f') return 'حمل یا IVF سے پہلے — ابھی ضرورت نہیں';
-      if(id === 'thal_f' && !(mcv != null && mcv < 80) && !(m.thal_m && m.thal_m.status === 'bad')) return mcv != null ? 'CBC میں MCV نارمل (' + mcv + ') — ضرورت نہیں' : 'صرف اگر CBC میں MCV کم ہو';
-      if(id === 'apla' || id === 'karyo_f') return 'صرف اگر 2 یا زیادہ بار حمل ضائع ہوا ہو';
-      if(id === 'pap') return '21 سال سے اوپر، ہر 3 سال — بانجھ پن کا لازمی ٹیسٹ نہیں';
+      if(id === 'hvs') return ['علامات (لیکوریا، بدبو، خارش)', 'انفیکشن Chlamydia PCR سے دیکھا جاتا ہے — HVS صرف تب جب یہ علامات ہوں'];
+      if(id === 'follicle' && !(st('prog21') === 'bad' || pcos)) return [lab(t, 'prog21'), st('prog21') === 'ok' ? 'Progesterone ٹھیک ہے، یعنی انڈا بن کر پھٹ رہا ہے — انڈا دیکھنے کی ضرورت نہیں' : 'پہلے Progesterone — کم آئے یا ماہواری بے قاعدہ ہو تب ہی'];
+      if((id === 'insulin' || id === 'lipid') && !pcos) return [lab(t, 'androgen') + '، ' + lab(t, 'dheas'), 'مردانہ ہارمون نارمل ہیں — PCOS کا شبہ نہیں (موٹاپا ہو تو کروا لیں)'];
+      if(id === 'vitd') return [NOTEST, 'مددگار ٹیسٹ — بانجھ پن کی تشخیص کے لیے لازمی نہیں'];
+      if(['sis','hysteroscopy','laparoscopy'].includes(id)) return [lab(t, 'tvs') + '، ' + lab(t, 'hsg'), 'یہ ماہر کے ٹیسٹ ہیں — صرف تب جب الٹراساؤنڈ یا HSG خراب ہو، یا علاج کے باوجود سال بھر حمل نہ ٹھہرے'];
+      if(id === 'viral_f' || id === 'bg_f') return [NOTEST, 'یہ حمل یا IVF سے پہلے کروایا جاتا ہے — ابھی کی تشخیص میں ضرورت نہیں'];
+      if(id === 'thal_f' && !(mcv != null && mcv < 80) && !(m.thal_m && m.thal_m.status === 'bad')) return [lab(t, cbcK) + (mcv != null ? ' (MCV ' + mcv + ')' : ''), mcv != null ? 'MCV نارمل ہے — تھیلیسیمیا مائنر کا شبہ نہیں' : 'یہ صرف تب جب CBC میں MCV کم ہو'];
+      if(id === 'apla' || id === 'karyo_f') return ['حمل ضائع ہونے کی تاریخ', 'صرف تب جب 2 یا زیادہ بار حمل ضائع ہوا ہو'];
+      if(id === 'pap') return [NOTEST, 'بچہ دانی کے منہ کی عام جانچ ہے، بانجھ پن کا ٹیسٹ نہیں — 21 سال سے اوپر ہر 3 سال'];
     }
     return null;
   }
@@ -722,7 +728,7 @@
         <div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div></div>` : ''}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
       ${stages || '<div class="bj-hint">✅ ابھی کوئی اور ٹیسٹ ضروری نہیں</div>'}
-      ${skipL.length ? `<details class="bj-tdet bj-skip"><summary>⏸ ابھی ضرورت نہیں (${skipL.length}) — وجہ کے ساتھ</summary>${skipL.map(id=> `<div class="bj-skr"><b dir="ltr">${esc(ALL[id].en)}</b> — ${esc(ALL[id].ur)}<div class="bj-hint">↳ ${esc(needInfo(c, s, id))}</div><label class="bj-tup" onclick="event.stopPropagation()">📷 پھر بھی رپورٹ ہو تو بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label></div>`).join('')}</details>` : ''}
+      ${skipL.length ? `<details class="bj-tdet bj-skip" open><summary>⏸ ان ٹیسٹوں کی ابھی ضرورت نہیں (${skipL.length}) — کس ٹیسٹ کی وجہ سے اور کیوں</summary>${skipL.map(id=> `<div class="bj-skr"><b dir="ltr">${esc(ALL[id].en)}</b> — ${esc(ALL[id].ur)}${(n=> `<div class="bj-why"><span>🔎 کس ٹیسٹ کی وجہ سے:</span> <b dir="auto">${esc(n[0])}</b></div><div class="bj-why"><span>❓ کیوں ضرورت نہیں:</span> ${esc(n[1])}</div>`)(needInfo(c, s, id))}<label class="bj-tup" onclick="event.stopPropagation()">📷 پھر بھی رپورٹ ہو تو بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label></div>`).join('')}</details>` : ''}
     </div>`;
   }
   // فہرست سے باہر والا ٹیسٹ (رپورٹ سے آیا): نتیجہ بدلیں یا ہٹائیں
@@ -1096,6 +1102,7 @@
   .bj-en{font-family:Poppins, Arial, sans-serif; font-size:.95rem; display:inline-block; direction:ltr; unicode-bidi:isolate;}
   .bj-sum{border:2px solid var(--gold); border-radius:10px; padding:6px 8px; margin-bottom:8px; background:var(--card);}
   .bj-st{width:100%; border-collapse:collapse; font-size:.8rem; background:#fff;} .bj-st th, .bj-st td{border:1px solid var(--border); padding:3px 5px; vertical-align:top; color:#222;} .bj-st tr.bad td:last-child{color:#c0392b;} .bj-st tr.ok td:last-child{color:#1e7a46;} .bj-st th{background:var(--card);} .bj-st tr.bad td{background:rgba(224,82,79,.08);} .bj-st tr.ok td{background:rgba(31,157,85,.06);}
+  .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
   .bj-skr{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.85rem;} .bj-skip > summary{color:var(--muted) !important;}
   .bj-cnt{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0;}
   .bj-cnt span{border-radius:12px; padding:1px 10px; font-weight:700; font-size:.85rem; color:#fff;}
