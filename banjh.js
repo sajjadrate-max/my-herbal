@@ -660,7 +660,7 @@
       const ok = d.r.status === 'ok';
       const head = ALL[d.key] ? labLine(d.key) + (d.r.status === 'bad' ? followLine(d.key) : '') : '';
       const detail = `${d.r.status === 'bad' ? followWhy(d.key) : ''}
-        ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) : ''}<button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelResult('${s}',${JSON.stringify(d.key).replace(/"/g, '&quot;')})">🗑 نتیجہ ڈیلیٹ کریں</button>`;
+        ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) : ''}${d.r.status === 'bad' && ALL[d.key] ? `<button type="button" class="bj-mok" onclick="event.stopPropagation(); banjhOk('${s}','${d.key}')">✓ یہ صحیح ہے — خود سبز ٹک کریں</button> ` : ''}<button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelResult('${s}',${JSON.stringify(d.key).replace(/"/g, '&quot;')})">🗑 نتیجہ ڈیلیٹ کریں</button>`;
       return `<div class="bj-done ${d.r.status}" onclick="${d.tap}"><span class="bj-big ${d.r.status}">${ok ? '✓' : '✗'}</span><span class="bj-no ${d.r.status}">${i + 1}</span><span class="bj-pill ${d.r.status}">${ok ? '✓ صحیح' : '✗ خراب'}</span>
         <div class="bj-tb">${d.r.manual ? `<div><span class="bj-man">✋ آپ نے خود ٹک کیا</span>${ALL[d.key] ? ` <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhUndo('${s}','${d.key}')">↩ ٹک واپس لیں</button>` : ''}</div>` : ''}<b class="bj-en" dir="ltr">${esc(d.en)}</b>${d.ur ? ` <span class="bj-ur">— ${esc(d.ur)}</span>` : ''}${ALL[d.key] ? ` <label class="bj-tup bj-tup-h" onclick="event.stopPropagation()">📷 رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${d.key}')"></label>` : ''}
         ${ok ? `<details class="bj-tdet bj-okdet" onclick="event.stopPropagation()"><summary>تفصیل دیکھیں — ویلیو، رپورٹ، لیب نام</summary><div class="bj-okin">${head}${detail}</div></details>` : head + moreBox(detail, 'ویلیو، رپورٹ اور تفصیل دیکھیں')}</div></div>`;
@@ -848,10 +848,10 @@
   };
   // رپورٹ نہیں بھیجی مگر صحیح تھی: خود سبز ٹک (نشان کے ساتھ کہ ہاتھ سے لگایا)
   window.banjhOk = async (s, id)=>{
-    const v = prompt(ALL[id].en + ' — رپورٹ صحیح تھی\n\nویلیو لکھیں (اختیاری، مثلاً 2.4 ng/ml) — خالی چھوڑ کر OK بھی دبا سکتے ہیں:', '');
+    const c = CUR, prev = c[s].tests[id];
+    const v = prompt(ALL[id].en + ' — رپورٹ صحیح ہے\n\nویلیو لکھیں (اختیاری، مثلاً 2.4 ng/ml) — خالی چھوڑ کر OK بھی دبا سکتے ہیں:', prev && prev.value || '');
     if(v === null) return;
-    const c = CUR;
-    c[s].tests[id] = { status:'ok', value: v.trim(), note:'نارمل (رپورٹ کے مطابق — خود لکھا)', date: Date.now(), manual: true };
+    c[s].tests[id] = { status:'ok', rep: prev && prev.rep, value: v.trim(), note:'نارمل (رپورٹ کے مطابق — خود لکھا)', date: Date.now(), manual: true };
     c[s].next = (c[s].next || []).filter(x=> x !== id);
     c.log.push({ t:Date.now(), side:s, text: ALL[id].name + ': ✓ صحیح' + (v.trim() ? ' — ' + v.trim() : '') + ' (خود ٹک کیا)' });
     await put(c); render();
