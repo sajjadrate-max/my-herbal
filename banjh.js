@@ -295,7 +295,7 @@
     rubella: 'IgG 10 IU/ml یا زیادہ = حفاظت موجود (کم ہو تو ٹیکہ)',
     follicle: 'ایک بڑا انڈا 18–24 mm تک بن کر پھٹ جائے · بچہ دانی کی تہہ (Endometrium) 7–8 mm یا زیادہ',
     androgen: 'عورت میں 0.07–0.8 ng/ml (7–80 ng/dl) — 0.8 سے زیادہ = زیادہ',
-    dheas: 'عورت میں تقریباً 35–350 µg/dl (عمر کے مطابق) — 350 سے زیادہ = زیادہ',
+    dheas: 'عمر کے مطابق: 18–20 سال 51–321 · 21–30 سال 18–391 · 31–40 سال 23–266 µg/dl',
     vitd: '30–100 ng/ml (20–29 = ناکافی · 20 سے کم = کمی)',
     sis: 'بچہ دانی کے اندر کوئی پولیپ، رسولی یا پردہ نہیں',
     hysteroscopy: 'بچہ دانی اندر سے نارمل، نالیوں کے منہ کھلے',
@@ -528,7 +528,7 @@
     androgen: v=>{ let t = numAfter(v, /testosterone/); if(t == null) t = /dhea/i.test(v) ? null : firstNum(v); if(t == null) return null; const t0 = t; if(/ng\s*\/\s*dl/i.test(v) || t > 5) t = t / 100;
       return t > 0.8 ? [1, 'Testosterone زیادہ (' + t0 + ') — مردانہ ہارمون زیادہ، PCOS کا شبہ'] : [0, 'نارمل']; },
     dheas: v=>{ let d = numAfter(v, /dhea/); if(d == null) d = /testosterone/i.test(v) ? null : firstNum(v); if(d == null) return null;
-      return d > 350 ? [1, 'DHEA-S زیادہ (' + d + ') — Adrenal سے مردانہ ہارمون زیادہ'] : [0, 'نارمل']; },
+      return d > 391 ? [1, 'DHEA-S زیادہ (' + d + ') — Adrenal سے مردانہ ہارمون زیادہ (21–30 سال کی حد 18–391)'] : [0, 'نارمل (21–30 سال کی حد 18–391)']; },
     ohp17: v=>{ const x = firstNum(v); if(x == null) return null; return x > 2 ? [1, '17-OHP زیادہ — CAH کا شبہ'] : [0, 'نارمل']; },
     rubella: v=>{ const x = firstNum(v); if(/negative|non.?reactive|منفی/i.test(v)) return [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ']; if(x == null) return null; return x < 10 ? [1, 'روبیلا سے حفاظت نہیں — حمل سے پہلے ٹیکہ'] : [0, 'حفاظت موجود']; },
     urine_f: v=>{ const p = /پس|pus/i.test(v) ? maxRange(String(v).split(/پس\s*سیلز|pus\s*cells?/i)[1]) : null; if(p == null) return null; return p > 5 ? [1, 'پیشاب میں پس سیلز زیادہ (5 سے اوپر)'] : null; },
