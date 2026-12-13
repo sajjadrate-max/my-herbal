@@ -696,6 +696,37 @@
     if(B('vitd')) add('وٹامن ڈی کی کمی', ['مددگار وجہ ہے، اصل وجہ نہیں — ساتھ میں پوری کریں۔']);
     return G;
   }
+  // ---------- 👉 آگے کیا کریں: خراب ٹیسٹوں کا اگلا قدم، باقی ضروری ٹیسٹ، یا سب صحیح ہو تو آگے کا راستہ ----------
+  const NEXTSTEP = {
+    prl_f:'Prolactin صبح آرام سے دوبارہ کروائیں + Macroprolactin — پکا زیادہ ہو تو علاج، 2–3 ماہ بعد دوبارہ ٹیسٹ',
+    prl_m:'Prolactin صبح آرام سے دوبارہ کروائیں — پکا زیادہ ہو تو علاج، 2–3 ماہ بعد دوبارہ ٹیسٹ',
+    prog21:'اگلے چکر میں صحیح دن (ماہواری سے 7 دن پہلے) Progesterone دوبارہ + Follicle Scan سے انڈا بنتا دیکھیں',
+    tsh_f:'Free T4 + Anti-TPO کروائیں، تھائیرائیڈ کا علاج — 6–8 ہفتے بعد TSH دوبارہ', tsh_m:'Free T4 کروائیں، تھائیرائیڈ کا علاج — 6–8 ہفتے بعد TSH دوبارہ',
+    amh:'انڈوں کا ذخیرہ کم — دیر نہ کریں، جلد ماہر / IVF سینٹر سے مشورہ',
+    d2:'FSH زیادہ ہو تو ماہر سے؛ LH، FSH سے دگنا ہو تو Testosterone، DHEA-S، Insulin (PCOS)',
+    androgen:'Insulin + Lipid + 17-OH Progesterone کروائیں؛ وزن کم کریں (PCOS)', dheas:'17-OH Progesterone کروائیں؛ Insulin + Lipid (PCOS)',
+    urine_f:'Urine Culture کروائیں — اسی کے مطابق علاج، پھر Urine دوبارہ', urine_m:'Urine Culture کروائیں — اسی کے مطابق علاج، پھر Urine دوبارہ',
+    ucs_f:'کلچر کے مطابق اینٹی بائیوٹک کا کورس پورا، پھر Urine دوبارہ', ucs_m:'کلچر کے مطابق اینٹی بائیوٹک کا کورس پورا، پھر Urine دوبارہ',
+    cbc_f:'خون کی کمی پوری کریں — 1–2 ماہ بعد CBC دوبارہ', cbc_m:'خون کی کمی پوری کریں — 1–2 ماہ بعد CBC دوبارہ',
+    sugar_f:'شوگر قابو میں کریں — 3 ماہ بعد HbA1c دوبارہ', sugar_m:'شوگر قابو میں کریں — 3 ماہ بعد HbA1c دوبارہ',
+    vitd:'وٹامن ڈی پوری کریں — 3 ماہ بعد دوبارہ', hsg:'نالیاں بند/خراب — ماہر سے: Laparoscopy یا IVF کا فیصلہ',
+    chlamydia:'میاں بیوی دونوں کا علاج ساتھ — 3 ماہ بعد دوبارہ ٹیسٹ، پھر HSG', hvs:'HVS کلچر کے مطابق علاج، شوہر بھی ساتھ',
+    tvs:'الٹراساؤنڈ میں جو ملا (رسولی، سسٹ، PCOS) اس کے مطابق ماہر سے', rubella:'حمل سے پہلے روبیلا کا ٹیکہ — ٹیکے کے بعد 1 ماہ حمل سے بچیں',
+    semen:'FSH، LH، Testosterone، Prolactin + Scrotal Doppler کروائیں — علاج کے 3 ماہ بعد سیمن دوبارہ', semen2:'ماہر (یورولوجسٹ) سے — ہارمون اور الٹراساؤنڈ کے مطابق',
+    testo:'FSH، LH، Prolactin دیکھیں — ٹیسٹوسٹیرون کی گولی/ٹیکہ ہرگز نہیں', fsh_m:'خصیے کی کمزوری کا شبہ — یورولوجسٹ؛ Karyotype / Y-Microdeletion',
+    lh_m:'FSH اور Testosterone کے ساتھ دیکھیں — یورولوجسٹ', semen_cs:'کلچر کے مطابق اینٹی بائیوٹک — پھر سیمن دوبارہ', us_scrotal:'ویریکوسیل ہو تو یورولوجسٹ سے آپریشن/علاج کا فیصلہ',
+    insulin:'وزن کم، ورزش، میٹھا کم — انسولین کی مزاحمت کا علاج', lipid:'چکنائی کم، ورزش — 3 ماہ بعد دوبارہ', ohp17:'اینڈوکرائنولوجسٹ سے — CAH کی تصدیق', ft4:'تھائیرائیڈ کا علاج ماہر سے'
+  };
+  function nextSteps(c, s, badD, needIds){
+    const out = [];
+    badD.forEach(d=> out.push(['✗ ' + d.en, NEXTSTEP[d.key] || 'علاج کے بعد یہی ٹیسٹ دوبارہ کروائیں']));
+    if(needIds.length) out.push(['⏳ یہ ٹیسٹ کروائیں', needIds.map(id=> ALL[id].en).join('، ')]);
+    if(!badD.length && !needIds.length){
+      if(s === 'm') out.push(['✅ مرد کے سب ضروری ٹیسٹ صحیح', 'مرد میں ابھی مزید ٹیسٹ یا علاج کی ضرورت نہیں — توجہ بیوی کے ٹیسٹوں پر۔ سگریٹ/نسوار سے پرہیز، وزن اور نیند ٹھیک رکھیں۔ سال بھر حمل نہ ہو تو سیمن دوبارہ۔']);
+      else out.push(['✅ عورت کے سب ضروری ٹیسٹ صحیح', 'ماہواری کے دن 10 سے 18 کے درمیان ہر دوسرے دن ہمبستری کریں (انڈا بننے کے دن)۔ فولک ایسڈ روزانہ شروع کر دیں۔ 6 ماہ تک قدرتی کوشش — حمل نہ ہو تو ماہر سے IUI کا مشورہ؛ عمر 35 سے زیادہ ہو تو 6 ماہ بعد ہی۔']);
+    } else if(!badD.length) out.push(['ℹ ابھی تک کوئی خرابی نہیں', 'اوپر والے ٹیسٹ کروا کر رپورٹ بھیجیں — پھر اگلا قدم یہاں خود لکھا آئے گا۔']);
+    return out;
+  }
   function nextFor(c, s){
     const t = c[s].tests, sug = (c[s].next || []).filter(id=> ALL[id] && !(t[id] && t[id].status));
     if(sug.length) return sug;
@@ -788,6 +819,7 @@
         ${treat.length ? `<div class="bj-treat"><b>🩺 مسئلے (${treat.length}):</b><ol>${treat.map(x=> `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
         ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 کون سی خرابی کس کی وجہ سے — پہلے کیا ٹھیک کریں (${G.length})</summary>${G.map(([h, pts])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>` : '')(linkGuide(c, s))}
         <div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div></div>` : ''}
+      ${(N=> `<details class="bj-tdet bj-nextb"><summary>👉 آگے کیا کرنا ہے (${N.length})</summary>${N.map(([h, x])=> `<div class="bj-gc"><b dir="auto">${esc(h)}</b><div>${esc(x)}</div></div>`).join('')}</details>`)(nextSteps(c, s, badD, order.filter(id=> !(t[id] && t[id].status) && !hiddenT(t, id) && !needInfo(c, s, id))))}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
       ${stages || '<div class="bj-hint">✅ ابھی کوئی اور ٹیسٹ ضروری نہیں</div>'}
       ${skipL.length ? `<details class="bj-tdet bj-skip"><summary>⏸ ان ٹیسٹوں کی ابھی ضرورت نہیں (${skipL.length}) — کس ٹیسٹ کی وجہ سے اور کیوں</summary>${skipL.map(id=> `<div class="bj-skr"><b dir="ltr">${esc(ALL[id].en)}</b> — ${esc(ALL[id].ur)}${(n=> `<div class="bj-why"><span>🔎 کس ٹیسٹ کی وجہ سے:</span> <b dir="auto">${esc(n[0])}</b></div><div class="bj-why"><span>❓ کیوں ضرورت نہیں:</span> ${esc(n[1])}</div>`)(needInfo(c, s, id))}<label class="bj-tup" onclick="event.stopPropagation()">📷 پھر بھی رپورٹ ہو تو بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label></div>`).join('')}</details>` : ''}
@@ -1166,6 +1198,7 @@
   .bj-st{width:100%; border-collapse:collapse; font-size:.8rem; background:#fff;} .bj-st th, .bj-st td{border:1px solid var(--border); padding:3px 5px; vertical-align:top; color:#222;} .bj-st tr.bad td:last-child{color:#c0392b;} .bj-st tr.ok td:last-child{color:#1e7a46;} .bj-st th{background:var(--card);} .bj-st tr.bad td{background:rgba(224,82,79,.08);} .bj-st tr.ok td{background:rgba(31,157,85,.06);}
   .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
+  .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gc{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.86rem; line-height:1.9;} .bj-gc ul{margin:2px 18px 0 0; padding:0;} .bj-gc b{color:#b03a37;}
   .bj-skr{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.85rem;} .bj-skip > summary{color:var(--muted) !important;}
   .bj-cnt{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0;}
