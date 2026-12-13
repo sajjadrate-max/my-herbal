@@ -666,6 +666,7 @@
     const t = c[s].tests || {}, B = k=> t[k] && t[k].status === 'bad', O = k=> t[k] && t[k].status === 'ok';
     const v = k=> (t[k] && t[k].value) || '';
     const prl = s === 'f' ? 'prl_f' : 'prl_m', tsh = s === 'f' ? 'tsh_f' : 'tsh_m';
+    const nm = k=> ALL[k] ? ALL[k].en : k, todo = ks=> ks.filter(k=> !O(k)).map(nm);
     const tshHigh = B(tsh) && /زیادہ|کم ہے|hypo/i.test((t[tsh].note || '') + ' TSH زیادہ') && !/TSH کم/.test(t[tsh].note || '');
     const G = [];
     const add = (title, pts, med)=> G.push([title, pts, med]);
@@ -685,22 +686,26 @@
       ], B('prog21') ? '' : 'cabergoline');
       if(B('prog21')) add('Progesterone کم — ٹیسٹ کا دن ٹھیک تھا؟', [
         '"Day-21" صرف 28 دن کے ماہواری چکر میں درست ہے۔ اصل اصول: ٹیسٹ اگلی ماہواری سے تقریباً ایک ہفتہ پہلے ہو۔ چکر 32 یا 35 دن کا ہو تو Day-21 کی رپورٹ غلط طور پر کم آ سکتی ہے۔',
-        B(prl) ? 'یہاں Prolactin بھی زیادہ ہے — اوپر والا نکتہ دیکھیں، پہلے وہی ٹھیک کریں۔' : 'Prolactin اور TSH صحیح ہوں تو کمزور Ovulation کی وجہ PCOS یا وزن ہو سکتا ہے — Follicle Scan سے انڈا بنتا دیکھیں۔'
+        B(prl) ? 'یہاں Prolactin بھی زیادہ ہے — اوپر والا نکتہ دیکھیں، پہلے وہی ٹھیک کریں۔' : [
+          O(prl) && O(tsh) ? 'Prolactin ✓ اور TSH ✓ صحیح ہیں — یہ وجہ نہیں۔' : (todo([prl, tsh]).length ? 'پہلے ' + todo([prl, tsh]).join(' اور ') + ' دیکھیں — یہ بھی وجہ ہو سکتے ہیں۔' : ''),
+          (O('androgen') && O('dheas')) ? 'مردانہ ہارمون (Testosterone، DHEA-S) ✓ صحیح — PCOS کا شبہ کم؛ وزن زیادہ ہو تو وزن کم کرنا مفید۔' : 'کمزور Ovulation کی وجہ PCOS یا وزن ہو سکتا ہے — Testosterone اور DHEA-S دیکھیں۔',
+          O('follicle') ? '' : 'Follicle Scan سے انڈا بنتا اور پھٹتا دیکھیں۔'
+        ].filter(Boolean).join(' ')
       ], (B(prl) || tshHigh) ? '' : 'letrozole');
       if(tshHigh && (B(prl) || B('prog21'))) add('تھائیرائیڈ پہلے ٹھیک کریں', [
         'TSH زیادہ (تھائیرائیڈ کم) ہو تو Prolactin بڑھ جاتا ہے اور Ovulation کمزور ہوتا ہے۔',
         'تھائیرائیڈ ٹھیک ہونے پر Prolactin اور Progesterone اکثر خود ٹھیک ہو جاتے ہیں — 6–8 ہفتے بعد دوبارہ ٹیسٹ۔'
       ], 'levothyroxine');
       if(B('androgen') || B('dheas') || /PCOS|دگنا/.test((t.d2 && t.d2.note) || '')) add('مردانہ ہارمون زیادہ / PCOS کا شبہ', [
-        'PCOS میں انڈا بننا کمزور یا بند ہوتا ہے — Progesterone کم آنے کی یہ بھی وجہ ہو سکتی ہے۔',
-        'وزن 5–10٪ کم ہونے سے اکثر Ovulation خود بحال ہو جاتا ہے۔ Insulin اور Lipid ٹیسٹ سے انسولین کی مزاحمت دیکھیں۔'
+        'PCOS میں انڈا بننا کمزور یا بند ہوتا ہے' + (B('prog21') ? ' — یہاں Progesterone کم آنے کی یہ بھی وجہ ہو سکتی ہے۔' : '۔'),
+        'وزن 5–10٪ کم ہونے سے اکثر Ovulation خود بحال ہو جاتا ہے۔' + (todo(['insulin','lipid']).length ? ' ' + todo(['insulin','lipid']).join(' اور ') + ' سے انسولین کی مزاحمت دیکھیں۔' : ''),
       ]);
       if(B('amh')) add('AMH کم — انڈوں کا ذخیرہ کم', ['وقت ضائع نہ کریں — جلد ماہر (IVF سینٹر) سے مشورہ۔ دوسری خرابیاں بھی ساتھ جلد ٹھیک کریں۔']);
     } else {
       if(B('semen')) add('سیمن خراب — وجہ ہارمون اور الٹراساؤنڈ بتائیں گے', [
-        'FSH زیادہ ہو تو خرابی خصیے میں ہے؛ FSH/LH کم ہوں تو دماغی غدود سے حکم کم ہے (یہ قابلِ علاج ہے)۔',
-        'Prolactin زیادہ ہو تو پہلے وہی ٹھیک کریں — Testosterone اور سپرم اکثر خود بہتر ہو جاتے ہیں۔',
-        'ویریکوسیل (خصیے کی رگیں پھولنا) سپرم کم کرنے کی عام اور قابلِ علاج وجہ ہے — Scrotal Doppler۔',
+        (t.fsh_m && t.fsh_m.status) ? (B('fsh_m') ? 'FSH خراب ہے — ' + (t.fsh_m.note || '') : 'FSH ✓ صحیح — خصیہ ٹھیک کام کر رہا ہے؛ وجہ کہیں اور ہے۔') : 'FSH اور LH کروائیں — FSH زیادہ ہو تو خرابی خصیے میں، FSH/LH کم ہوں تو دماغی غدود سے حکم کم (قابلِ علاج)۔',
+        O(prl) ? 'Prolactin ✓ صحیح — یہ وجہ نہیں۔' : (B(prl) ? 'Prolactin زیادہ ہے — پہلے وہی ٹھیک کریں، Testosterone اور سپرم اکثر خود بہتر ہو جاتے ہیں۔' : 'Prolactin بھی کروائیں — زیادہ ہو تو پہلے وہی ٹھیک کریں۔'),
+        O('us_scrotal') ? 'Scrotal Doppler ✓ صحیح — ویریکوسیل نہیں۔' : (B('us_scrotal') ? 'Scrotal Doppler خراب (ویریکوسیل) — یورولوجسٹ سے علاج، یہ سپرم کم کرنے کی قابلِ علاج وجہ ہے۔' : 'ویریکوسیل (خصیے کی رگیں پھولنا) عام اور قابلِ علاج وجہ ہے — Scrotal Doppler کروائیں۔'),
         'سپرم بننے میں 3 ماہ لگتے ہیں — علاج کے 3 ماہ بعد سیمن دوبارہ۔ ٹیسٹوسٹیرون کی گولی/ٹیکہ ہرگز نہیں۔'
       ], B(prl) ? '' : 'carnitine');
       if(B(prl) && B('testo')) add('Prolactin پہلے — Testosterone اکثر خود ٹھیک ہو جاتا ہے', ['بڑھا ہوا Prolactin دماغ سے آنے والا حکم (LH) کم کرتا ہے، جس سے Testosterone کم ہوتا ہے۔ پہلے Prolactin ٹھیک کریں۔'], 'cabergoline');
@@ -712,6 +717,7 @@
     // صرف پہلے والے علاج کی دوا: تھائیرائیڈ کم ہو تو پہلے وہی، Prolactin کی دوا بعد میں
     if(G.some(x=> x[2] === 'levothyroxine')) G.forEach(x=>{ if(x[2] === 'cabergoline') x[2] = ''; });
     let seen = false; G.forEach(x=>{ if(x[2]){ if(seen) x[2] = ''; seen = true; } });
+    G.forEach(x=>{ x[1] = x[1].filter(Boolean); });
     return G;
   }
   // ---------- 👉 آگے کیا کریں: خراب ٹیسٹوں کا اگلا قدم، باقی ضروری ٹیسٹ، یا سب صحیح ہو تو آگے کا راستہ ----------
@@ -737,7 +743,17 @@
   };
   function nextSteps(c, s, badD, needIds){
     const out = [];
-    badD.forEach(d=> out.push(['✗ ' + d.en, NEXTSTEP[d.key] || 'علاج کے بعد یہی ٹیسٹ دوبارہ کروائیں']));
+    const t = c[s].tests || {}, ok = k=> t[k] && t[k].status === 'ok', nm = k=> ALL[k] ? ALL[k].en : k;
+    const left = ks=> ks.filter(k=> !ok(k)).map(nm);
+    const DYN = {
+      semen: ()=>{ const l = left(['fsh_m','lh_m','testo','prl_m','us_scrotal']); return (l.length ? l.join('، ') + ' کروائیں — ' : 'ہارمون اور الٹراساؤنڈ صحیح ہیں — یورولوجسٹ سے مشورہ؛ ') + 'علاج کے 3 ماہ بعد سیمن دوبارہ'; },
+      prog21: ()=> 'اگلے چکر میں صحیح دن (ماہواری سے 7 دن پہلے) Progesterone دوبارہ' + (ok('follicle') ? '' : ' + Follicle Scan سے انڈا بنتا دیکھیں'),
+      androgen: ()=>{ const l = left(['insulin','lipid','ohp17']); return (l.length ? l.join(' + ') + ' کروائیں؛ ' : '') + 'وزن کم کریں (PCOS)'; },
+      dheas: ()=>{ const l = left(['ohp17','insulin','lipid']); return l.length ? l.join(' + ') + ' کروائیں' : 'ماہر سے مشورہ'; },
+      testo: ()=>{ const l = left(['fsh_m','lh_m','prl_m']); return (l.length ? l.join('، ') + ' دیکھیں — ' : '') + 'ٹیسٹوسٹیرون کی گولی/ٹیکہ ہرگز نہیں'; },
+      prl_f: ()=> 'Prolactin صبح آرام سے دوبارہ کروائیں + Macroprolactin' + (ok('tsh_f') ? '' : ' + TSH') + ' — پکا زیادہ ہو تو علاج، 2–3 ماہ بعد دوبارہ ٹیسٹ'
+    };
+    badD.forEach(d=> out.push(['✗ ' + d.en, DYN[d.key] ? DYN[d.key]() : (NEXTSTEP[d.key] || 'علاج کے بعد یہی ٹیسٹ دوبارہ کروائیں')]));
     if(needIds.length) out.push(['⏳ یہ ٹیسٹ کروائیں', needIds.map(id=> ALL[id].en).join('، ')]);
     if(!badD.length && !needIds.length){
       if(s === 'm') out.push(['✅ مرد کے سب ضروری ٹیسٹ صحیح', 'مرد میں ابھی مزید ٹیسٹ یا علاج کی ضرورت نہیں — توجہ بیوی کے ٹیسٹوں پر۔ سگریٹ/نسوار سے پرہیز، وزن اور نیند ٹھیک رکھیں۔ سال بھر حمل نہ ہو تو سیمن دوبارہ۔']);
