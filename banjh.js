@@ -838,9 +838,9 @@
           <div class="bj-hint">جو ${dn} ٹیسٹ ہو چکے ان میں سے <b style="color:#1f9d55;">${po}٪ صحیح</b> اور <b style="color:#e0524f;">${pb}٪ خراب</b> · کل ${tot} میں سے ${dn} ٹیسٹ ہو گئے (${pd}٪ مکمل)</div>` : '<div class="bj-hint">ابھی کوئی ٹیسٹ نہیں ہوا</div>'}
         </div>` + (dn ? `<details class="bj-tdet bj-sum"><summary>📋 سب نتیجوں کا خلاصہ — ویلیو اور فیصلہ ایک نظر میں</summary>
           <table class="bj-st"><tr><th>ٹیسٹ</th><th>ویلیو</th><th>فیصلہ</th></tr>${okD.concat(badD).map(d=> `<tr class="${d.r.status}"><td dir="ltr">${esc(d.en)}</td><td dir="ltr">${esc(d.r.value || '—')}</td><td>${d.r.status === 'ok' ? '✓' : '✗'} ${esc(d.r.note || '')}${d.r.manual ? ' <small>(خود ٹک)</small>' : ''}</td></tr>`).join('')}</table></details>` : ''); })()}
-      <div class="bj-box ok"><div class="bj-bh">✅ صحیح ٹیسٹ (${okD.length}) — دوبارہ کروانے کی ضرورت نہیں</div>
+      <details class="bj-box ok bj-okbox"><summary class="bj-bh">✅ صحیح ٹیسٹ (${okD.length}) — دوبارہ کروانے کی ضرورت نہیں</summary>
         ${okD.length ? okD.map(row).join('') : '<div class="bj-hint">ابھی کوئی ٹیسٹ صحیح نہیں آیا — نارمل رپورٹ بھیجیں تو یہاں سبز ✓ کے ساتھ آ جائے گا۔</div>'}
-      </div>
+      </details>
       ${badD.length ? `<div class="bj-box bad"><div class="bj-bh">❌ خراب ٹیسٹ (${badD.length}) — پہلے ان کا علاج مکمل کریں، پھر یہی ٹیسٹ دوبارہ کروائیں</div>
         ${badD.map(row).join('')}
         ${treat.length ? `<div class="bj-treat"><b>🩺 مسئلے (${treat.length}):</b><ol>${treat.map(x=> `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
@@ -1229,6 +1229,7 @@
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
   .bj-gc{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.86rem; line-height:1.9;} .bj-gc ul{margin:2px 18px 0 0; padding:0;} .bj-gc b{color:#b03a37;}
   .bj-skr{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.85rem;} .bj-skip > summary{color:var(--muted) !important;}
+  .bj-okbox > summary{cursor:pointer; list-style:none;} .bj-okbox > summary::-webkit-details-marker{display:none;} .bj-okbox > summary::before{content:'◀ '; color:#e8a33d;} .bj-okbox[open] > summary::before{content:'▼ ';}
   .bj-cnt{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0;}
   .bj-cnt span{border-radius:12px; padding:1px 10px; font-weight:700; font-size:.85rem; color:#fff;}
   .bj-cnt .ok{background:#1f9d55;} .bj-cnt .bad{background:#e0524f;} .bj-cnt .pd{background:#8a8a8a;}
