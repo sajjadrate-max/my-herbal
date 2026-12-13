@@ -647,35 +647,50 @@
     return null;
   }
   // ---------- 🧭 خرابیوں کا آپس میں تعلق: کون سی خرابی کس کی وجہ سے، پہلے کیا ٹھیک کریں ----------
+  // جس خرابی کا علاج پہلے کرنا ہے — اسی کی دوائیں (ہلکے اثرات والی؛ الٹی والی جیسے Brotin نہیں)
+  const GMEDS = {
+    cabergoline: { g:'Cabergoline', how:[['گولی','0.5mg'],['ایک بار میں','آدھی گولی (0.25mg)'],['کب','ہفتے میں 2 بار (پیر اور جمعرات) — رات سوتے وقت'],['کھانا','کھانے کے بعد'],['کتنے دن','عموماً 3–6 ماہ'],['ٹیسٹ','4–6 ہفتے بعد Prolactin دوبارہ'],['نوٹ','حمل ٹھہرتے ہی ڈاکٹر سے پوچھ کر بند — کبھی ہلکا چکر آئے تو رات کو کھانے کے بعد لیں']],
+      brands:[['Caburli','Macter','پاکستان — عام ملتی ہے'],['Cabergo','Cell Labs','پاکستان'],['Dostinex','Pfizer','امریکہ — مہنگی، کم ملتی ہے']] },
+    levothyroxine: { g:'Levothyroxine', how:[['گولی','25 یا 50mcg'],['ایک بار میں','25–50mcg (TSH کے مطابق)'],['کب','روزانہ صبح ایک بار'],['کھانا','خالی پیٹ — ناشتے سے 30–60 منٹ پہلے، صرف پانی سے'],['کتنے دن','لمبے عرصے تک'],['ٹیسٹ','6–8 ہفتے بعد TSH — حمل کے لیے 2.5 سے کم'],['نوٹ','آئرن، کیلشیم اور چائے کے ساتھ نہیں — 4 گھنٹے فرق']],
+      brands:[['Thyroxine','GSK Pakistan','پاکستان میں عام ملتی ہے'],['Euthyrox','Martin Dow / Merck Pakistan','پاکستان میں عام ملتی ہے']] },
+    letrozole: { g:'Letrozole', how:[['گولی','2.5mg'],['ایک بار میں','ایک گولی (2.5mg)'],['کب','دن میں ایک بار'],['کھانا','پہلے یا بعد'],['کتنے دن','ہر ماہ صرف 5 دن — ماہواری کے دن 3 سے 7'],['ٹیسٹ','دن 10–12 سے Follicle Scan'],['نوٹ','زیادہ سے زیادہ 3–6 ماہ — ماہر کی نگرانی میں']],
+      brands:[['Femara','Novartis Pakistan','پاکستان میں عام ملتی ہے'],['Lezra','Excel Healthcare','پاکستان'],['Letocor','High-Q','پاکستان']] },
+    carnitine: { g:'L-Carnitine + Acetyl-L-Carnitine', how:[['شکل','ساشے'],['ایک بار میں','ایک ساشے پانی یا جوس میں'],['کب','دن میں 1–2 بار (پیکٹ کے مطابق)'],['کھانا','کھانے کے ساتھ'],['کتنے دن','کم از کم 3 ماہ'],['ٹیسٹ','3 ماہ بعد Semen Analysis'],['نوٹ','سپرم بننے میں 3 ماہ لگتے ہیں — بیچ میں نہ چھوڑیں']],
+      brands:[['YTiG-Mi','CCL','پاکستان — عام ملتی ہے'],['Spore-X','Getz Pharma','پاکستان']] }
+  };
+  const gmedHtml = key=>{ const M = GMEDS[key]; if(!M) return '';
+    return `<details class="bj-tdet bj-gmed"><summary>💊 پہلے اسی کا علاج — دوائیں (${M.brands.length})</summary><div class="bj-hint" style="padding:0 8px;">ایک نہ ملے تو دوسری — سب میں دوا ایک ہی ہے (<b dir="ltr">${esc(M.g)}</b>)۔ نام پر ٹیپ کریں تو پوری تفصیل:</div>`
+      + M.brands.map(([b, co, cn], i)=> `<details class="bj-gm1"><summary>${i + 1}. <b dir="ltr">${esc(b)}</b> — <span dir="ltr">${esc(co)}</span></summary><table class="bj-bt"><tr><th>💊 دوا کا نام</th><td><b dir="ltr">${esc(b)}</b></td></tr><tr><th>🏭 کمپنی</th><td dir="ltr">${esc(co)}</td></tr><tr><th>🛒 ملتی ہے؟</th><td>${esc(cn)}</td></tr>${M.how.map(([h, v])=> `<tr><th>${esc(h)}</th><td>${esc(v)}</td></tr>`).join('')}</table></details>`).join('')
+      + `<div class="bj-rx" style="margin:4px 8px 8px;">ڈاکٹر / معالج کے مشورے سے — مقدار مریض کی رپورٹ کے مطابق</div></details>`; };
   function linkGuide(c, s){
     const t = c[s].tests || {}, B = k=> t[k] && t[k].status === 'bad', O = k=> t[k] && t[k].status === 'ok';
     const v = k=> (t[k] && t[k].value) || '';
     const prl = s === 'f' ? 'prl_f' : 'prl_m', tsh = s === 'f' ? 'tsh_f' : 'tsh_m';
     const tshHigh = B(tsh) && /زیادہ|کم ہے|hypo/i.test((t[tsh].note || '') + ' TSH زیادہ') && !/TSH کم/.test(t[tsh].note || '');
     const G = [];
-    const add = (title, pts)=> G.push([title, pts]);
+    const add = (title, pts, med)=> G.push([title, pts, med]);
     if(s === 'f'){
       if(B(prl) && B('prog21')) add('Prolactin پہلے ٹھیک کریں — Progesterone اکثر خود ٹھیک ہو جاتا ہے', [
         'بڑھا ہوا Prolactin جسم میں Estrogen اور Progesterone بننے میں رکاوٹ ڈالتا ہے، جس سے انڈا بننا (Ovulation) کمزور یا بند ہو جاتا ہے۔ Day-21 Progesterone یہی دیکھتا ہے کہ Ovulation ہوا یا نہیں۔',
         'Prolactin زیادہ ہو تو Luteal phase کی کمزوری، کبھی Ovulation ہونا کبھی نہ ہونا، یا مستقل نہ ہونا عام ہے — اس لیے پہلے اصل خرابی (Prolactin) کا علاج کیا جاتا ہے۔',
         'Prolactin کی دوا (عموماً Cabergoline یا Bromocriptine) کے 2–3 ماہ بعد Prolactin اور صحیح دن پر Progesterone دونوں دوبارہ کروائیں۔',
         'Prolactin نارمل ہونے کے بعد بھی Progesterone کم رہے تو پھر الگ سے Ovulation کا علاج سوچا جاتا ہے۔ Prolactin زیادہ ہو تو عام طور پر Clomiphene شروع نہیں کی جاتی۔'
-      ]);
+      ], 'cabergoline');
       if(B(prl)) add('Prolactin زیادہ — علاج سے پہلے یہ باتیں پکی کریں', [
         'Prolactin دوبارہ کروائیں: صبح، آرام کی حالت میں۔ ذہنی دباؤ، نیند کی کمی اور چھاتی کو چھونے سے بھی Prolactin بڑھ جاتا ہے۔',
         'Macroprolactin ٹیسٹ: Prolactin کی ایک بڑی قسم جسم پر کوئی اثر نہیں کرتی، مگر عام ٹیسٹ میں شامل ہو کر رپورٹ زیادہ دکھا دیتی ہے۔',
         'TSH (تھائیرائیڈ): تھائیرائیڈ کم ہو تو Prolactin بڑھ جاتا ہے — ایسی صورت میں صرف تھائیرائیڈ کا علاج کافی ہو سکتا ہے۔' + (O(tsh) ? ' (TSH صحیح ہے ✓ — یہ وجہ نہیں)' : ''),
         'دوائیں چیک کریں: ڈپریشن، الٹی اور تیزابیت کی کچھ دوائیں بھی Prolactin بڑھاتی ہیں۔',
         'Prolactin بہت زیادہ (100 سے اوپر) ہو، یا سر درد یا نظر میں فرق ہو، تو دماغی غدود (Pituitary) کا MRI ضروری ہو سکتا ہے۔'
-      ]);
+      ], B('prog21') ? '' : 'cabergoline');
       if(B('prog21')) add('Progesterone کم — ٹیسٹ کا دن ٹھیک تھا؟', [
         '"Day-21" صرف 28 دن کے ماہواری چکر میں درست ہے۔ اصل اصول: ٹیسٹ اگلی ماہواری سے تقریباً ایک ہفتہ پہلے ہو۔ چکر 32 یا 35 دن کا ہو تو Day-21 کی رپورٹ غلط طور پر کم آ سکتی ہے۔',
         B(prl) ? 'یہاں Prolactin بھی زیادہ ہے — اوپر والا نکتہ دیکھیں، پہلے وہی ٹھیک کریں۔' : 'Prolactin اور TSH صحیح ہوں تو کمزور Ovulation کی وجہ PCOS یا وزن ہو سکتا ہے — Follicle Scan سے انڈا بنتا دیکھیں۔'
-      ]);
+      ], (B(prl) || tshHigh) ? '' : 'letrozole');
       if(tshHigh && (B(prl) || B('prog21'))) add('تھائیرائیڈ پہلے ٹھیک کریں', [
         'TSH زیادہ (تھائیرائیڈ کم) ہو تو Prolactin بڑھ جاتا ہے اور Ovulation کمزور ہوتا ہے۔',
         'تھائیرائیڈ ٹھیک ہونے پر Prolactin اور Progesterone اکثر خود ٹھیک ہو جاتے ہیں — 6–8 ہفتے بعد دوبارہ ٹیسٹ۔'
-      ]);
+      ], 'levothyroxine');
       if(B('androgen') || B('dheas') || /PCOS|دگنا/.test((t.d2 && t.d2.note) || '')) add('مردانہ ہارمون زیادہ / PCOS کا شبہ', [
         'PCOS میں انڈا بننا کمزور یا بند ہوتا ہے — Progesterone کم آنے کی یہ بھی وجہ ہو سکتی ہے۔',
         'وزن 5–10٪ کم ہونے سے اکثر Ovulation خود بحال ہو جاتا ہے۔ Insulin اور Lipid ٹیسٹ سے انسولین کی مزاحمت دیکھیں۔'
@@ -687,13 +702,16 @@
         'Prolactin زیادہ ہو تو پہلے وہی ٹھیک کریں — Testosterone اور سپرم اکثر خود بہتر ہو جاتے ہیں۔',
         'ویریکوسیل (خصیے کی رگیں پھولنا) سپرم کم کرنے کی عام اور قابلِ علاج وجہ ہے — Scrotal Doppler۔',
         'سپرم بننے میں 3 ماہ لگتے ہیں — علاج کے 3 ماہ بعد سیمن دوبارہ۔ ٹیسٹوسٹیرون کی گولی/ٹیکہ ہرگز نہیں۔'
-      ]);
-      if(B(prl) && B('testo')) add('Prolactin پہلے — Testosterone اکثر خود ٹھیک ہو جاتا ہے', ['بڑھا ہوا Prolactin دماغ سے آنے والا حکم (LH) کم کرتا ہے، جس سے Testosterone کم ہوتا ہے۔ پہلے Prolactin ٹھیک کریں۔']);
+      ], B(prl) ? '' : 'carnitine');
+      if(B(prl) && B('testo')) add('Prolactin پہلے — Testosterone اکثر خود ٹھیک ہو جاتا ہے', ['بڑھا ہوا Prolactin دماغ سے آنے والا حکم (LH) کم کرتا ہے، جس سے Testosterone کم ہوتا ہے۔ پہلے Prolactin ٹھیک کریں۔'], 'cabergoline');
     }
     if(B(s === 'f' ? 'urine_f' : 'urine_m')) add('پیشاب کا انفیکشن', ['پہلے Urine Culture کروائیں — اینٹی بائیوٹک اسی کے مطابق۔ علاج کے بعد Urine دوبارہ۔']);
     if(B(s === 'f' ? 'cbc_f' : 'cbc_m')) add('خون کی کمی', ['حمل سے پہلے خون کی کمی پوری کریں — آئرن کی کمی سے تھکن اور حمل میں مسائل۔']);
     if(B(s === 'f' ? 'sugar_f' : 'sugar_m')) add('شوگر', ['شوگر یا انسولین کی مزاحمت سے ' + (s === 'f' ? 'Ovulation کمزور ہوتا ہے' : 'سپرم کمزور ہوتے ہیں') + ' — پہلے شوگر قابو میں کریں۔']);
     if(B('vitd')) add('وٹامن ڈی کی کمی', ['مددگار وجہ ہے، اصل وجہ نہیں — ساتھ میں پوری کریں۔']);
+    // صرف پہلے والے علاج کی دوا: تھائیرائیڈ کم ہو تو پہلے وہی، Prolactin کی دوا بعد میں
+    if(G.some(x=> x[2] === 'levothyroxine')) G.forEach(x=>{ if(x[2] === 'cabergoline') x[2] = ''; });
+    let seen = false; G.forEach(x=>{ if(x[2]){ if(seen) x[2] = ''; seen = true; } });
     return G;
   }
   // ---------- 👉 آگے کیا کریں: خراب ٹیسٹوں کا اگلا قدم، باقی ضروری ٹیسٹ، یا سب صحیح ہو تو آگے کا راستہ ----------
@@ -817,7 +835,7 @@
       ${badD.length ? `<div class="bj-box bad"><div class="bj-bh">❌ خراب ٹیسٹ (${badD.length}) — پہلے ان کا علاج مکمل کریں، پھر یہی ٹیسٹ دوبارہ کروائیں</div>
         ${badD.map(row).join('')}
         ${treat.length ? `<div class="bj-treat"><b>🩺 مسئلے (${treat.length}):</b><ol>${treat.map(x=> `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
-        ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 کون سی خرابی کس کی وجہ سے — پہلے کیا ٹھیک کریں (${G.length})</summary>${G.map(([h, pts])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>` : '')(linkGuide(c, s))}
+        ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 کون سی خرابی کس کی وجہ سے — پہلے کیا ٹھیک کریں (${G.length})</summary>${G.map(([h, pts, med])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul>${med ? gmedHtml(med) : ''}</div>`).join('')}</details>` : '')(linkGuide(c, s))}
         <div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div></div>` : ''}
       ${(N=> `<details class="bj-tdet bj-nextb"><summary>👉 آگے کیا کرنا ہے (${N.length})</summary>${N.map(([h, x])=> `<div class="bj-gc"><b dir="auto">${esc(h)}</b><div>${esc(x)}</div></div>`).join('')}</details>`)(nextSteps(c, s, badD, order.filter(id=> !(t[id] && t[id].status) && !hiddenT(t, id) && !needInfo(c, s, id))))}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
@@ -1199,6 +1217,7 @@
   .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
+  .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
   .bj-gc{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.86rem; line-height:1.9;} .bj-gc ul{margin:2px 18px 0 0; padding:0;} .bj-gc b{color:#b03a37;}
   .bj-skr{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.85rem;} .bj-skip > summary{color:var(--muted) !important;}
   .bj-cnt{display:flex; gap:6px; flex-wrap:wrap; margin:4px 0;}
