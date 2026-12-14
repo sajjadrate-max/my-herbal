@@ -326,7 +326,76 @@
   const followWhy = id=> FOLLOW[id] ? `<div class="bj-hint" style="color:#b03a37;">⚠ خراب کا مطلب: ${esc(FOLLOW[id][1])}</div>` : '';
   const moreBox = (inner, label)=> `<details class="bj-tdet bj-more" onclick="event.stopPropagation()"><summary>${label || 'تفصیل، کیوں اور بٹن دیکھیں'}</summary><div class="bj-okin">${inner}</div></details>`;
   const labLine = id=> LABNAME[id] ? `<div class="bj-labh">🧾 لیب نام</div><div class="bj-lab" dir="ltr">${esc(LABNAME[id])}</div>` : '';
+  // ---------- 💊 یہ ٹیسٹ خراب ہو تو ادویات (باہر کی + پاکستان کی) — صرف وہ نام جو یقینی ہیں ----------
+  const TMG = {
+    cab:  { t:'Prolactin زیادہ ہو', g:'Cabergoline', gm:'cabergoline',
+      w:[['Dostinex','Pfizer','امریکہ'],['Cabaser','Pfizer','یورپ'],['Cabgolin','Sun Pharma','بھارت']],
+      p:[['Caburli','Macter'],['Cabergo','Cell Labs'],['Caberlin','—'],['Caber','—'],['Cabrova','—']],
+      n:'Bromocriptine (Brotin/Parlodel) نہیں لکھی — الٹی/چکر زیادہ۔' },
+    levo: { t:'TSH زیادہ ہو (تھائیرائیڈ کم)', g:'Levothyroxine', gm:'levothyroxine',
+      w:[['Synthroid','AbbVie','امریکہ'],['Euthyrox','Merck','جرمنی'],['Eltroxin','Aspen','جنوبی افریقہ'],['Levoxyl','Pfizer','امریکہ'],['Thyronorm','Abbott','بھارت']],
+      p:[['Thyroxine','GSK Pakistan'],['Euthyrox','Martin Dow / Merck Pakistan']] },
+    carb: { t:'TSH کم ہو (تھائیرائیڈ زیادہ)', g:'Carbimazole / Thiamazole',
+      w:[['Neo-Mercazole','Amdipharm','برطانیہ'],['Thyrozol','Merck','جرمنی'],['Tapazole','Pfizer','امریکہ']],
+      p:[['Neo-Mercazole','—']],
+      n:'حمل کے پہلے 3 ماہ میں Carbimazole کی بجائے PTU — ماہر سے۔' },
+    letro:{ t:'Progesterone کم ہو (انڈا نہ بنے)', g:'Letrozole / Clomiphene', gm:'letrozole',
+      w:[['Femara','Novartis','سوئٹزرلینڈ'],['Letroz','Sun Pharma','بھارت'],['Clomid','Sanofi','فرانس'],['Serophene','Merck Serono','جرمنی'],['Duphaston','Abbott','نیدرلینڈ']],
+      p:[['Femara','Novartis Pakistan'],['Lezra','Excel Healthcare'],['Letocor','High-Q']],
+      n:'Prolactin یا TSH خراب ہو تو پہلے وہ ٹھیک کریں۔ Duphaston (Dydrogesterone) صرف دوسرے حصے کی سپورٹ کے لیے۔' },
+    uti:  { t:'پیشاب میں انفیکشن ہو', g:'اینٹی بائیوٹک (کلچر کے مطابق)',
+      w:[['Augmentin','GSK','برطانیہ'],['Monurol','Zambon','اٹلی'],['Ciproxin','Bayer','جرمنی']],
+      p:[['Augmentin','GSK Pakistan'],['Velosef','GSK Pakistan'],['Cefspan','Barrett Hodgson'],['Cefiget','Getz Pharma'],['Novidat','Sami Pharma']],
+      n:'Urine Culture (C/S) دیکھ کر دوا چنیں۔ حمل کی کوشش میں Ciprofloxacin (Ciproxin/Novidat) کی بجائے Augmentin یا Cefixime بہتر۔' },
+    iron: { t:'خون کی کمی (Hb کم) ہو', g:'Iron + Folic Acid',
+      w:[['Maltofer','Vifor','سوئٹزرلینڈ'],['Ferrograd','Abbott','امریکہ'],['Feroglobin','Vitabiotics','برطانیہ']],
+      p:[['Fefol','GSK Pakistan'],['Ferrograd-Folic','Abbott Pakistan']] },
+    metf: { t:'شوگر / انسولین زیادہ یا PCOS ہو', g:'Metformin',
+      w:[['Glucophage','Merck','فرانس']],
+      p:[['Glucophage','Martin Dow / Merck Pakistan']],
+      n:'وزن 5–10٪ کم کرنا سب سے مؤثر۔' },
+    vitd: { t:'Vitamin D کم ہو', g:'Vitamin D3 (Cholecalciferol)',
+      w:[['Vigantol','Merck','جرمنی'],['D-Cure','SMB','بیلجیم'],['Fultium-D3','Internis','برطانیہ']],
+      p:[['Indrop-D','—']] },
+    std:  { t:'Chlamydia / Gonorrhea مثبت ہو', g:'Doxycycline / Azithromycin',
+      w:[['Vibramycin','Pfizer','امریکہ'],['Zithromax','Pfizer','امریکہ']],
+      p:[['Vibramycin','Pfizer Pakistan'],['Azomax','Novartis Pakistan']],
+      n:'میاں بیوی دونوں کا ساتھ علاج۔ Gonorrhea میں انجکشن Ceftriaxone بھی۔' },
+    hvs:  { t:'HVS میں انفیکشن ہو', g:'Metronidazole / Fluconazole / Clotrimazole',
+      w:[['Flagyl','Sanofi','فرانس'],['Diflucan','Pfizer','امریکہ'],['Canesten','Bayer','جرمنی']],
+      p:[['Flagyl','Sanofi Pakistan'],['Diflucan','Pfizer Pakistan'],['Canesten','Bayer Pakistan']],
+      n:'بیکٹیریا ہو تو Flagyl، فنگس (Candida) ہو تو Diflucan/Canesten۔' },
+    sperm:{ t:'سیمن خراب ہو', g:'L-Carnitine + Antioxidants', gm:'carnitine',
+      w:[['Proxeed Plus','Alfasigma','اٹلی']],
+      p:[['YTiG-Mi','CCL'],['Spore-X','Getz Pharma']],
+      n:'کم از کم 3 ماہ — پھر سیمن دوبارہ۔ انفیکشن (پس سیلز) ہو تو پہلے Semen Culture۔' },
+    lowt: { t:'Testosterone کم ہو (مرد)', g:'Clomiphene / hCG',
+      w:[['Clomid','Sanofi','فرانس'],['Pregnyl','Organon','نیدرلینڈ']],
+      p:[['Clomid','—'],['Pregnyl','Organon']],
+      n:'باہر سے Testosterone نہ لیں — سپرم بننا بند ہو جاتا ہے۔' },
+    rub:  { t:'Rubella IgG منفی ہو', g:'MMR ویکسین',
+      w:[['Priorix','GSK','بیلجیم'],['M-M-R II','MSD','امریکہ']], p:[],
+      n:'ٹیکے کے بعد 1 ماہ حمل سے بچیں۔' },
+  };
+  const TMEDS = { prl_f:['cab'], prl_m:['cab'], tsh_f:['levo','carb'], tsh_m:['levo','carb'], prog21:['letro'], follicle:['letro'],
+    urine_m:['uti'], urine_f:['uti'], ucs_m:['uti'], ucs_f:['uti'], cbc_m:['iron'], cbc_f:['iron'],
+    sugar_m:['metf'], sugar_f:['metf'], insulin:['metf'], androgen:['metf'], dheas:['metf'], vitd:['vitd'],
+    chlamydia:['std'], sti_m:['std'], hvs:['hvs'], semen:['sperm'], semen2:['sperm'], testo:['lowt'], rubella:['rub'] };
+  function tmedHtml(id){
+    const ks = TMEDS[id]; if(!ks) return '';
+    const grp = k=>{ const G = TMG[k], M = G.gm && GMEDS[G.gm];
+      const li = (b, co, cn)=> `<li><b dir="ltr">${esc(b)}</b>${co !== '—' ? ` — <span dir="ltr">${esc(co)}</span>` : ''}${cn ? ' · ' + esc(cn) : ''}</li>`;
+      return `<div class="bj-tm1"><div class="bj-labh">🩺 ${esc(G.t)} — دوا: <b dir="ltr">${esc(G.g)}</b></div>`
+        + `<div class="bj-tmh">🌍 باہر کی (${G.w.length})</div><ol class="bj-tml">${G.w.map(x=> li(x[0], x[1], x[2])).join('')}</ol>`
+        + (G.p.length ? `<div class="bj-tmh">🇵🇰 پاکستان کی (${G.p.length})</div><ol class="bj-tml">${G.p.map(x=> li(x[0], x[1])).join('')}</ol>` : '')
+        + (M ? `<details class="bj-gm1"><summary>📋 کیسے استعمال کریں</summary><table class="bj-bt">${M.how.map(([a, b])=> `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></details>` : '')
+        + (G.n ? `<div class="bj-hint">⚠ ${esc(G.n)}</div>` : '') + `</div>`; };
+    return `<details class="bj-tdet bj-gmed" onclick="event.stopPropagation()"><summary>💊 یہ ٹیسٹ خراب ہو تو یہ ادویات</summary>${ks.map(grp).join('')}<div class="bj-hint" style="padding:0 8px 6px;">ایک نہ ملے تو دوسری — ہر فہرست میں دوا ایک ہی ہے۔</div></details>`;
+  }
   function infoHtml(id){
+    return infoHtml0(id) + tmedHtml(id);
+  }
+  function infoHtml0(id){
     const x = INFO[id]; if(!x) return '';
     return `<details class="bj-tdet bj-idet" onclick="event.stopPropagation()"><summary>ℹ ٹیسٹ کی تفصیل — کس چیز سے، کب، کہاں، نارمل حد</summary>
       <div class="bj-irow"><b>کس چیز سے:</b> ${esc(x[0])}</div>
@@ -1227,6 +1296,7 @@
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
+  .bj-tm1{margin:6px 8px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; background:#fff;} .bj-tmh{font-weight:700; margin-top:4px; font-size:.88rem;} .bj-tml{margin:2px 0; padding-inline-start:22px; font-size:.88rem;}
   .bj-gc{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.86rem; line-height:1.9;} .bj-gc ul{margin:2px 18px 0 0; padding:0;} .bj-gc b{color:#b03a37;}
   .bj-skr{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.85rem;} .bj-skip > summary{color:var(--muted) !important;}
   .bj-okbox > summary{cursor:pointer; list-style:none;} .bj-okbox > summary::-webkit-details-marker{display:none;} .bj-okbox > summary::before{content:'◀ '; color:#e8a33d;} .bj-okbox[open] > summary::before{content:'▼ ';}
