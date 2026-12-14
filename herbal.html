@@ -6921,6 +6921,8 @@ const PM_BUILTIN_FILE_SYSTEMS = {
   'Motapa_Aur_Qanoon_Mufrad_Aza.pdf': 'قانون مفرد اعضاء',
   'Tehreek_Amraz_o_Ilaj.pdf': 'قانون مفرد اعضاء',
   'Kushta_Jaat_Ki_Pehli_Kitab.pdf': 'طب یونانی (روایتی)',
+  'Makhzan_e_Munfaat.pdf': 'طب یونانی (روایتی)',
+  'Quwa_e_Jismani_par_Ghiza_ka_Asar.pdf': 'عمومی طبی نصاب',
   'Amraz_e_Jild.pdf': 'قانون مفرد اعضاء',
   'Amraz_e_Pistan.pdf': 'طب یونانی (روایتی)',
   'Tahqiqat_e_Amraz_e_Niswan.pdf': 'قانون مفرد اعضاء',
@@ -7006,7 +7008,55 @@ const PM_BUILTIN_DATA_FILES = [
   'pm-data-mufrad-aza-mizaj-chart.json',
   'pm-data-mujarrabat-sehranasheen.json',
   'pm-data-mujarrabat-zikai.json',
-  'pm-data-aurat-shadi-se-zachgi.json'
+  'pm-data-aurat-shadi-se-zachgi.json',
+  // 14 دسمبر 2026: صارف کی ہدایت پر سب پرانی کتابیں واپس
+  'pm-data-amraz-e-jild.json',
+  'pm-data-amraz-e-maida.json',
+  'pm-data-amraz-e-niswan.json',
+  'pm-data-amraz-e-pistan.json',
+  'pm-data-apna-ilaj-khud-karen.json',
+  'pm-data-cholesterol.json',
+  'pm-data-falij-aur-laqwa.json',
+  'pm-data-gharelu-ilaj.json',
+  'pm-data-guide-qanoon-mufrad-aza.json',
+  'pm-data-gynaecology.json',
+  'pm-data-health-book.json',
+  'pm-data-homeopathic.json',
+  'pm-data-ilaj-bil-ghiza.json',
+  'pm-data-ilaj-ul-ghurba.json',
+  'pm-data-ilaj-ul-muwaishi.json',
+  'pm-data-ilm-ul-adviyah-nafeesi.json',
+  'pm-data-kaar-aamad-nuktay.json',
+  'pm-data-kalonji.json',
+  'pm-data-kamzori-namardi.json',
+  'pm-data-khawas-e-bargad.json',
+  'pm-data-khawas-e-haldi.json',
+  'pm-data-khawas-e-mooli.json',
+  'pm-data-kulliyat-qanoon-mufrad-aza.json',
+  'pm-data-kulliyat-sabir-multani-jild1.json',
+  'pm-data-kulliyat-sabir-multani-jild2.json',
+  'pm-data-makhzan-e-munfaat.json',
+  'pm-data-mardon-kay-amraaz.json',
+  'pm-data-motapa.json',
+  'pm-data-mufrad-aza-amraz-jild.json',
+  'pm-data-mujarrabat-e-sabir.json',
+  'pm-data-mujarrabat-iqbal.json',
+  'pm-data-mujarrabat-yaseen.json',
+  'pm-data-nizamat-e-jism.json',
+  'pm-data-orton-kay-amraaz.json',
+  'pm-data-practice-of-medicine.json',
+  'pm-data-qanoon-mufrad-aza-sabir.json',
+  'pm-data-quwa-e-jismani-ghiza.json',
+  'pm-data-sehr-qanoon-mufrad-aza.json',
+  'pm-data-surat-e-inzal.json',
+  'pm-data-tahqiqat-ilm-ul-mujarrabat.json',
+  'pm-data-tashkhees-e-sabir.json',
+  'pm-data-tashkhees-o-tajveez-mufrad-aza.json',
+  'pm-data-tashreeh-ul-aza-part2.json',
+  'pm-data-tehqiqat-o-ilaj.json',
+  'pm-data-tehreek-amraz-o-ilaj.json',
+  'pm-data-tibbi-mashwaray.json',
+  'pm-data-uzv-e-tanasul-300-nuskhe.json'
 ];
 // GitHub ریپو کی جڑ (root) میں موجود فائلوں کی فہرست خود بخود حاصل کریں — اس طرح مستقبل میں
 // کوئی نئی pm-data-*.json فائل صرف وہیں اپ لوڈ کرنے سے خود بخود شامل ہو جائے گی،
@@ -7016,15 +7066,12 @@ const PM_BUILTIN_DATA_FILES = [
 // صارف کی ہدایت پر یہ کتابیں ویب سائٹ سے مستقل طور پر ہٹا دی گئی ہیں — ریپو میں ان کی فائل پڑی بھی رہے تو کبھی نظر نہیں آئیں گی
 const PM_BLOCKED_BOOKS = [
   'BIOCHEMISTRY_FOR_PARAMEDICS.pdf', 'COMPUTER_SCIENCE_FOR_PARAMEDICS.pdf', 'Laboratory_Test_Guide.pdf',
-  'PHARMACY_BOOK.pdf', 'PRACTICE_OF_MEDICINE_PART_1.pdf', 'ULTRASOUND.pdf',
+  'PHARMACY_BOOK.pdf', 'ULTRASOUND.pdf',
   'pm-data-biochemistry.json', 'pm-data-computer-science.json', 'pm-data-laboratory-test-guide.json',
-  'pm-data-pharmacy.json', 'pm-data-practice-of-medicine.json', 'pm-data-ultrasound.json'
+  'pm-data-pharmacy.json', 'pm-data-ultrasound.json'
 ,
-  // صارف کی ہدایت پر (چار کتابوں کے سوا) باقی سب کتابیں بھی مستقل طور پر ہٹا دی گئیں
-  'Amraz_e_Jild.pdf', 'Amraz_e_Maida.pdf', 'Amraz_e_Pistan.pdf', 'Apna_Ilaj_Khud_Karen_Practice_of_Medicine.pdf', 'Cholesterol.pdf', 'Falij_aur_Laqwa.pdf', 'GYNAECOLOGY_BOOK_DIGITAL.pdf', 'Gharelu_Ilaj.pdf', 'Guide_Qanoon_Mufrad_Aza_Shahkar_Mujarrabat.pdf', 'Health_Book.pdf', 'Homeopathic.pdf', 'Ilaj_bil_Ghiza_aur_Chutkule.pdf', 'Ilaj_ul_Ghurba_Hakim_Imam.pdf', 'Ilaj_ul_Muwaishi.pdf', 'Ilm_ul_Adviyah_e_Nafeesi.pdf', 'Kaar_Aamad_Nuktay_Sehhat.pdf', 'Kalonji.pdf', 'Kamzori_aur_Namardi_ka_Ilaj.pdf', 'Khawas_e_Bargad.pdf', 'Khawas_e_Haldi.pdf', 'Khawas_e_Mooli.pdf', 'Kulliyat_Qanoon_Mufrad_Aza.pdf', 'Kulliyat_Sabir_Multani_Jild1.pdf', 'Kulliyat_Sabir_Multani_Jild2.pdf', 'Kushta_Jaat_Ki_Pehli_Kitab.pdf', 'Mardon_Kay_Amraaz.pdf', 'Motapa_Aur_Qanoon_Mufrad_Aza.pdf', 'Mufrad_Aza_Aur_Amraz_e_Jild.pdf', 'Mujarrabat_Qanoon_Mufrad_Aza_Iqbal.pdf', 'Mujarrabat_Qanoon_Mufrad_Aza_Yaseen.pdf', 'Mujarrabat_e_Sabir.pdf', 'Nizamat_e_Jism_Yaseen_Dunyapuri.pdf', 'Orton_Kay_Amraaz.pdf', 'PRACTICE_OF_MEDICINE_PART_1.pdf', 'Qanoon_Mufrad_Aza_Ke_Tibbi_Mashwaray.pdf', 'Qanoon_Mufrad_Aza_Sabir_Multani.pdf', 'Sehr_Qanoon_Mufrad_Aza.pdf', 'Surat_e_Inzal.pdf', 'Tahqiqat_Ilm_ul_Mujarrabat.pdf', 'Tahqiqat_e_Amraz_e_Niswan.pdf', 'Tashkhees_e_Sabir.pdf', 'Tashkhees_o_Tajveez_Ilaj_Bil_Mufrad_Aza.pdf', 'Tashreeh_ul_Aza_e_Insan_Part2.pdf', 'Tehqiqat_o_Ilaj.pdf', 'Tehreek_Amraz_o_Ilaj.pdf', 'Uzv_e_Tanasul_300_Nuskhe.pdf', 'pm-data-amraz-e-jild.json', 'pm-data-amraz-e-maida.json', 'pm-data-amraz-e-niswan.json', 'pm-data-amraz-e-pistan.json', 'pm-data-apna-ilaj-khud-karen.json', 'pm-data-cholesterol.json', 'pm-data-falij-aur-laqwa.json', 'pm-data-gharelu-ilaj.json', 'pm-data-guide-qanoon-mufrad-aza.json', 'pm-data-gynaecology.json', 'pm-data-health-book.json', 'pm-data-homeopathic.json', 'pm-data-ilaj-bil-ghiza.json', 'pm-data-ilaj-ul-ghurba.json', 'pm-data-ilaj-ul-muwaishi.json', 'pm-data-ilm-ul-adviyah-nafeesi.json', 'pm-data-kaar-aamad-nuktay.json', 'pm-data-kalonji.json', 'pm-data-kamzori-namardi.json', 'pm-data-khawas-e-bargad.json', 'pm-data-khawas-e-haldi.json', 'pm-data-khawas-e-mooli.json', 'pm-data-kulliyat-qanoon-mufrad-aza.json', 'pm-data-kulliyat-sabir-multani-jild1.json', 'pm-data-kulliyat-sabir-multani-jild2.json', 'pm-data-kushta-jaat.json', 'pm-data-mardon-kay-amraaz.json', 'pm-data-motapa.json', 'pm-data-mufrad-aza-amraz-jild.json', 'pm-data-mujarrabat-e-sabir.json', 'pm-data-mujarrabat-iqbal.json', 'pm-data-mujarrabat-yaseen.json', 'pm-data-nizamat-e-jism.json', 'pm-data-orton-kay-amraaz.json', 'pm-data-practice-of-medicine.json', 'pm-data-qanoon-mufrad-aza-sabir.json', 'pm-data-sehr-qanoon-mufrad-aza.json', 'pm-data-surat-e-inzal.json', 'pm-data-tahqiqat-ilm-ul-mujarrabat.json', 'pm-data-tashkhees-e-sabir.json', 'pm-data-tashkhees-o-tajveez-mufrad-aza.json', 'pm-data-tashreeh-ul-aza-part2.json', 'pm-data-tehqiqat-o-ilaj.json', 'pm-data-tehreek-amraz-o-ilaj.json', 'pm-data-tibbi-mashwaray.json', 'pm-data-uzv-e-tanasul-300-nuskhe.json',
-  // صارف کی ہدایت پر مخزن منفعت بھی ہٹا دی گئی
-  'Makhzan_e_Munfaat.pdf', 'pm-data-makhzan-e-munfaat.json',
-  'Quwa_e_Jismani_par_Ghiza_ka_Asar.pdf', 'pm-data-quwa-e-jismani-ghiza.json'
+  // کشتہ جات کی کتاب نسخہ سازی (hz) میں ہے — یہاں دوبارہ نہیں
+  'Kushta_Jaat_Ki_Pehli_Kitab.pdf', 'pm-data-kushta-jaat.json'
 ].map(n=> n.toLowerCase());
 function pmIsBlockedBook(name){ return PM_BLOCKED_BOOKS.includes(String(name||'').toLowerCase()); }
 async function pmDiscoverBuiltinDataFiles(){
@@ -10272,6 +10319,76 @@ function herbalCloseFullPdfModal(){
 // بہت بڑی بلٹ اِن کتابیں (GitHub کی 25MB حد کی وجہ سے) کئی چھوٹی PDF فائلوں میں تقسیم ہیں۔
 // یہاں بتایا گیا ہے کہ کون سا صفحہ کس فائل میں ہے؛ صفحہ نمبر اصل کتاب والے ہی رہتے ہیں۔
 const PM_BUILTIN_PDF_PARTS = {
+  'Gharelu_Ilaj.pdf': [
+    { file:'Gharelu_Ilaj_part1.pdf', from:1, to:24 },
+    { file:'Gharelu_Ilaj_part2.pdf', from:25, to:44 }
+  ],
+  'Homeopathic.pdf': [
+    { file:'Homeopathic_part1.pdf', from:1, to:41 },
+    { file:'Homeopathic_part2.pdf', from:42, to:82 },
+    { file:'Homeopathic_part3.pdf', from:83, to:116 }
+  ],
+  'Ilaj_bil_Ghiza_aur_Chutkule.pdf': [
+    { file:'Ilaj_bil_Ghiza_aur_Chutkule_part1.pdf', from:1, to:140 },
+    { file:'Ilaj_bil_Ghiza_aur_Chutkule_part2.pdf', from:141, to:280 },
+    { file:'Ilaj_bil_Ghiza_aur_Chutkule_part3.pdf', from:281, to:420 },
+    { file:'Ilaj_bil_Ghiza_aur_Chutkule_part4.pdf', from:421, to:560 },
+    { file:'Ilaj_bil_Ghiza_aur_Chutkule_part5.pdf', from:561, to:700 },
+    { file:'Ilaj_bil_Ghiza_aur_Chutkule_part6.pdf', from:701, to:794 }
+  ],
+  'Ilaj_ul_Ghurba_Hakim_Imam.pdf': [
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part1.pdf', from:1, to:11 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part2.pdf', from:12, to:22 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part3.pdf', from:23, to:33 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part4.pdf', from:34, to:44 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part5.pdf', from:45, to:55 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part6.pdf', from:56, to:66 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part7.pdf', from:67, to:77 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part8.pdf', from:78, to:88 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part9.pdf', from:89, to:99 },
+    { file:'Ilaj_ul_Ghurba_Hakim_Imam_part10.pdf', from:100, to:108 }
+  ],
+  'Ilaj_ul_Muwaishi.pdf': [
+    { file:'Ilaj_ul_Muwaishi_part1.pdf', from:1, to:26 },
+    { file:'Ilaj_ul_Muwaishi_part2.pdf', from:27, to:52 },
+    { file:'Ilaj_ul_Muwaishi_part3.pdf', from:53, to:78 },
+    { file:'Ilaj_ul_Muwaishi_part4.pdf', from:79, to:90 }
+  ],
+  'Ilm_ul_Adviyah_e_Nafeesi.pdf': [
+    { file:'Ilm_ul_Adviyah_e_Nafeesi_part1.pdf', from:1, to:74 },
+    { file:'Ilm_ul_Adviyah_e_Nafeesi_part2.pdf', from:75, to:148 },
+    { file:'Ilm_ul_Adviyah_e_Nafeesi_part3.pdf', from:149, to:222 },
+    { file:'Ilm_ul_Adviyah_e_Nafeesi_part4.pdf', from:223, to:296 },
+    { file:'Ilm_ul_Adviyah_e_Nafeesi_part5.pdf', from:297, to:370 },
+    { file:'Ilm_ul_Adviyah_e_Nafeesi_part6.pdf', from:371, to:375 }
+  ],
+  'Kamzori_aur_Namardi_ka_Ilaj.pdf': [
+    { file:'Kamzori_aur_Namardi_ka_Ilaj_part1.pdf', from:1, to:18 },
+    { file:'Kamzori_aur_Namardi_ka_Ilaj_part2.pdf', from:19, to:36 },
+    { file:'Kamzori_aur_Namardi_ka_Ilaj_part3.pdf', from:37, to:54 },
+    { file:'Kamzori_aur_Namardi_ka_Ilaj_part4.pdf', from:55, to:72 },
+    { file:'Kamzori_aur_Namardi_ka_Ilaj_part5.pdf', from:73, to:90 },
+    { file:'Kamzori_aur_Namardi_ka_Ilaj_part6.pdf', from:91, to:99 }
+  ],
+  'Khawas_e_Bargad.pdf': [
+    { file:'Khawas_e_Bargad_part1.pdf', from:1, to:19 },
+    { file:'Khawas_e_Bargad_part2.pdf', from:20, to:38 },
+    { file:'Khawas_e_Bargad_part3.pdf', from:39, to:57 },
+    { file:'Khawas_e_Bargad_part4.pdf', from:58, to:61 }
+  ],
+  'Khawas_e_Haldi.pdf': [
+    { file:'Khawas_e_Haldi_part1.pdf', from:1, to:13 },
+    { file:'Khawas_e_Haldi_part2.pdf', from:14, to:26 }
+  ],
+  'Khawas_e_Mooli.pdf': [
+    { file:'Khawas_e_Mooli_part1.pdf', from:1, to:13 },
+    { file:'Khawas_e_Mooli_part2.pdf', from:14, to:26 },
+    { file:'Khawas_e_Mooli_part3.pdf', from:27, to:27 }
+  ],
+  'Makhzan_e_Munfaat.pdf': [
+    { file:'Makhzan_e_Munfaat_part1.pdf', from:1, to:18 },
+    { file:'Makhzan_e_Munfaat_part2.pdf', from:19, to:22 }
+  ],
   // بڑی کتابیں ~2.5MB کے حصوں میں — صفحہ کھولنے پر صرف اسی حصے کی فائل آتی ہے (پوری کتاب نہیں)
   'Amraz_e_Gurda_o_Masana.pdf': [
     { file:'Amraz_e_Gurda_o_Masana_part1.pdf', from:1, to:19 },

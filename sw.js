@@ -1,7 +1,7 @@
 // sw.js — My Herbal | قانونِ مفرد اعضاء
 // مقصد: ویب سائٹ انٹرنیٹ کے بغیر بھی پوری کھلے اور چلے؛ صرف AI کے جواب (/api/) کے لیے انٹرنیٹ چاہیے
 
-const CACHE_NAME = 'my-herbal-cache-v257';
+const CACHE_NAME = 'my-herbal-cache-v258';
 // کتابوں کا متن، PDF، لائبریریاں اور فونٹ الگ کیش میں — نئی ریلیز پر یہ نہیں مٹتا (ورنہ ہر اپ ڈیٹ کے بعد آف لائن کتابیں غائب)
 const DATA_CACHE = 'my-herbal-data-v1';
 const ASSETS_TO_CACHE = [
@@ -16,6 +16,53 @@ const ASSETS_TO_CACHE = [
 // پہلی بار انٹرنیٹ پر کھلتے ہی یہ سب فون میں محفوظ — تاکہ بعد میں آف لائن سب کچھ چلے
 const DATA_TO_CACHE = [
   '/pm-data-ilaj-ul-amraz.json',
+  '/pm-data-amraz-e-jild.json',
+  '/pm-data-amraz-e-maida.json',
+  '/pm-data-amraz-e-niswan.json',
+  '/pm-data-amraz-e-pistan.json',
+  '/pm-data-apna-ilaj-khud-karen.json',
+  '/pm-data-cholesterol.json',
+  '/pm-data-falij-aur-laqwa.json',
+  '/pm-data-gharelu-ilaj.json',
+  '/pm-data-guide-qanoon-mufrad-aza.json',
+  '/pm-data-gynaecology.json',
+  '/pm-data-health-book.json',
+  '/pm-data-homeopathic.json',
+  '/pm-data-ilaj-bil-ghiza.json',
+  '/pm-data-ilaj-ul-ghurba.json',
+  '/pm-data-ilaj-ul-muwaishi.json',
+  '/pm-data-ilm-ul-adviyah-nafeesi.json',
+  '/pm-data-kaar-aamad-nuktay.json',
+  '/pm-data-kalonji.json',
+  '/pm-data-kamzori-namardi.json',
+  '/pm-data-khawas-e-bargad.json',
+  '/pm-data-khawas-e-haldi.json',
+  '/pm-data-khawas-e-mooli.json',
+  '/pm-data-kulliyat-qanoon-mufrad-aza.json',
+  '/pm-data-kulliyat-sabir-multani-jild1.json',
+  '/pm-data-kulliyat-sabir-multani-jild2.json',
+  '/pm-data-makhzan-e-munfaat.json',
+  '/pm-data-mardon-kay-amraaz.json',
+  '/pm-data-motapa.json',
+  '/pm-data-mufrad-aza-amraz-jild.json',
+  '/pm-data-mujarrabat-e-sabir.json',
+  '/pm-data-mujarrabat-iqbal.json',
+  '/pm-data-mujarrabat-yaseen.json',
+  '/pm-data-nizamat-e-jism.json',
+  '/pm-data-orton-kay-amraaz.json',
+  '/pm-data-practice-of-medicine.json',
+  '/pm-data-qanoon-mufrad-aza-sabir.json',
+  '/pm-data-quwa-e-jismani-ghiza.json',
+  '/pm-data-sehr-qanoon-mufrad-aza.json',
+  '/pm-data-surat-e-inzal.json',
+  '/pm-data-tahqiqat-ilm-ul-mujarrabat.json',
+  '/pm-data-tashkhees-e-sabir.json',
+  '/pm-data-tashkhees-o-tajveez-mufrad-aza.json',
+  '/pm-data-tashreeh-ul-aza-part2.json',
+  '/pm-data-tehqiqat-o-ilaj.json',
+  '/pm-data-tehreek-amraz-o-ilaj.json',
+  '/pm-data-tibbi-mashwaray.json',
+  '/pm-data-uzv-e-tanasul-300-nuskhe.json',
   '/pm-data-cholesterol-urdu.json',
   '/pm-data-asaan-ilaj.json',
   '/pm-data-gharelu-nuskhe-1.json',
