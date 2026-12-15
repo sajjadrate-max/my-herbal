@@ -917,8 +917,8 @@
       ${badD.length ? `<div class="bj-box bad"><div class="bj-bh">❌ خراب ٹیسٹ (${badD.length}) — پہلے ان کا علاج مکمل کریں، پھر یہی ٹیسٹ دوبارہ کروائیں</div>
         ${badD.map(row).join('')}
         ${treat.length ? `<div class="bj-treat"><b>🩺 مسئلے (${treat.length}):</b><ol>${treat.map(x=> `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
-        ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 خرابی کی وجہ (${G.length})</summary>${G.map(([h, pts, med])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>` : '')(linkGuide(c, s))}
-        <div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div></div>` : ''}
+        ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 خرابی کی وجہ (${G.length}) <small class="bj-gsub">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</small></summary>${G.map(([h, pts, med])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>` : '')(linkGuide(c, s))}
+        ${linkGuide(c, s).length ? '' : '<div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div>'}</div>` : ''}
       ${badD.length ? [...new Set(linkGuide(c, s).map(g=> g[2]).filter(Boolean))].map(gmedHtml).join('') : ''}
       ${(N=> `<details class="bj-tdet bj-nextb"><summary>👉 آگے کیا کرنا ہے (${N.length})</summary>${N.map(([h, x])=> `<div class="bj-gc"><b dir="auto">${esc(h)}</b><div>${esc(x)}</div></div>`).join('')}</details>`)(nextSteps(c, s, badD, order.filter(id=> !(t[id] && t[id].status) && !hiddenT(t, id) && !needInfo(c, s, id))))}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
@@ -1300,6 +1300,7 @@
   .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
+  .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
   .bj-tm1{margin:6px 8px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; background:#fff;} .bj-tmh{font-weight:700; margin-top:4px; font-size:.88rem;} .bj-tml{margin:2px 0; padding-inline-start:22px; font-size:.88rem;}
   .bj-gc{padding:6px 10px; border-bottom:1px dashed var(--border); font-size:.86rem; line-height:1.9;} .bj-gc ul{margin:2px 18px 0 0; padding:0;} .bj-gc b{color:#b03a37;}
