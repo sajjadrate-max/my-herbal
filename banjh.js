@@ -89,8 +89,8 @@
   // ہر دوا: [اصل دوا (نمک/Generic)، [[برانڈ (بازار میں نام)، کمپنی، ملک], ...]]
   const MEDS = [
     { re:/پرولیکٹن|prolactin/i, items:[['Cabergoline',[['Caburli','Macter','پاکستانی کمپنی — پاکستان میں عام ملتی ہے']],'first','ہفتے میں 1–2 بار؛ عام طور پر کئی ماہ — 4 ہفتے بعد پرولیکٹن دوبارہ چیک؛ حمل ٹھہرتے ہی ڈاکٹر سے پوچھ کر بند'],['Bromocriptine',[['Brotin','Shaigan','پاکستانی کمپنی — پاکستان میں عام ملتی ہے']],'alt','روزانہ؛ عام طور پر کئی ماہ — 4 ہفتے بعد پرولیکٹن دوبارہ چیک']], note:'پرولیکٹن بہت زیادہ ہو تو دماغی غدود کا MRI بھی کروائیں' },
-    { re:/انڈا نہ|انڈا نہیں|اوویولیشن|ovulation|PCOS|پی سی او/i, items:[['Letrozole',[['Femara','Novartis Pakistan','پاکستان میں عام ملتی ہے']],'first','ہر ماہ صرف 5 دن (ماہواری کے دن 3 سے 7)؛ زیادہ سے زیادہ 3–6 ماہ، ہر ماہ فولیکل ٹریکنگ کے ساتھ'],['Clomiphene Citrate',[['Clomid','Pacific Pharma','پاکستانی کمپنی — پاکستان میں عام ملتی ہے']],'alt','ہر ماہ صرف 5 دن (ماہواری کے دن 2 سے 6)؛ زندگی میں کل زیادہ سے زیادہ 6 ماہ'],['Metformin',[['Glucophage','Martin Dow / Merck Pakistan','پاکستان میں عام ملتی ہے']],'add','روزانہ، لگاتار 3–6 ماہ — پھر شوگر/انسولین دیکھ کر']], note:'Glucophage ہر عورت کو نہیں — صرف اگر PCOS کے ساتھ انسولین مزاحمت ہو: وزن زیادہ، پیٹ پر چربی، گردن پر کالی جلد، یا HbA1c 5.7٪ سے زیادہ / OGTT خراب۔ انڈا بننے کی دوا کے ساتھ فولیکل ٹریکنگ ضروری' },
-    { re:/پروجیسٹرون|progesterone|لیوٹیل/i, items:[['Dydrogesterone',[['Duphaston','Abbott Pakistan','پاکستان میں عام ملتی ہے']],'first','ہر ماہ تقریباً 10 دن (ماہواری کے دن 15 سے 25) — یا ڈاکٹر کے مطابق'],['Micronized Progesterone',[['Utrogestan','AGP / Galaxy','پاکستان میں عام ملتی ہے']],'alt','ہر ماہ تقریباً 10–14 دن (انڈا پھٹنے کے بعد) — یا ڈاکٹر کے مطابق']], note:'' },
+    { re:/انڈا نہ|انڈا نہیں|اوویولیشن|ovulation|PCOS|پی سی او/i, items:[['Letrozole',[['Letara','','پاکستان — سستی (10 گولی ≈ Rs 1,700 — 2 ماہ کے لیے کافی)']],'first','ہر ماہ صرف 5 دن (ماہواری کے دن 3 سے 7)؛ زیادہ سے زیادہ 3–6 ماہ، ہر ماہ فولیکل ٹریکنگ کے ساتھ'],['Clomiphene Citrate',[['Clomid','Pacific Pharma','پاکستانی کمپنی — پاکستان میں عام ملتی ہے']],'alt','ہر ماہ صرف 5 دن (ماہواری کے دن 2 سے 6)؛ زندگی میں کل زیادہ سے زیادہ 6 ماہ'],['Metformin',[['Glucophage','Martin Dow / Merck Pakistan','پاکستان میں عام ملتی ہے']],'add','روزانہ، لگاتار 3–6 ماہ — پھر شوگر/انسولین دیکھ کر']], note:'Glucophage ہر عورت کو نہیں — صرف اگر PCOS کے ساتھ انسولین مزاحمت ہو: وزن زیادہ، پیٹ پر چربی، گردن پر کالی جلد، یا HbA1c 5.7٪ سے زیادہ / OGTT خراب۔ انڈا بننے کی دوا کے ساتھ فولیکل ٹریکنگ ضروری' },
+    { re:/پروجیسٹرون|progesterone|لیوٹیل/i, items:[['Dydrogesterone',[['Maxogest','','پاکستان — سستی (20 گولی ≈ Rs 400)']],'first','ہر ماہ تقریباً 10 دن (ماہواری کے دن 15 سے 25) — یا ڈاکٹر کے مطابق'],['Micronized Progesterone',[['Progesvin','Searle','پاکستانی کمپنی']],'alt','ہر ماہ تقریباً 10–14 دن (انڈا پھٹنے کے بعد) — یا ڈاکٹر کے مطابق']], note:'' },
     { re:/تھائیرائیڈ کم|ہائپو تھائیرائیڈ|hypothyroid|TSH زیادہ/i, items:[['Levothyroxine',[['Thyroxine','GSK Pakistan','پاکستان میں عام ملتی ہے'],['Euthyrox','Martin Dow / Merck Pakistan','پاکستان میں عام ملتی ہے']],'first','روزانہ، لمبے عرصے تک — 6–8 ہفتے بعد TSH دوبارہ']], note:'' },
     { re:/تھائیرائیڈ زیادہ|ہائپر تھائیرائیڈ|hyperthyroid/i, items:[['Carbimazole',[['Neo-Mercazole','Ray Pharma','پاکستانی کمپنی — پاکستان میں عام ملتی ہے']],'first','کئی ماہ — ہر 4–6 ہفتے ٹیسٹ، ماہر کی نگرانی میں']], note:'' },
     { re:/پیشاب.*(انفیکشن|پس)|پس سیلز|UTI|urine/i, items:[['Co-amoxiclav',[['Augmentin','GSK Pakistan','پاکستان میں عام ملتی ہے']],'first','عام طور پر 5–7 دن (کورس پورا کریں)'],['Ciprofloxacin',[['Novidat','Sami Pharma','پاکستانی کمپنی — پاکستان میں عام ملتی ہے']],'alt','عام طور پر 3–7 دن — حمل کی کوشش کے مہینے میں نہ دیں']], note:'پہلے Urine C/S (کلچر) کروائیں — اینٹی بائیوٹک اسی رپورٹ کے مطابق' },
@@ -118,10 +118,13 @@
     'Caburli':        ['0.5mg گولی', 'آدھی گولی', 'ہفتے میں 2 بار (پیر، جمعرات) — رات', 'کھانے کے بعد', 'کئی ماہ', '4 ہفتے بعد Prolactin · حمل ٹھہرتے ہی ڈاکٹر سے پوچھ کر بند'],
     'Brotin':        ['2.5mg گولی', 'پہلا ہفتہ آدھی، پھر ایک', 'پہلا ہفتہ رات ایک بار، پھر دن میں 2 بار', 'کھانے کے ساتھ', 'کئی ماہ', '4 ہفتے بعد Prolactin'],
     'Femara':          ['2.5mg گولی', 'ایک گولی', 'دن میں ایک بار', 'پہلے یا بعد', 'ہر ماہ صرف 5 دن (ماہواری کے دن 3 سے 7)', 'زیادہ سے زیادہ 3–6 ماہ · ہر ماہ فولیکل ٹریکنگ'],
+    'Letara':          ['2.5mg گولی', 'ایک گولی', 'دن میں ایک بار', 'پہلے یا بعد', 'ہر ماہ صرف 5 دن (ماہواری کے دن 3 سے 7)', 'زیادہ سے زیادہ 3–6 ماہ · ہر ماہ فولیکل ٹریکنگ'],
     'Clomid':          ['50mg گولی', 'ایک گولی', 'دن میں ایک بار', 'پہلے یا بعد', 'ہر ماہ صرف 5 دن (ماہواری کے دن 2 سے 6)', 'زندگی میں کل زیادہ سے زیادہ 6 ماہ'],
     'Glucophage':      ['500mg گولی', 'ایک گولی', 'پہلا ہفتہ رات ایک بار، پھر دن میں 2 بار (ناشتہ، رات)', 'کھانے کے ساتھ — خالی پیٹ نہیں', '3–6 ماہ', '3 ماہ بعد شوگر/HbA1c'],
     'Duphaston':       ['10mg گولی', 'ایک گولی', 'دن میں 2 بار (صبح، رات)', 'پہلے یا بعد', 'ماہواری کے دن 15 سے 25 (10 دن)', 'ڈاکٹر کے مطابق ہر ماہ'],
+    'Maxogest':       ['10mg گولی', 'ایک گولی', 'دن میں 2 بار (صبح، رات)', 'پہلے یا بعد', 'ماہواری کے دن 15 سے 25 (10 دن)', 'ڈاکٹر کے مطابق ہر ماہ'],
     'Utrogestan':      ['200mg کیپسول', 'ایک کیپسول', 'دن میں ایک بار — رات سوتے وقت', '—', 'انڈا پھٹنے کے بعد 10–14 دن', ''],
+    'Progesvin':      ['200mg کیپسول', 'ایک کیپسول', 'دن میں ایک بار — رات سوتے وقت', '—', 'انڈا پھٹنے کے بعد 10–14 دن', ''],
     'Thyroxine':        ['گولی (25/50/100mcg)', 'ایک گولی', 'دن میں ایک بار — صبح', 'نہار منہ، ناشتے سے 30–60 منٹ پہلے', 'لمبے عرصے تک', '6–8 ہفتے بعد TSH · مقدار ڈاکٹر طے کرے'],
     'Euthyrox':        ['گولی (25/50/100mcg)', 'ایک گولی', 'دن میں ایک بار — صبح', 'نہار منہ، ناشتے سے 30–60 منٹ پہلے', 'لمبے عرصے تک', '6–8 ہفتے بعد TSH · مقدار ڈاکٹر طے کرے'],
     'Neo-Mercazole':   ['گولی', 'ماہر کے مطابق', 'ماہر کے مطابق', '—', 'کئی ماہ', 'ہر 4–6 ہفتے ٹیسٹ'],
@@ -139,7 +142,7 @@
     'Fefol':           ['کیپسول', 'ایک کیپسول', 'دن میں ایک بار', 'کھانے سے پہلے — چائے کے ساتھ نہیں', 'تقریباً 3 ماہ', '4 ہفتے بعد Hb'],
     'Ferrograd-Folic': ['گولی', 'ایک گولی', 'دن میں ایک بار — ناشتے سے پہلے', 'چائے کے ساتھ نہیں', 'تقریباً 3 ماہ', '4 ہفتے بعد Hb']
   };
-  const DOSEMG = {"Caburli": "0.25mg (آدھی گولی)", "Brotin": "پہلا ہفتہ 1.25mg، پھر 2.5mg", "Femara": "2.5mg", "Clomid": "50mg", "Glucophage": "500mg", "Duphaston": "10mg", "Utrogestan": "200mg", "Thyroxine": "25–100mcg (TSH کے مطابق)", "Euthyrox": "25–100mcg (TSH کے مطابق)", "Neo-Mercazole": "ماہر کے مطابق", "Augmentin": "625mg", "Novidat": "500mg", "Flagyl": "عورت 500mg · مرد (ٹرائیکو) 2000mg ایک بار", "Canesten": "500mg (اندرونی گولی)", "Vibramycin": "100mg", "Azomax": "1000mg (1 گرام)", "Rocephin": "500mg", "Diflucan": "150mg", "YTiG-Mi": "ایک ساشے", "Pregnyl": "ماہر کے مطابق", "Fefol": "ایک کیپسول", "Ferrograd-Folic": "ایک گولی"};
+  const DOSEMG = {"Caburli": "0.25mg (آدھی گولی)", "Brotin": "پہلا ہفتہ 1.25mg، پھر 2.5mg", "Femara": "2.5mg", "Letara": "2.5mg", "Maxogest": "10mg", "Progesvin": "200mg", "Clomid": "50mg", "Glucophage": "500mg", "Duphaston": "10mg", "Utrogestan": "200mg", "Thyroxine": "25–100mcg (TSH کے مطابق)", "Euthyrox": "25–100mcg (TSH کے مطابق)", "Neo-Mercazole": "ماہر کے مطابق", "Augmentin": "625mg", "Novidat": "500mg", "Flagyl": "عورت 500mg · مرد (ٹرائیکو) 2000mg ایک بار", "Canesten": "500mg (اندرونی گولی)", "Vibramycin": "100mg", "Azomax": "1000mg (1 گرام)", "Rocephin": "500mg", "Diflucan": "150mg", "YTiG-Mi": "ایک ساشے", "Pregnyl": "ماہر کے مطابق", "Fefol": "ایک کیپسول", "Ferrograd-Folic": "ایک گولی"};
   const HOWG = { 'Cholecalciferol (Vitamin D3)': ['50,000 IU کیپسول/ساشے (ایک بار میں 50,000 IU)', 'ایک', 'ہفتے میں ایک بار', 'کھانے کے ساتھ', '8 ہفتے، پھر مہینے میں ایک', '3 ماہ بعد Vitamin D'] };
   const howTable = (h, mg)=> `<table class="bj-howt">
       <tr><th>💊 گولی (پیکٹ پر)</th><td>${esc(h[0])}</td></tr>
@@ -155,10 +158,10 @@
     const PKB = {
       'Cabergoline': 'Caburli (Macter)، Cabergo (Cell Labs)',
       'Bromocriptine': 'Bromicon (Helicon)',
-      'Letrozole': 'Lezra (Excel Healthcare)، Letocor (High-Q)',
+      'Letrozole': 'Letocor (High-Q)، Lezra (Excel Healthcare)',
       'Clomiphene Citrate': 'Clocit (ICI Pakistan)',
-      'Dydrogesterone': 'Dufogen (Martin Dow)',
-      'Micronized Progesterone': 'Progesvin (Searle)، Microgest (Renata)',
+      'Dydrogesterone': 'Dufogen (Martin Dow)، Dirogest',
+      'Micronized Progesterone': 'Microgest (Renata)',
       'Carbimazole': 'Carbizole (Pharmedic)',
       'L-Carnitine + Acetyl-L-Carnitine': 'Oxeed Men (Cell Labs — سستی)',
       'hCG (injection)': 'Presage، Pubergen'
@@ -342,8 +345,8 @@
       n:'حمل کے پہلے 3 ماہ میں Carbimazole کی بجائے PTU — ماہر سے۔' },
     letro:{ t:'Progesterone کم ہو (انڈا نہ بنے)', g:'Letrozole / Clomiphene', gm:'letrozole',
       w:[['Femara','Novartis','سوئٹزرلینڈ'],['Letroz','Sun Pharma','بھارت'],['Clomid','Sanofi','فرانس'],['Serophene','Merck Serono','جرمنی'],['Duphaston','Abbott','نیدرلینڈ']],
-      p:[['Femara','Novartis Pakistan'],['Lezra','Excel Healthcare'],['Letocor','High-Q']],
-      n:'Prolactin یا TSH خراب ہو تو پہلے وہ ٹھیک کریں۔ Duphaston (Dydrogesterone) صرف دوسرے حصے کی سپورٹ کے لیے۔' },
+      p:[['Letara','سستی — 10 گولی ≈ Rs 1,700'],['Letocor','High-Q — 10 گولی ≈ Rs 2,390'],['Lezra','Excel Healthcare'],['Clomid','Pacific Pharma — سستی'],['Maxogest','Dydrogesterone — 20 گولی ≈ Rs 400']],
+      n:'Prolactin یا TSH خراب ہو تو پہلے وہ ٹھیک کریں۔ Maxogest (Dydrogesterone) صرف دوسرے حصے کی سپورٹ کے لیے۔' },
     uti:  { t:'پیشاب میں انفیکشن ہو', g:'اینٹی بائیوٹک (کلچر کے مطابق)',
       w:[['Augmentin','GSK','برطانیہ'],['Monurol','Zambon','اٹلی'],['Ciproxin','Bayer','جرمنی']],
       p:[['Augmentin','GSK Pakistan'],['Velosef','GSK Pakistan'],['Cefspan','Barrett Hodgson'],['Cefiget','Getz Pharma'],['Novidat','Sami Pharma']],
@@ -724,13 +727,13 @@
     levothyroxine: { g:'Levothyroxine', how:[['گولی','25 یا 50mcg'],['ایک بار میں','25–50mcg (TSH کے مطابق)'],['کب','روزانہ صبح ایک بار'],['کھانا','خالی پیٹ — ناشتے سے 30–60 منٹ پہلے، صرف پانی سے'],['کتنے دن','لمبے عرصے تک'],['ٹیسٹ','6–8 ہفتے بعد TSH — حمل کے لیے 2.5 سے کم'],['نوٹ','آئرن، کیلشیم اور چائے کے ساتھ نہیں — 4 گھنٹے فرق']],
       brands:[['Thyroxine','GSK Pakistan','پاکستان میں عام ملتی ہے'],['Euthyrox','Martin Dow / Merck Pakistan','پاکستان میں عام ملتی ہے']] },
     letrozole: { g:'Letrozole', how:[['گولی','2.5mg'],['ایک بار میں','ایک گولی (2.5mg)'],['کب','دن میں ایک بار'],['کھانا','پہلے یا بعد'],['کتنے دن','ہر ماہ صرف 5 دن — ماہواری کے دن 3 سے 7'],['ٹیسٹ','دن 10–12 سے Follicle Scan'],['نوٹ','زیادہ سے زیادہ 3–6 ماہ — ماہر کی نگرانی میں']],
-      brands:[['Femara','Novartis Pakistan','پاکستان میں عام ملتی ہے'],['Lezra','Excel Healthcare','پاکستان'],['Letocor','High-Q','پاکستان']] },
+      brands:[['Letara','—','پاکستان — سستی (10 گولی ≈ Rs 1,700)'],['Letocor','High-Q','پاکستان (10 گولی ≈ Rs 2,390)'],['Lezra','Excel Healthcare','پاکستان']] },
     carnitine: { g:'L-Carnitine + Acetyl-L-Carnitine', how:[['شکل','ساشے'],['ایک بار میں','ایک ساشے پانی یا جوس میں'],['کب','دن میں 1–2 بار (پیکٹ کے مطابق)'],['کھانا','کھانے کے ساتھ'],['کتنے دن','کم از کم 3 ماہ'],['ٹیسٹ','3 ماہ بعد Semen Analysis'],['نوٹ','سپرم بننے میں 3 ماہ لگتے ہیں — بیچ میں نہ چھوڑیں']],
       brands:[['Oxeed Men','Cell Labs','پاکستان — سستی (10 ساشے ≈ Rs 2,200)']] }
   };
   const gmedHtml = key=>{ const M = GMEDS[key]; if(!M) return '';
     return `<details class="bj-tdet bj-gmed"><summary>💊 پہلے اسی کا علاج — دوائیں (${M.brands.length})</summary><div class="bj-hint" style="padding:0 8px;">ایک نہ ملے تو دوسری — سب میں دوا ایک ہی ہے (<b dir="ltr">${esc(M.g)}</b>)۔ نام پر ٹیپ کریں تو پوری تفصیل:</div>`
-      + M.brands.map(([b, co, cn], i)=> `<details class="bj-gm1"><summary>${i + 1}. <b dir="ltr">${esc(b)}</b> — <span dir="ltr">${esc(co)}</span></summary><table class="bj-bt"><tr><th>💊 دوا کا نام</th><td><b dir="ltr">${esc(b)}</b></td></tr><tr><th>🏭 کمپنی</th><td dir="ltr">${esc(co)}</td></tr><tr><th>🛒 ملتی ہے؟</th><td>${esc(cn)}</td></tr>${M.how.map(([h, v])=> `<tr><th>${esc(h)}</th><td>${esc(v)}</td></tr>`).join('')}</table></details>`).join('')
+      + M.brands.map(([b, co, cn], i)=> `<details class="bj-gm1"><summary>${i + 1}. <b dir="ltr">${esc(b)}</b>${co && co !== '—' ? ` — <span dir="ltr">${esc(co)}</span>` : ''}</summary><table class="bj-bt"><tr><th>💊 دوا کا نام</th><td><b dir="ltr">${esc(b)}</b></td></tr><tr><th>🏭 کمپنی</th><td dir="ltr">${esc(co)}</td></tr><tr><th>🛒 ملتی ہے؟</th><td>${esc(cn)}</td></tr>${M.how.map(([h, v])=> `<tr><th>${esc(h)}</th><td>${esc(v)}</td></tr>`).join('')}</table></details>`).join('')
       + `<div class="bj-rx" style="margin:4px 8px 8px;">ڈاکٹر / معالج کے مشورے سے — مقدار مریض کی رپورٹ کے مطابق</div></details>`; };
   function linkGuide(c, s){
     const t = c[s].tests || {}, B = k=> t[k] && t[k].status === 'bad', O = k=> t[k] && t[k].status === 'ok';
