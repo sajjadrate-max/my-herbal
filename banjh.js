@@ -917,8 +917,9 @@
       ${badD.length ? `<div class="bj-box bad"><div class="bj-bh">❌ خراب ٹیسٹ (${badD.length}) — پہلے ان کا علاج مکمل کریں، پھر یہی ٹیسٹ دوبارہ کروائیں</div>
         ${badD.map(row).join('')}
         ${treat.length ? `<div class="bj-treat"><b>🩺 مسئلے (${treat.length}):</b><ol>${treat.map(x=> `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
-        ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 کون سی خرابی کس کی وجہ سے — پہلے کیا ٹھیک کریں (${G.length})</summary>${G.map(([h, pts, med])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul>${med ? gmedHtml(med) : ''}</div>`).join('')}</details>` : '')(linkGuide(c, s))}
+        ${(G=> G.length ? `<details class="bj-tdet bj-guide"><summary>🧭 کون سی خرابی کس کی وجہ سے — پہلے کیا ٹھیک کریں (${G.length})</summary>${G.map(([h, pts, med])=> `<div class="bj-gc"><b>${esc(h)}</b><ul>${pts.map(x=> `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>` : '')(linkGuide(c, s))}
         <div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div></div>` : ''}
+      ${badD.length ? [...new Set(linkGuide(c, s).map(g=> g[2]).filter(Boolean))].map(gmedHtml).join('') : ''}
       ${(N=> `<details class="bj-tdet bj-nextb"><summary>👉 آگے کیا کرنا ہے (${N.length})</summary>${N.map(([h, x])=> `<div class="bj-gc"><b dir="auto">${esc(h)}</b><div>${esc(x)}</div></div>`).join('')}</details>`)(nextSteps(c, s, badD, order.filter(id=> !(t[id] && t[id].status) && !hiddenT(t, id) && !needInfo(c, s, id))))}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
       ${stages || '<div class="bj-hint">✅ ابھی کوئی اور ٹیسٹ ضروری نہیں</div>'}
