@@ -989,7 +989,7 @@
         </div>` + (dn ? `<details class="bj-tdet bj-sum"><summary>📋 سب نتیجوں کا خلاصہ — ویلیو اور فیصلہ ایک نظر میں</summary>
           <table class="bj-st"><tr><th>ٹیسٹ</th><th>ویلیو</th><th>فیصلہ</th></tr>${okD.concat(badD).map(d=> `<tr class="${d.r.status}"><td dir="ltr">${esc(d.en)}</td><td dir="ltr">${esc(d.r.value || '—')}</td><td>${d.r.status === 'ok' ? '✓' : '✗'} ${esc(d.r.note || '')}${d.r.manual ? ' <small>(خود ٹک)</small>' : ''}</td></tr>`).join('')}</table></details>` : ''); })()}
       <details class="bj-box ok bj-okbox"><summary class="bj-bh">✅ صحیح ٹیسٹ (${okD.length}) — دوبارہ کروانے کی ضرورت نہیں</summary>
-        ${okD.length ? okD.map(row).join('') : '<div class="bj-hint">ابھی کوئی ٹیسٹ صحیح نہیں آیا — نارمل رپورٹ بھیجیں تو یہاں سبز ✓ کے ساتھ آ جائے گا۔</div>'}
+        ${okD.length ? (R=> (R.length ? `<div class="bj-oksub">📄 رپورٹ سے صحیح (${R.length})</div>` + R.map(row).join('') : '') + (M=> M.length ? `<div class="bj-oksub man">✋ خود ٹک کیے (${M.length}) — رپورٹ نہیں بھیجی</div>` + M.map(row).join('') : '')(okD.filter(d=> d.r.manual)))(okD.filter(d=> !d.r.manual)) : '<div class="bj-hint">ابھی کوئی ٹیسٹ صحیح نہیں آیا — نارمل رپورٹ بھیجیں تو یہاں سبز ✓ کے ساتھ آ جائے گا۔</div>'}
       </details>
       ${badD.length ? `<div class="bj-box bad"><div class="bj-bh">❌ خراب ٹیسٹ (${badD.length}) — پہلے ان کا علاج مکمل کریں، پھر یہی ٹیسٹ دوبارہ کروائیں</div>
         ${badD.map(row).join('')}
@@ -1380,6 +1380,7 @@
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
   .bj-love{border-color:#c2185b !important; background:#fff0f5;} .bj-love > summary{color:#c2185b !important; font-weight:700;}
   .bj-miz{border-color:#b8860b !important;} .bj-miz > summary{color:#8a6100 !important;}
+  .bj-oksub{margin:8px 4px 4px; padding:4px 8px; border-radius:8px; background:#e8f6ec; color:#1e7a46; font-weight:700; font-size:.88rem;} .bj-oksub.man{background:#fff4e0; color:#a0620a;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
