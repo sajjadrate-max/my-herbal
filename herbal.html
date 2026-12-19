@@ -8379,6 +8379,8 @@ function ilajLoad(){
       try{ const loc = JSON.parse(localStorage.getItem('ilajLocal') || '{}'); Object.keys(loc).forEach(k=>{ if(loc[k] && loc[k].length) ILAJ_DATA[k] = loc[k]; else delete ILAJ_DATA[k]; }); }catch(e){}
       try{ const ll = JSON.parse(localStorage.getItem('ilajLinkLocal') || 'null'); if(ll && typeof ll === 'object') ILAJ_LINK = ll; }catch(e){}
       try{ const rn = JSON.parse(localStorage.getItem('ilajRenameLocal') || '{}') || {}; Object.keys(rn).forEach(o=>{ if(ILAJ_NAMES.has(o)) ilajApplyRename(o, rn[o]); }); }catch(e){}
+      // ایک بار: سب فارمولے سرور پر اسپیشل میں ڈالے گئے — اس فون کی پرانی اسپیشل فہرست ہٹائیں
+      try{ if(localStorage.getItem('ilajSpecialV') !== '2'){ localStorage.removeItem('ilajSpecialLocal'); localStorage.setItem('ilajSpecialV', '2'); } }catch(e){}
       try{ const sl = JSON.parse(localStorage.getItem('ilajSpecialLocal') || 'null'); if(Array.isArray(sl)) ILAJ_SPECIAL = sl; }catch(e){}
       return ILAJ_DATA;
     });
