@@ -392,6 +392,7 @@
       return `<div class="bj-tm1"><div class="bj-labh">🩺 ${esc(G.t)} — دوا: <b dir="ltr">${esc(G.g)}</b></div>`
         + (G.p.length ? `<div class="bj-tmh">🇵🇰 پاکستان کی — سستی، عام میڈیکل سٹور پر (${G.p.length})</div><ol class="bj-tml">${G.p.map(x=> li(x[0], x[1])).join('')}</ol>` : '')
         + `<details class="bj-gm1"><summary>🌍 باہر کی (${G.w.length}) — مہنگی، عام نہیں ملتیں</summary><ol class="bj-tml">${G.w.map(x=> li(x[0], x[1], x[2])).join('')}</ol></details>`
+        + (k === 'letro' ? LETRO_DAYS : '')
         + (M ? `<details class="bj-gm1"><summary>📋 کیسے استعمال کریں</summary><table class="bj-bt">${M.how.map(([a, b])=> `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></details>` : '')
         + (G.n ? `<div class="bj-hint">⚠ ${esc(G.n)}</div>` : '') + `</div>`; };
     return `<details class="bj-tdet bj-gmed" onclick="event.stopPropagation()"><summary>💊 یہ ٹیسٹ خراب ہو تو یہ ادویات</summary>${ks.map(grp).join('')}<div class="bj-hint" style="padding:0 8px 6px;">ایک نہ ملے تو دوسری — ہر فہرست میں دوا ایک ہی ہے۔</div></details>`;
@@ -721,12 +722,26 @@
   }
   // ---------- 🧭 خرابیوں کا آپس میں تعلق: کون سی خرابی کس کی وجہ سے، پہلے کیا ٹھیک کریں ----------
   // جس خرابی کا علاج پہلے کرنا ہے — اسی کی دوائیں (ہلکے اثرات والی؛ الٹی والی جیسے Brotin نہیں)
+  // 📅 انڈا بنانے کا علاج — دن کیسے گنیں (مثال کے ساتھ)
+  const LETRO_DAYS = `<details class="bj-gm1 bj-days"><summary>📅 دن کیسے گنیں — پورا طریقہ مثال کے ساتھ</summary>
+    <div class="bj-hint" style="padding:2px 6px;">جس دن خون آنا شروع ہو وہ <b>دن 1</b> — دوا <b>ماہواری کے دوران</b> شروع ہوتی ہے؛ خون ختم ہو جائے تب بھی 5 دن پورے کریں۔</div>
+    <div class="bj-hint" style="padding:2px 6px;">مثال: ماہواری <b>15 تاریخ</b> کو شروع ہوئی</div>
+    <table class="bj-bt alt"><tr><th>تاریخ</th><th>دن</th><th>کیا کریں</th></tr>
+      <tr><td>15</td><td>دن 1</td><td>خون شروع — دوا نہیں</td></tr>
+      <tr><td>16</td><td>دن 2</td><td>دوا نہیں</td></tr>
+      <tr><td><b>17 سے 21</b></td><td><b>دن 3 سے 7</b></td><td>✅ <b>Letara 2.5mg</b> روزانہ 1 گولی (5 دن)</td></tr>
+      <tr><td>25 سے</td><td>دن 11 سے</td><td>📡 Follicle Tracking الٹراساؤنڈ — ہر 2–3 دن بعد</td></tr>
+      <tr><td>فولیکل 18–20mm</td><td>—</td><td>❤ اس دن سے 3–4 دن تک ہر دوسرے دن ہمبستری</td></tr>
+      <tr><td>انڈا پھٹنے کے 2–3 دن بعد</td><td>—</td><td>💊 <b>Maxogest 10mg</b> دن میں 2 بار — 14 دن</td></tr>
+      <tr><td>اگلی ماہواری سے 7 دن پہلے</td><td>—</td><td>🩸 Progesterone ٹیسٹ (10 یا زیادہ = انڈا بنا ✓)</td></tr>
+      <tr><td>ماہواری نہ آئے</td><td>—</td><td>🧪 حمل کا ٹیسٹ — حمل ہو تو دوا خود بند نہ کریں</td></tr></table>
+    <div class="bj-hint" style="padding:2px 6px;">انڈا نہ بنے تو اگلے ماہ 2 گولیاں (5mg) روزانہ · زیادہ سے زیادہ 3–6 ماہ · 3 ماہ میں حمل نہ ہو تو HSG اور ماہر</div></details>`;
   const GMEDS = {
     cabergoline: { g:'Cabergoline', how:[['گولی','0.5mg'],['ایک بار میں','آدھی گولی (0.25mg)'],['کب','ہفتے میں 2 بار (پیر اور جمعرات) — رات سوتے وقت'],['کھانا','کھانے کے بعد'],['کتنے دن','عموماً 3–6 ماہ'],['ٹیسٹ','4–6 ہفتے بعد Prolactin دوبارہ'],['نوٹ','حمل ٹھہرتے ہی ڈاکٹر سے پوچھ کر بند — کبھی ہلکا چکر آئے تو رات کو کھانے کے بعد لیں']],
       brands:[['Caburli','Macter','پاکستان — سستی، عام ملتی ہے (10 گولی ≈ Rs 2,400 — ایک گولی ایک ہفتہ)'],['Cabergo','Cell Labs','پاکستان']] },
     levothyroxine: { g:'Levothyroxine', how:[['گولی','25 یا 50mcg'],['ایک بار میں','25–50mcg (TSH کے مطابق)'],['کب','روزانہ صبح ایک بار'],['کھانا','خالی پیٹ — ناشتے سے 30–60 منٹ پہلے، صرف پانی سے'],['کتنے دن','لمبے عرصے تک'],['ٹیسٹ','6–8 ہفتے بعد TSH — حمل کے لیے 2.5 سے کم'],['نوٹ','آئرن، کیلشیم اور چائے کے ساتھ نہیں — 4 گھنٹے فرق']],
       brands:[['Thyroxine','GSK Pakistan','پاکستان میں عام ملتی ہے'],['Euthyrox','Martin Dow / Merck Pakistan','پاکستان میں عام ملتی ہے']] },
-    letrozole: { g:'Letrozole', how:[['گولی','2.5mg'],['ایک بار میں','ایک گولی (2.5mg)'],['کب','دن میں ایک بار'],['کھانا','پہلے یا بعد'],['کتنے دن','ہر ماہ صرف 5 دن — ماہواری کے دن 3 سے 7'],['ٹیسٹ','دن 10–12 سے Follicle Scan'],['نوٹ','زیادہ سے زیادہ 3–6 ماہ — ماہر کی نگرانی میں']],
+    letrozole: { g:'Letrozole', how:[['گولی','2.5mg'],['ایک بار میں','ایک گولی (2.5mg)'],['کب','دن میں ایک بار'],['کھانا','پہلے یا بعد'],['کتنے دن','ہر ماہ صرف 5 دن — ماہواری کے دن 3 سے 7 (خون شروع ہونے والا دن = دن 1؛ ماہواری کے دوران شروع)'],['ٹیسٹ','دن 10–12 سے Follicle Scan'],['نوٹ','زیادہ سے زیادہ 3–6 ماہ — ماہر کی نگرانی میں']],
       brands:[['Letara','—','پاکستان — سستی (10 گولی ≈ Rs 1,700)'],['Letocor','High-Q','پاکستان (10 گولی ≈ Rs 2,390)'],['Lezra','Excel Healthcare','پاکستان']] },
     carnitine: { g:'L-Carnitine + Acetyl-L-Carnitine', how:[['شکل','ساشے'],['ایک بار میں','ایک ساشے پانی یا جوس میں'],['کب','دن میں 1–2 بار (پیکٹ کے مطابق)'],['کھانا','کھانے کے ساتھ'],['کتنے دن','کم از کم 3 ماہ'],['ٹیسٹ','3 ماہ بعد Semen Analysis'],['نوٹ','سپرم بننے میں 3 ماہ لگتے ہیں — بیچ میں نہ چھوڑیں']],
       brands:[['Oxeed Men','Cell Labs','پاکستان — سستی (10 ساشے ≈ Rs 2,200)']] }
@@ -734,7 +749,7 @@
   const gmedHtml = key=>{ const M = GMEDS[key]; if(!M) return '';
     return `<details class="bj-tdet bj-gmed"><summary>💊 پہلے اسی کا علاج — دوائیں (${M.brands.length})</summary><div class="bj-hint" style="padding:0 8px;">ایک نہ ملے تو دوسری — سب میں دوا ایک ہی ہے (<b dir="ltr">${esc(M.g)}</b>)۔ نام پر ٹیپ کریں تو پوری تفصیل:</div>`
       + M.brands.map(([b, co, cn], i)=> `<details class="bj-gm1"><summary>${i + 1}. <b dir="ltr">${esc(b)}</b>${co && co !== '—' ? ` — <span dir="ltr">${esc(co)}</span>` : ''}</summary><table class="bj-bt"><tr><th>💊 دوا کا نام</th><td><b dir="ltr">${esc(b)}</b></td></tr><tr><th>🏭 کمپنی</th><td dir="ltr">${esc(co)}</td></tr><tr><th>🛒 ملتی ہے؟</th><td>${esc(cn)}</td></tr>${M.how.map(([h, v])=> `<tr><th>${esc(h)}</th><td>${esc(v)}</td></tr>`).join('')}</table></details>`).join('')
-      + `<div class="bj-rx" style="margin:4px 8px 8px;">ڈاکٹر / معالج کے مشورے سے — مقدار مریض کی رپورٹ کے مطابق</div></details>`; };
+      + (key === 'letrozole' ? LETRO_DAYS : '') + `<div class="bj-rx" style="margin:4px 8px 8px;">ڈاکٹر / معالج کے مشورے سے — مقدار مریض کی رپورٹ کے مطابق</div></details>`; };
   function linkGuide(c, s){
     const t = c[s].tests || {}, B = k=> t[k] && t[k].status === 'bad', O = k=> t[k] && t[k].status === 'ok';
     const v = k=> (t[k] && t[k].value) || '';
