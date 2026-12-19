@@ -446,8 +446,7 @@
     const none = !rows && /^(karyo|ymicro|viral|bg_|thal|rubella)/.test(id);
     if(!rows && !none) return '';
     const body = none ? `<div class="bj-hint" style="padding:4px 8px;">${MZ_NONE}</div>`
-      : `<div class="bj-irow">✅ <b>صحیح کب:</b> جب مزاج معتدل ہو — تینوں (اعصابی، عضلاتی، غدی) برابر ہوں</div>
-        ${(()=>{ const G = []; rows.forEach(([x, m])=>{ const i = x.indexOf(' — '), h = i > 0 ? x.slice(0, i) : x, sg = i > 0 ? x.slice(i + 3) : ''; let g = G.find(y=> y.h === h); if(!g) G.push(g = { h, l: [] }); g.l.push([sg, m]); });
+      : `        ${(()=>{ const G = []; rows.forEach(([x, m])=>{ const i = x.indexOf(' — '), h = i > 0 ? x.slice(0, i) : x, sg = i > 0 ? x.slice(i + 3) : ''; let g = G.find(y=> y.h === h); if(!g) G.push(g = { h, l: [] }); g.l.push([sg, m]); });
           return G.map(g=> `<div class="bj-mzg"><div class="bj-mzh">❌ ${esc(g.h)}${g.l.length > 1 ? ' <small>— مزاج ' + g.l.length + ' طرح کا ہو سکتا ہے، علامات سے پہچانیں</small>' : ''}</div>${g.l.map(([sg, m])=> `<div class="bj-mzr">${sg ? `<div>${g.l.length > 1 ? '👉 اگر: ' : '🔎 علامات: '}${esc(sg)}</div>` : ''}<div>🌡 مزاج: <b>${esc(m)}</b> <small>— ${esc(MZ_T[m])}</small></div><div>💊 علاج: ${esc(MZ_R[m])}</div></div>`).join('')}</div>`).join(''); })()}
         <div class="bj-hint" style="padding:2px 8px 6px;">قانونِ مفرد اعضاء کے مطابق روایتی رائے — مریض کی نبض اور علامات سے مزاج کی تصدیق کریں</div>`;
     return `<details class="bj-tdet bj-miz" onclick="event.stopPropagation()"><summary>🌡 اس ٹیسٹ کا مزاج — کس مزاج میں صحیح، کس میں خرابی</summary>${body}</details>`;
@@ -458,7 +457,7 @@
     const rows = MZ[MZ_ID[id] || id]; if(!rows) return '';
     const ms = [...new Set(rows.map(r=> r[1]))];
     const t = ms.length === 1 ? MZ_OK[ms[0]] : 'معتدل';
-    return `<span class="bj-mzb" title="خرابی: ${esc(ms.join('، '))}">🌡 صحیح مزاج: <b>${esc(t)}</b></span>`;
+    return `<span class="bj-mzb">✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b><br>❌ خرابی مزاج: <b>${esc(ms.join(' / '))}</b></span>`;
   }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
@@ -1391,7 +1390,7 @@
   .bj-miz{border-color:#b8860b !important;} .bj-miz > summary{color:#8a6100 !important;}
   .bj-oksub{margin:8px 4px 4px; padding:4px 8px; border-radius:8px; background:#e8f6ec; color:#1e7a46; font-weight:700; font-size:.88rem;} .bj-oksub.man{background:#fff4e0; color:#a0620a;}
   .bj-mzg{margin:6px 6px 8px; border:1px solid #ecd9a8; border-radius:10px; overflow:hidden;} .bj-mzh{background:#fdf3dc; padding:5px 8px; font-weight:700; color:#8a2b20;} .bj-mzh small{color:#8a6100; font-weight:400;} .bj-mzr{padding:5px 10px; font-size:.88rem; line-height:1.7;} .bj-mzr + .bj-mzr{border-top:1px dashed #ecd9a8;}
-  .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:24px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
+  .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:40px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
