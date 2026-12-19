@@ -113,7 +113,9 @@ function rxRender(d){
   const out = document.getElementById('rxResult');
   const meds = d.medicines || [];
   // ایک ہی فہرست: جو کمپنی "اچھی اور بہترین کمپنیاں" والی فہرست میں ہے وہ کبھی "لوکل" نہیں
-  const goodQ = Array.from(document.querySelectorAll('.rx-col li[data-q]')).map(li=> li.dataset.q.toLowerCase().split(/\s+/)[0].replace(/'s$/, '')).filter(w=> w.length > 2);
+  const STOP = /^(pharma|pharmaceuticals?|laboratories|labs?|pakistan|limited|ltd|chemical|healthcare|and|the|dr\.?|&)$/;
+  const goodQ = [...new Set(Array.from(document.querySelectorAll('.rx-col li[data-q]')).flatMap(li=> li.dataset.q.toLowerCase().replace(/[()]/g, ' ').split(/\s+/).map(w=> w.replace(/'s$/, ''))).filter(w=> w.length > 2 && !STOP.test(w) && !/^(sharp|global)$/.test(w))
+    .concat(['glaxo', 'glaxosmithkline', 'smithkline', 'lilly', 'johnson', 'falk', 'sandoz', 'wyeth', 'upjohn', 'schering', 'global pharma', 'merck sharp']))];
   meds.forEach(m=>{
     const co = String(m.company || '').toLowerCase();
     if(co && (m.status === 'local' || m.status === 'unknown') && goodQ.some(w=> new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(co))){
