@@ -1177,7 +1177,8 @@
       const old0 = c[s].tests[x.id];
       if(old0 && old0.status && old0.status === x.status && String(old0.value || '').trim() === String(x.value || '').trim() && (!pr || !fitsT(x.id, pr))) return false;
       if(!ALL[x.id]) return false;
-      if(!pr){ if(old0 && old0.status) return false; return true; } // نام نہ بتایا: پہلے سے ہو چکے ٹیسٹ کو نہ بدلیں
+      // نام نہ بتایا: پہلے سے ہو چکے ٹیسٹ کو صرف تب بدلیں جب نئی ویلیو مختلف ہو (دوبارہ کروایا گیا ٹیسٹ)
+      if(!pr){ if(old0 && old0.status && (!x.value || String(old0.value || '').trim() === String(x.value).trim())) return false; return true; }
       if(fitsT(x.id, pr)) return true;
       const ok2 = Object.keys(ALL).find(k=> ALL[k].side === s && fitsT(k, pr) && IDRE[k]);
       if(ok2){ moved.push(pr + ' → ' + ALL[ok2].en); x.id = ok2; return true; }
