@@ -112,6 +112,14 @@ function rxUsesHtml(m){
 function rxRender(d){
   const out = document.getElementById('rxResult');
   const meds = d.medicines || [];
+  // ایک ہی فہرست: جو کمپنی "اچھی اور بہترین کمپنیاں" والی فہرست میں ہے وہ کبھی "لوکل" نہیں
+  const goodQ = Array.from(document.querySelectorAll('.rx-col li[data-q]')).map(li=> li.dataset.q.toLowerCase().split(/\s+/)[0].replace(/'s$/, '')).filter(w=> w.length > 2);
+  meds.forEach(m=>{
+    const co = String(m.company || '').toLowerCase();
+    if(co && (m.status === 'local' || m.status === 'unknown') && goodQ.some(w=> new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(co))){
+      m.status = 'good'; m.reason = ''; m.alternatives = [];
+    }
+  });
   const esc = escapeHtmlSearch, en = t=> `<bdi dir="ltr">${esc(t)}</bdi>`;
   if(!meds.length){ out.innerHTML = `<div class="result-card"><p>${esc(d.note || 'تصویر میں کوئی دوا نہیں پڑھی جا سکی۔ صاف اور سیدھی تصویر دوبارہ بھیجیں۔')}</p></div>`; return; }
   const n = s=> meds.filter(m=> m.status === s).length;
