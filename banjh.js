@@ -409,14 +409,14 @@
     sugar: [['شوگر زیادہ — موٹاپا، سستی، زیادہ پیشاب','اعصابی'],['شوگر کم — کمزوری، گرمی، چکر','غدی']],
     fsh: [['FSH زیادہ — غدود کمزور، خشکی (انڈے/سپرم کم بنتے ہیں)','عضلاتی'],['FSH کم — دماغی غدود سست','اعصابی']],
     lh: [['LH زیادہ — PCOS، موٹاپا، رطوبت','اعصابی'],['LH کم — خشکی، کمزوری','عضلاتی']],
-    testo: [['Testosterone کم — سرد مزاج، جنسی کمزوری، سستی','اعصابی'],['Testosterone کم + جسم خشک و دبلا','عضلاتی']],
+    testo: [['Testosterone کم — سرد مزاج، جنسی کمزوری، سستی، وزن زیادہ','اعصابی'],['Testosterone کم — جسم خشک و دبلا، قبض','عضلاتی']],
     androgen: [['Testosterone زیادہ — چہرے پر بال، کیل مہاسے، بے قاعدہ ماہواری','غدی'],['ساتھ موٹاپا اور انسولین زیادہ (PCOS)','اعصابی']],
     prl: [['Prolactin زیادہ — ماہواری بند/کم، پستان سے دودھ، انڈا نہ بنے','اعصابی']],
     tsh: [['TSH زیادہ (تھائیرائیڈ کم) — سستی، وزن بڑھنا، ٹھنڈ لگنا','اعصابی'],['TSH کم (تھائیرائیڈ زیادہ) — گرمی، دل کی دھڑکن، وزن کم','غدی']],
     e2: [['E2 زیادہ — چربی، رطوبت، (مرد میں) پستان بڑھنا','اعصابی'],['E2 کم — خشکی، جھلی پتلی، ماہواری کم','عضلاتی']],
     amh: [['AMH کم — بیضہ دانی کمزور، خشکی (انڈے کم)','عضلاتی'],['AMH زیادہ — PCOS، رطوبت، موٹاپا','اعصابی']],
-    prog: [['Progesterone کم — سرد مزاج، انڈا کمزور/نہ بنے','اعصابی'],['Progesterone کم + خشکی، ماہواری کم','عضلاتی']],
-    follicle: [['انڈا نہ بڑھے / چھوٹا رہ جائے — سردی، رطوبت (PCOS)','اعصابی'],['انڈا کمزور، خشکی، ماہواری کم','عضلاتی']],
+    prog: [['Progesterone کم — ٹھنڈ لگے، سستی، وزن زیادہ، سفید پانی، انڈا کمزور','اعصابی'],['Progesterone کم — جسم خشک و دبلا، ماہواری کم یا دیر سے، قبض','عضلاتی']],
+    follicle: [['انڈا نہ بڑھے / کمزور رہے — سردی، رطوبت، موٹاپا (PCOS)','اعصابی'],['انڈا نہ بڑھے / کمزور رہے — خشکی، دبلا پن، ماہواری کم','عضلاتی']],
     dheas: [['DHEA-S زیادہ — گرمی، بال، کیل مہاسے','غدی']],
     ohp17: [['17-OHP زیادہ — گرمی، بال زیادہ','غدی']],
     insulin: [['انسولین زیادہ — موٹاپا، PCOS، سستی','اعصابی']],
@@ -447,9 +447,18 @@
     if(!rows && !none) return '';
     const body = none ? `<div class="bj-hint" style="padding:4px 8px;">${MZ_NONE}</div>`
       : `<div class="bj-irow">✅ <b>صحیح کب:</b> جب مزاج معتدل ہو — تینوں (اعصابی، عضلاتی، غدی) برابر ہوں</div>
-        <table class="bj-bt alt"><tr><th>خرابی</th><th>مزاج</th><th>علاج کی تحریک</th></tr>${rows.map(([x, m])=> `<tr><td>${esc(x)}</td><td><b>${esc(m)}</b><br><small>${esc(MZ_T[m])}</small></td><td>${esc(MZ_R[m])}</td></tr>`).join('')}</table>
+        ${(()=>{ const G = []; rows.forEach(([x, m])=>{ const i = x.indexOf(' — '), h = i > 0 ? x.slice(0, i) : x, sg = i > 0 ? x.slice(i + 3) : ''; let g = G.find(y=> y.h === h); if(!g) G.push(g = { h, l: [] }); g.l.push([sg, m]); });
+          return G.map(g=> `<div class="bj-mzg"><div class="bj-mzh">❌ ${esc(g.h)}${g.l.length > 1 ? ' <small>— مزاج ' + g.l.length + ' طرح کا ہو سکتا ہے، علامات سے پہچانیں</small>' : ''}</div>${g.l.map(([sg, m])=> `<div class="bj-mzr">${sg ? `<div>${g.l.length > 1 ? '👉 اگر: ' : '🔎 علامات: '}${esc(sg)}</div>` : ''}<div>🌡 مزاج: <b>${esc(m)}</b> <small>— ${esc(MZ_T[m])}</small></div><div>💊 علاج: ${esc(MZ_R[m])}</div></div>`).join('')}</div>`).join(''); })()}
         <div class="bj-hint" style="padding:2px 8px 6px;">قانونِ مفرد اعضاء کے مطابق روایتی رائے — مریض کی نبض اور علامات سے مزاج کی تصدیق کریں</div>`;
     return `<details class="bj-tdet bj-miz" onclick="event.stopPropagation()"><summary>🌡 اس ٹیسٹ کا مزاج — کس مزاج میں صحیح، کس میں خرابی</summary>${body}</details>`;
+  }
+  // کونے میں: ٹیسٹ کس مزاج میں صحیح رہتا ہے (خرابی والے مزاج کا الٹ؛ دونوں طرف خرابی ہو تو معتدل)
+  const MZ_OK = { 'اعصابی':'عضلاتی / غدی', 'عضلاتی':'غدی / اعصابی', 'غدی':'اعصابی / عضلاتی' };
+  function mzBadge(id){
+    const rows = MZ[MZ_ID[id] || id]; if(!rows) return '';
+    const ms = [...new Set(rows.map(r=> r[1]))];
+    const t = ms.length === 1 ? MZ_OK[ms[0]] : 'معتدل';
+    return `<span class="bj-mzb" title="خرابی: ${esc(ms.join('، '))}">🌡 صحیح مزاج: <b>${esc(t)}</b></span>`;
   }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
@@ -930,7 +939,7 @@
       const head = ALL[d.key] ? labLine(d.key) + (d.r.status === 'bad' ? followLine(d.key) : '') : '';
       const detail = `${d.r.status === 'bad' ? followWhy(d.key) : ''}
         ${d.r.value ? `<div class="bj-val">${esc(d.r.value)}</div>` : ''}${d.r.note ? `<div class="bj-tn">${esc(d.r.note)}</div>` : ''}<div class="bj-hint">📅 ${fmtD(d.r.date || Date.now())}</div>${ALL[d.key] ? reportsHtml(c, s, d.key) + infoHtml(d.key) : ''}${d.r.status === 'bad' && ALL[d.key] ? `<button type="button" class="bj-mok" onclick="event.stopPropagation(); banjhOk('${s}','${d.key}')">✓ یہ صحیح ہے — خود سبز ٹک کریں</button> ` : ''}<button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhDelResult('${s}',${JSON.stringify(d.key).replace(/"/g, '&quot;')})">🗑 نتیجہ ڈیلیٹ کریں</button>`;
-      return `<div class="bj-done ${d.r.status}" onclick="${d.tap}"><span class="bj-big ${d.r.status}">${ok ? '✓' : '✗'}</span><span class="bj-no ${d.r.status}">${i + 1}</span><span class="bj-pill ${d.r.status}">${ok ? '✓ صحیح' : '✗ خراب'}</span>
+      return `<div class="bj-done ${d.r.status}" onclick="${d.tap}"><span class="bj-big ${d.r.status}">${ok ? '✓' : '✗'}</span><span class="bj-no ${d.r.status}">${i + 1}</span><span class="bj-pill ${d.r.status}">${ok ? '✓ صحیح' : '✗ خراب'}</span>${mzBadge(d.key)}
         <div class="bj-tb">${d.r.manual ? `<div><span class="bj-man">✋ آپ نے خود ٹک کیا</span>${ALL[d.key] ? ` <button type="button" class="bj-undo" onclick="event.stopPropagation(); banjhUndo('${s}','${d.key}')">↩ ٹک واپس لیں</button>` : ''}</div>` : ''}<b class="bj-en" dir="ltr">${esc(d.en)}</b>${d.ur ? ` <span class="bj-ur">— ${esc(d.ur)}</span>` : ''}${ALL[d.key] ? ` <label class="bj-tup bj-tup-h" onclick="event.stopPropagation()">📷 رپورٹ بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${d.key}')"></label>` : ''}
         ${ok ? `<details class="bj-tdet bj-okdet" onclick="event.stopPropagation()"><summary>تفصیل دیکھیں — ویلیو، رپورٹ، لیب نام</summary><div class="bj-okin">${head}${detail}</div></details>` : head + moreBox(detail, 'ویلیو، رپورٹ اور تفصیل دیکھیں')}</div></div>`;
     };
@@ -1381,6 +1390,8 @@
   .bj-love{border-color:#c2185b !important; background:#fff0f5;} .bj-love > summary{color:#c2185b !important; font-weight:700;}
   .bj-miz{border-color:#b8860b !important;} .bj-miz > summary{color:#8a6100 !important;}
   .bj-oksub{margin:8px 4px 4px; padding:4px 8px; border-radius:8px; background:#e8f6ec; color:#1e7a46; font-weight:700; font-size:.88rem;} .bj-oksub.man{background:#fff4e0; color:#a0620a;}
+  .bj-mzg{margin:6px 6px 8px; border:1px solid #ecd9a8; border-radius:10px; overflow:hidden;} .bj-mzh{background:#fdf3dc; padding:5px 8px; font-weight:700; color:#8a2b20;} .bj-mzh small{color:#8a6100; font-weight:400;} .bj-mzr{padding:5px 10px; font-size:.88rem; line-height:1.7;} .bj-mzr + .bj-mzr{border-top:1px dashed #ecd9a8;}
+  .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:24px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
