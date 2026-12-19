@@ -232,6 +232,7 @@ tr:nth-child(even){background:rgba(31,122,77,0.04);}
 .pm-total{text-align:center; font-size:.85rem; color:var(--muted); margin:0 0 8px;}
 .pm-organ-items .pm-symptom{background:var(--card); border-style:dashed;}
 footer{position:fixed; left:0; right:0; bottom:0; z-index:55; text-align:center; padding:10px; background:var(--gold); color:#eef7ea; border-top:1px solid var(--border); font-size:.85rem;}
+.ilaj-rest > summary{list-style:none; cursor:pointer; border:2px solid var(--gold); border-radius:12px; padding:10px; margin:10px 0; font-weight:700; background:#fff;} .ilaj-rest > summary::-webkit-details-marker{display:none;} .ilaj-rest[open] > summary{background:#eef7ef;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="/banjh.js" defer></script>
@@ -8697,7 +8698,7 @@ function ilajTextHtml(t){
 function ilajRelatedBook(n){
   return ((ILAJ_MAP || ilajBuildMap()).dis[n] || []).slice();
 }
-async function ilajSetSpecial(name, on){
+async function ilajSetSpecial(name, on, quiet){
   const st = document.getElementById('ilajSpStatus');
   if(st){ st.style.color = 'var(--muted)'; st.textContent = '⏳ ...'; }
   let ok = false, err = '';
@@ -8709,7 +8710,8 @@ async function ilajSetSpecial(name, on){
   ILAJ_SPECIAL = ILAJ_SPECIAL.filter(x=> x !== name);
   if(on) ILAJ_SPECIAL.push(name);
   try{ if(ok) localStorage.removeItem('ilajSpecialLocal'); else localStorage.setItem('ilajSpecialLocal', JSON.stringify(ILAJ_SPECIAL)); }catch(e){}
-  const cat = document.getElementById('ilajCatalog'); if(cat){ delete cat.dataset.ready; ilajBuildCatalog(); }
+  const cat = document.getElementById('ilajCatalog'); if(cat){ delete cat.dataset.ready; await ilajBuildCatalog(); }
+  if(quiet){ if(!ok && !/GITHUB_TOKEN|انٹرنیٹ/.test(err)) alert('⚠ اس فون پر محفوظ — ' + err); return; }
   await ilajShow(name, true);
   const st2 = document.getElementById('ilajSpStatus');
   if(st2){ st2.style.color = (ok || /GITHUB_TOKEN/.test(err)) ? 'var(--gold-soft)' : '#c9821b'; st2.textContent = ok ? (on ? '✅ اسپیشل میں اوپر لگ گیا' : '✅ واپس اپنی جگہ پر') : (/GITHUB_TOKEN|انٹرنیٹ/.test(err) && !/انٹرنیٹ/.test(err) ? (on ? '✅ اس فون پر اسپیشل میں لگ گیا' : '✅ اس فون پر واپس اپنی جگہ') : '⚠ اس فون پر محفوظ — ' + err); }
@@ -8798,7 +8800,7 @@ function ilajFormulaGrid(special, map, card){
   pmMizajOptions.forEach(n=>{ if(!seen.has(n) && ilajCountFor(n)){ seen.add(n); site.push(n); } });
   Object.values(map.org || {}).concat([map.gen || []]).forEach(list=> (list || []).forEach(n=>{ if(!seen.has(n)){ seen.add(n); book.push(n); } }));
   const all = site.map(n=> [n, '']).concat(book.map(n=> [n, 'mv'])).sort((a, b)=> a[0].localeCompare(b[0], 'ur'));
-  return `<div class="pm-total">📋 تمام فارمولے (${all.length}) — نام پر ٹیپ کریں</div><div class="ilaj-grid">${all.map(([n, c])=> card(n, c)).join('')}</div>`;
+  return `<details class="ilaj-sec ilaj-rest"><summary class="pm-total ilaj-rest-btn">📋 باقی عام فارمولے (${all.length}) — دیکھنے کے لیے دبائیں</summary><div class="ilaj-grid">${all.map(([n, c])=> card(n, c)).join('')}</div></details>`;
 }
 async function ilajBuildCatalog(){
   const el = document.getElementById('ilajCatalog');
@@ -8812,7 +8814,9 @@ async function ilajBuildCatalog(){
   const card = (n, cls)=>{
     const disp = n.replace(/\s*\([^)]{1,2}\)$/, '');
     // "مزید نسخے" والے ڈبوں پر ⋮ — اوپر کی کسی بیماری/علامت میں ڈالنے کے لیے
-    const dots = cls === 'mv' ? ilajDots([['🔗 اوپر کسی بیماری / علامت میں ڈالیں', 'ilajLinkOther(' + JSON.stringify(n) + ')'], ['✏ تبدیل کریں', 'ilajEditOther(' + JSON.stringify(n) + ')'], ['🗑 ڈیلیٹ کریں', 'ilajEditOther(' + JSON.stringify(n) + ', 1)', 1]]) : '';
+    const isSp = ILAJ_SPECIAL.includes(n);
+    const spItem = [isSp ? '☆ اسپیشل سے نکالیں (عام میں)' : '⭐ اسپیشل میں کریں', 'ilajSetSpecial(' + JSON.stringify(n) + ', ' + !isSp + ', 1)'];
+    const dots = ilajDots([spItem].concat(cls === 'mv' ? [['🔗 اوپر کسی بیماری / علامت میں ڈالیں', 'ilajLinkOther(' + JSON.stringify(n) + ')'], ['✏ تبدیل کریں', 'ilajEditOther(' + JSON.stringify(n) + ')'], ['🗑 ڈیلیٹ کریں', 'ilajEditOther(' + JSON.stringify(n) + ', 1)', 1]] : []));
     return `<div class="ilaj-card pm-mizaj-option${cls ? ' ' + cls : ''}" data-val="${escapeHtmlSearch(n)}">${dots}<h4>${cls === 'sp' ? '⭐ ' : ''}${escapeHtmlSearch(disp)}</h4><div class="ilaj-in" hidden>${escapeHtmlSearch(ilajHiddenText([n]))}</div></div>`;
   };
   const grid = (names, cls)=> `<div class="ilaj-grid">${names.map(n=> card(n, cls)).join('')}</div>`;
