@@ -233,6 +233,8 @@ tr:nth-child(even){background:rgba(31,122,77,0.04);}
 .pm-organ-items .pm-symptom{background:var(--card); border-style:dashed;}
 footer{position:fixed; left:0; right:0; bottom:0; z-index:55; text-align:center; padding:10px; background:var(--gold); color:#eef7ea; border-top:1px solid var(--border); font-size:.85rem;}
 .ilaj-rest > summary{list-style:none; cursor:pointer; border:2px solid var(--gold); border-radius:12px; padding:10px; margin:10px 0; font-weight:700; background:#fff;} .ilaj-rest > summary::-webkit-details-marker{display:none;} .ilaj-rest[open] > summary{background:#eef7ef;}
+#ilajCatalog.ilaj-selmode .ilaj-card .ilaj-dots{display:none;} #ilajCatalog.ilaj-selmode .ilaj-card{position:relative; cursor:pointer;} #ilajCatalog.ilaj-selmode .ilaj-card::before{content:'☐'; position:absolute; top:4px; left:8px; font-size:1.2rem; color:var(--gold);} #ilajCatalog.ilaj-selmode .ilaj-card.sel{background:#fff6d6; border-color:var(--gold); box-shadow:0 0 0 2px var(--gold) inset;} #ilajCatalog.ilaj-selmode .ilaj-card.sel::before{content:'☑';}
+#ilajSelBar{position:fixed; left:8px; right:8px; bottom:64px; z-index:9999; background:#fff; border:2px solid var(--gold); border-radius:14px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center; box-shadow:0 4px 16px rgba(0,0,0,.25);} #ilajSelBar #ilajSelN{width:100%; text-align:center; font-weight:700; color:var(--gold);} #ilajSelBar .btn{padding:5px 12px; font-size:.85rem;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="/banjh.js" defer></script>
@@ -8716,6 +8718,41 @@ async function ilajSetSpecial(name, on, quiet){
   const st2 = document.getElementById('ilajSpStatus');
   if(st2){ st2.style.color = (ok || /GITHUB_TOKEN/.test(err)) ? 'var(--gold-soft)' : '#c9821b'; st2.textContent = ok ? (on ? '✅ اسپیشل میں اوپر لگ گیا' : '✅ واپس اپنی جگہ پر') : (/GITHUB_TOKEN|انٹرنیٹ/.test(err) && !/انٹرنیٹ/.test(err) ? (on ? '✅ اس فون پر اسپیشل میں لگ گیا' : '✅ اس فون پر واپس اپنی جگہ') : '⚠ اس فون پر محفوظ — ' + err); }
 }
+// ☑ کئی فارمولے ایک ساتھ اسپیشل میں / اسپیشل سے باہر
+function ilajSelStart(first){
+  const el = document.getElementById('ilajCatalog'); if(!el) return;
+  el.classList.add('ilaj-selmode');
+  const rest = el.querySelector('.ilaj-rest'); if(rest) rest.open = true;
+  if(first) el.querySelectorAll('.ilaj-card').forEach(c=>{ if(c.dataset.val === first) c.classList.add('sel'); });
+  let bar = document.getElementById('ilajSelBar');
+  if(!bar){ bar = document.createElement('div'); bar.id = 'ilajSelBar'; document.body.appendChild(bar); }
+  bar.innerHTML = `<div id="ilajSelN">0 منتخب</div><button type="button" class="btn" onclick="ilajSelApply(true)">⭐ اسپیشل میں کریں</button><button type="button" class="btn secondary" onclick="ilajSelApply(false)">☆ اسپیشل سے نکالیں</button><button type="button" class="btn secondary" onclick="ilajSelEnd()">✖</button>`;
+  ilajSelCount();
+}
+function ilajSelCount(){ const n = document.querySelectorAll('#ilajCatalog .ilaj-card.sel').length, e = document.getElementById('ilajSelN'); if(e) e.textContent = n + ' منتخب — ڈبوں پر ٹیپ کریں'; }
+function ilajSelEnd(){
+  const el = document.getElementById('ilajCatalog'); if(el){ el.classList.remove('ilaj-selmode'); el.querySelectorAll('.ilaj-card.sel').forEach(c=> c.classList.remove('sel')); }
+  const bar = document.getElementById('ilajSelBar'); if(bar) bar.remove();
+}
+async function ilajSelApply(on){
+  const names = [...new Set([...document.querySelectorAll('#ilajCatalog .ilaj-card.sel')].map(c=> c.dataset.val))].filter(n=> ILAJ_SPECIAL.includes(n) !== on);
+  if(!names.length){ alert(on ? 'پہلے عام فارمولوں کے ڈبے منتخب کریں' : 'پہلے اسپیشل والے ڈبے منتخب کریں'); return; }
+  const nEl = document.getElementById('ilajSelN'); if(nEl) nEl.textContent = '⏳ محفوظ ہو رہا ہے...';
+  let allOk = true, err = '';
+  for(const name of names){
+    try{
+      const r = await fetch('/api/notify-disease?ilaj=1', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ key: HERBAL_OWNER_KEY, name, special: on }) });
+      const d = await r.json().catch(()=> ({}));
+      if(!(r.ok && d.ok)){ allOk = false; err = d.error || ('خرابی ' + r.status); }
+    }catch(e){ allOk = false; err = 'انٹرنیٹ کا مسئلہ'; }
+    ILAJ_SPECIAL = ILAJ_SPECIAL.filter(x=> x !== name);
+    if(on) ILAJ_SPECIAL.push(name);
+  }
+  try{ if(allOk) localStorage.removeItem('ilajSpecialLocal'); else localStorage.setItem('ilajSpecialLocal', JSON.stringify(ILAJ_SPECIAL)); }catch(e){}
+  ilajSelEnd();
+  const cat = document.getElementById('ilajCatalog'); if(cat){ delete cat.dataset.ready; await ilajBuildCatalog(); }
+  alert('✅ ' + names.length + ' فارمولے ' + (on ? 'اسپیشل میں چلے گئے' : 'واپس عام میں چلے گئے') + (allOk ? '' : ' (اس فون پر)'));
+}
 function ilajNew(){
   const n = (prompt('نئے نسخے یا بیماری کا نام لکھیں:') || '').trim().replace(/^[#=\s]+/, '');
   if(!n) return;
@@ -8800,7 +8837,7 @@ function ilajFormulaGrid(special, map, card){
   pmMizajOptions.forEach(n=>{ if(!seen.has(n) && ilajCountFor(n)){ seen.add(n); site.push(n); } });
   Object.values(map.org || {}).concat([map.gen || []]).forEach(list=> (list || []).forEach(n=>{ if(!seen.has(n)){ seen.add(n); book.push(n); } }));
   const all = site.map(n=> [n, '']).concat(book.map(n=> [n, 'mv'])).sort((a, b)=> a[0].localeCompare(b[0], 'ur'));
-  return `<details class="ilaj-sec ilaj-rest"><summary class="pm-total ilaj-rest-btn">📋 باقی عام فارمولے (${all.length}) — دیکھنے کے لیے دبائیں</summary><div class="ilaj-grid">${all.map(([n, c])=> card(n, c)).join('')}</div></details>`;
+  return `<details class="ilaj-sec ilaj-rest"><summary class="pm-total ilaj-rest-btn">📋 باقی عام فارمولے (${all.length}) — دیکھنے کے لیے دبائیں</summary><div style="text-align:center; margin:4px 0 8px;"><button type="button" class="btn secondary" style="padding:4px 14px; font-size:.85rem; border-radius:16px;" onclick="event.stopPropagation(); ilajSelStart()">☑ کئی فارمولے ایک ساتھ اسپیشل میں ڈالیں</button></div><div class="ilaj-grid">${all.map(([n, c])=> card(n, c)).join('')}</div></details>`;
 }
 async function ilajBuildCatalog(){
   const el = document.getElementById('ilajCatalog');
@@ -8816,7 +8853,7 @@ async function ilajBuildCatalog(){
     // "مزید نسخے" والے ڈبوں پر ⋮ — اوپر کی کسی بیماری/علامت میں ڈالنے کے لیے
     const isSp = ILAJ_SPECIAL.includes(n);
     const spItem = [isSp ? '☆ اسپیشل سے نکالیں (عام میں)' : '⭐ اسپیشل میں کریں', 'ilajSetSpecial(' + JSON.stringify(n) + ', ' + !isSp + ', 1)'];
-    const dots = ilajDots([spItem].concat(cls === 'mv' ? [['🔗 اوپر کسی بیماری / علامت میں ڈالیں', 'ilajLinkOther(' + JSON.stringify(n) + ')'], ['✏ تبدیل کریں', 'ilajEditOther(' + JSON.stringify(n) + ')'], ['🗑 ڈیلیٹ کریں', 'ilajEditOther(' + JSON.stringify(n) + ', 1)', 1]] : []));
+    const dots = ilajDots([spItem, ['☑ کئی ایک ساتھ چنیں', 'ilajSelStart(' + JSON.stringify(n) + ')']].concat(cls === 'mv' ? [['🔗 اوپر کسی بیماری / علامت میں ڈالیں', 'ilajLinkOther(' + JSON.stringify(n) + ')'], ['✏ تبدیل کریں', 'ilajEditOther(' + JSON.stringify(n) + ')'], ['🗑 ڈیلیٹ کریں', 'ilajEditOther(' + JSON.stringify(n) + ', 1)', 1]] : []));
     return `<div class="ilaj-card pm-mizaj-option${cls ? ' ' + cls : ''}" data-val="${escapeHtmlSearch(n)}">${dots}<h4>${cls === 'sp' ? '⭐ ' : ''}${escapeHtmlSearch(disp)}</h4><div class="ilaj-in" hidden>${escapeHtmlSearch(ilajHiddenText([n]))}</div></div>`;
   };
   const grid = (names, cls)=> `<div class="ilaj-grid">${names.map(n=> card(n, cls)).join('')}</div>`;
@@ -8873,7 +8910,7 @@ async function ilajBuildCatalog(){
     + (special.length ? `<div class="ilaj-sec"><h4 class="ilaj-letter">⭐ اسپیشل <small style="font-size:.75rem; color:var(--muted);">(${special.length})</small></h4>${grid(special, 'sp')}</div>` : '')
     + ilajFormulaGrid(special, map, card);
   pmCatalogWire(el);
-  if(!el.dataset.wired){ el.dataset.wired = '1'; el.addEventListener('click', e=>{ const r = e.target.closest('.pm-mizaj-option'); if(r) ilajShow(r.dataset.val); }); }
+  if(!el.dataset.wired){ el.dataset.wired = '1'; el.addEventListener('click', e=>{ const r = e.target.closest('.pm-mizaj-option'); if(!r) return; if(el.classList.contains('ilaj-selmode') && r.classList.contains('ilaj-card')){ r.classList.toggle('sel'); ilajSelCount(); return; } ilajShow(r.dataset.val); }); }
   if(document.getElementById('ilajListFilter') && document.getElementById('ilajListFilter').value) ilajFilterList();
 }
 // تلاش: نام یا اندر لکھے علاج میں لفظ ہو تو دکھائیں — جس عضو میں ملے وہ کھل جائے
