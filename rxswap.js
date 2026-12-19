@@ -93,13 +93,29 @@ function rxCountry(company, given){
     const k = Object.keys(QM_COMPANY_COUNTRY).find(x=> x.toLowerCase() === c.toLowerCase() || c.toLowerCase().startsWith(x.toLowerCase() + ' '));
     if(k) return QM_COMPANY_COUNTRY[k];
   }
+  if(c){
+    const lc = c.toLowerCase();
+    const li = Array.from(document.querySelectorAll('.rx-col li[data-q]')).find(x=> { const q = x.dataset.q.toLowerCase(), w = q.split(/\s+/)[0]; return lc === q || lc.startsWith(w + ' ') || lc === w; });
+    const m = li && li.textContent.match(/—\s*(.+)$/);
+    if(m) return m[1].trim();
+  }
   return String(given || '').trim();
 }
 // دوا کے فوائد: سائٹ کی اپنی فہرست (QM_MED_PURPOSE) + AI کے بتائے ہوئے نکات
+// اہم دواؤں کے فوائد — جانچے ہوئے (AI کے مبہم نکات کی جگہ یہی دکھائیں)
+const RX_USES_FIX = [
+  [/letrozole/i, ['انڈا بنواتی ہے (Ovulation) — جن عورتوں میں انڈا نہیں بنتا یا کمزور بنتا ہے', 'PCOS میں انڈا بنوانے کی پہلی پسند — Clomid سے بہتر نتیجہ', 'بچہ دانی کی جھلی پتلی نہیں کرتی، جڑواں بچوں کا خطرہ کم', 'ماہواری بند ہونے کے بعد چھاتی کے کینسر کا علاج (Estrogen کم کر کے)', 'بانجھ پن میں: ماہواری کے دن 3 سے 7، روزانہ 1 گولی — حمل میں ہرگز نہیں']],
+  [/clomi(ph|f)ene/i, ['انڈا بنواتی ہے (Ovulation) — انڈا نہ بنے یا بے قاعدہ ہو', 'مردوں میں ماہر کی نگرانی میں Testosterone اور سپرم بڑھانے کے لیے', 'ماہواری کے دن 2 سے 6 — زندگی میں کل زیادہ سے زیادہ 6 ماہ']],
+  [/cabergoline/i, ['زیادہ Prolactin کم کرتی ہے', 'بند یا بے قاعدہ ماہواری اور انڈا بننا بحال کرتی ہے', 'بغیر حمل کے پستان سے دودھ آنا بند کرتی ہے؛ Prolactinoma (چھوٹی رسولی) سکیڑتی ہے', 'زچگی/حمل ضائع ہونے کے بعد دودھ روکنے کے لیے', 'مردوں میں Prolactin زیادہ ہو تو جنسی کمزوری اور سپرم بہتر کرتی ہے']],
+  [/dydrogesterone/i, ['Progesterone کی کمی پوری کرتی ہے (انڈا پھٹنے کے بعد کا حصہ مضبوط)', 'بار بار حمل ضائع ہونے میں حمل کی حفاظت', 'بے قاعدہ یا بند ماہواری لانے کے لیے؛ Endometriosis میں']],
+  [/^(micronized\s*)?progesterone/i, ['Progesterone کی کمی پوری کرتی ہے — انڈا پھٹنے کے بعد سپورٹ', 'IUI/IVF کے بعد اور حمل کی حفاظت کے لیے']]
+];
 function rxUsesHtml(m){
   const pts = [];
+  const fx = RX_USES_FIX.find(([re])=> re.test(String(m.generic || '')));
+  if(fx) m = Object.assign({}, m, { uses: fx[1], _fixed: true });
   try{
-    if(m.generic && typeof QM_MED_PURPOSE === 'object' && typeof wajahMatchKeys === 'function')
+    if(!m._fixed && m.generic && typeof QM_MED_PURPOSE === 'object' && typeof wajahMatchKeys === 'function')
       wajahMatchKeys(QM_MED_PURPOSE, m.generic).forEach(k=> pts.push(QM_MED_PURPOSE[k]));
   }catch(e){}
   (m.uses || []).forEach(u=> pts.push(u));
