@@ -736,6 +736,14 @@
       <tr><td>اگلی ماہواری سے 7 دن پہلے</td><td>—</td><td>🩸 Progesterone ٹیسٹ (10 یا زیادہ = انڈا بنا ✓)</td></tr>
       <tr><td>ماہواری نہ آئے</td><td>—</td><td>🧪 حمل کا ٹیسٹ — حمل ہو تو دوا خود بند نہ کریں</td></tr></table>
     <div class="bj-hint" style="padding:2px 6px;">انڈا نہ بنے تو اگلے ماہ 2 گولیاں (5mg) روزانہ · زیادہ سے زیادہ 3–6 ماہ · 3 ماہ میں حمل نہ ہو تو HSG اور ماہر</div></details>`;
+  // ❤ حمل کے لیے ہمبستری کے بہترین دن — ہر کیس میں نمایاں
+  const BEST_DAYS = `<details class="bj-tdet bj-love"><summary>❤ حمل کے لیے ہمبستری کے بہترین دن</summary>
+    <div class="bj-hint" style="padding:2px 6px;">جس دن خون آنا شروع ہو وہ <b>دن 1</b> — اسی سے گنیں</div>
+    <div class="bj-gc"><b>✅ دن 10، 12، 14، 16 — ہر دوسرے دن</b><div>یہی انڈا بننے کے دن ہیں (28 دن کی ماہواری)۔ سپرم کم ہوں تو روزانہ نہیں، ہر دوسرے دن ہی۔</div></div>
+    <div class="bj-gc"><b>📅 مثال: ماہواری 15 تاریخ کو</b><div>24، 26، 28 اور 30 تاریخ کو ہمبستری</div></div>
+    <div class="bj-gc"><b>⏳ ماہواری 35 دن بعد آتی ہو</b><div>دن 14 سے 22 تک ہر دوسرے دن</div></div>
+    <div class="bj-gc"><b>📡 Letrozole / الٹراساؤنڈ ہو رہا ہو</b><div>انڈا 18–20mm ہو جائے تو اسی دن اور اگلے 2 دن — سب سے پکا</div></div>
+    <div class="bj-gc"><b>🚫 پرہیز</b><div>تیل، چکنائی، ٹائمنگ سپرے/کریم استعمال نہ کریں — سپرم کمزور کرتے ہیں</div></div></details>`;
   const GMEDS = {
     cabergoline: { g:'Cabergoline', how:[['گولی','0.5mg'],['ایک بار میں','آدھی گولی (0.25mg)'],['کب','ہفتے میں 2 بار (پیر اور جمعرات) — رات سوتے وقت'],['کھانا','کھانے کے بعد'],['کتنے دن','عموماً 3–6 ماہ'],['ٹیسٹ','4–6 ہفتے بعد Prolactin دوبارہ'],['نوٹ','حمل ٹھہرتے ہی ڈاکٹر سے پوچھ کر بند — کبھی ہلکا چکر آئے تو رات کو کھانے کے بعد لیں']],
       brands:[['Caburli','Macter','پاکستان — سستی، عام ملتی ہے (10 گولی ≈ Rs 2,400 — ایک گولی ایک ہفتہ)'],['Cabergo','Cell Labs','پاکستان']] },
@@ -936,6 +944,7 @@
         ${linkGuide(c, s).length ? '' : '<div class="bj-hint">علاج کے بعد یہی ٹیسٹ دوبارہ کروا کر رپورٹ بھیجیں — ٹھیک آئے تو سبز ✓ لگ جائے گا</div>'}</div>` : ''}
       ${badD.length ? [...new Set(linkGuide(c, s).map(g=> g[2]).filter(Boolean))].map(gmedHtml).join('') : ''}
       ${(N=> `<details class="bj-tdet bj-nextb"><summary>👉 آگے کیا کرنا ہے (${N.length})</summary>${N.map(([h, x])=> `<div class="bj-gc"><b dir="auto">${esc(h)}</b><div>${esc(x)}</div></div>`).join('')}</details>`)(nextSteps(c, s, badD, order.filter(id=> !(t[id] && t[id].status) && !hiddenT(t, id) && !needInfo(c, s, id))))}
+      ${BEST_DAYS}
       <div class="bj-bh" style="margin-top:12px; color:var(--gold);">⏳ ابھی کروانے والے ٹیسٹ (${pendN}) — ہو چکی رپورٹوں کو دیکھ کر</div>
       ${stages || '<div class="bj-hint">✅ ابھی کوئی اور ٹیسٹ ضروری نہیں</div>'}
       ${skipL.length ? `<details class="bj-tdet bj-skip"><summary>⏸ ان ٹیسٹوں کی ابھی ضرورت نہیں (${skipL.length}) — کس ٹیسٹ کی وجہ سے اور کیوں</summary>${skipL.map(id=> `<div class="bj-skr"><b dir="ltr">${esc(ALL[id].en)}</b> — ${esc(ALL[id].ur)}${(n=> `<div class="bj-why"><span>🔎 کس ٹیسٹ کی وجہ سے:</span> <b dir="auto">${esc(n[0])}</b></div><div class="bj-why"><span>❓ کیوں ضرورت نہیں:</span> ${esc(n[1])}</div>`)(needInfo(c, s, id))}<label class="bj-tup" onclick="event.stopPropagation()">📷 پھر بھی رپورٹ ہو تو بھیجیں<input type="file" accept="image/*" multiple hidden onchange="banjhReport('${s}', this, '${id}')"></label></div>`).join('')}</details>` : ''}
@@ -1315,6 +1324,7 @@
   .bj-st{width:100%; border-collapse:collapse; font-size:.8rem; background:#fff;} .bj-st th, .bj-st td{border:1px solid var(--border); padding:3px 5px; vertical-align:top; color:#222;} .bj-st tr.bad td:last-child{color:#c0392b;} .bj-st tr.ok td:last-child{color:#1e7a46;} .bj-st th{background:var(--card);} .bj-st tr.bad td{background:rgba(224,82,79,.08);} .bj-st tr.ok td{background:rgba(31,157,85,.06);}
   .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
+  .bj-love{border-color:#c2185b !important; background:#fff0f5;} .bj-love > summary{color:#c2185b !important; font-weight:700;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
