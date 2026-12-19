@@ -457,7 +457,8 @@
     const rows = MZ[MZ_ID[id] || id]; if(!rows) return '';
     const ms = [...new Set(rows.map(r=> r[1]))];
     const t = ms.length === 1 ? MZ_OK[ms[0]] : 'معتدل';
-    return `<span class="bj-mzb">✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b><br>❌ خرابی مزاج: <b>${esc(ms.join(' / '))}</b></span>`;
+    return `<details class="bj-mzb" onclick="event.stopPropagation()"><summary>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b><br>❌ خرابی مزاج: <b>${esc(ms.join(' / '))}</b><span class="bj-mzbtn">🔎 علامات</span></summary>
+      <div class="bj-mzl">${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(x)}</div>`).join('')}</div></details>`;
   }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
@@ -1390,7 +1391,8 @@
   .bj-miz{border-color:#b8860b !important;} .bj-miz > summary{color:#8a6100 !important;}
   .bj-oksub{margin:8px 4px 4px; padding:4px 8px; border-radius:8px; background:#e8f6ec; color:#1e7a46; font-weight:700; font-size:.88rem;} .bj-oksub.man{background:#fff4e0; color:#a0620a;}
   .bj-mzg{margin:6px 6px 8px; border:1px solid #ecd9a8; border-radius:10px; overflow:hidden;} .bj-mzh{background:#fdf3dc; padding:5px 8px; font-weight:700; color:#8a2b20;} .bj-mzh small{color:#8a6100; font-weight:400;} .bj-mzr{padding:5px 10px; font-size:.88rem; line-height:1.7;} .bj-mzr + .bj-mzr{border-top:1px dashed #ecd9a8;}
-  .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:40px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
+  .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:58px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
+  .bj-mzb > summary{list-style:none; cursor:pointer;} .bj-mzb > summary::-webkit-details-marker{display:none;} .bj-mzbtn{display:inline-block; margin-top:3px; padding:1px 8px; border-radius:8px; background:#8a6100; color:#fff; font-size:.7rem;} .bj-mzb[open]{max-width:92%; background:#fffaf0; box-shadow:0 3px 10px rgba(0,0,0,.2); z-index:5;} .bj-mzl > div{padding:4px 2px; border-top:1px dashed #ecd9a8; font-size:.78rem; color:#4a3a10;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
