@@ -399,7 +399,7 @@
   }
   // ---------- 🌡 ٹیسٹ اور مزاج (قانونِ مفرد اعضاء) — کس مزاج میں صحیح، کس میں خرابی ----------
   const MZ_T = { 'اعصابی':'تر سرد (بلغم)', 'عضلاتی':'خشک سرد (سودا)', 'غدی':'گرم خشک (صفرا)' };
-  const MZ_R = { 'اعصابی':'عضلاتی / غدی تحریک (خشک، گرم)', 'عضلاتی':'غدی اعصابی تحریک (گرم تر)', 'غدی':'اعصابی تحریک (تر سرد)' };
+  const MZ_R = { 'اعصابی':'عضلاتی یا غدی تحریک (خشک، گرم)', 'عضلاتی':'غدی اعصابی تحریک (گرم تر)', 'غدی':'اعصابی تحریک (تر سرد)' };
   const MZ_NONE = 'یہ پیدائشی / جراثیمی یا جسمانی ساخت کا ٹیسٹ ہے — اس کا مزاج سے سیدھا تعلق نہیں';
   const MZ = {
     semen: [['سپرم کم، منی پتلی، حرکت کمزور','اعصابی'],['منی کم مقدار، گاڑھی، سپرم کی تعداد کم','عضلاتی'],['پس سیلز، جلن، سپرم مردہ (Necrospermia)','غدی']],
@@ -452,13 +452,13 @@
     return `<details class="bj-tdet bj-miz" onclick="event.stopPropagation()"><summary>🌡 اس ٹیسٹ کا مزاج — کس مزاج میں صحیح، کس میں خرابی</summary>${body}</details>`;
   }
   // کونے میں: ٹیسٹ کس مزاج میں صحیح رہتا ہے (خرابی والے مزاج کا الٹ؛ دونوں طرف خرابی ہو تو معتدل)
-  const MZ_OK = { 'اعصابی':'عضلاتی / غدی', 'عضلاتی':'غدی / اعصابی', 'غدی':'اعصابی / عضلاتی' };
+  const MZ_OK = { 'اعصابی':'عضلاتی یا غدی', 'عضلاتی':'غدی یا اعصابی', 'غدی':'اعصابی یا عضلاتی' };
   function mzBadge(id){
     const rows = MZ[MZ_ID[id] || id]; if(!rows) return '';
     const ms = [...new Set(rows.map(r=> r[1]))];
     const t = ms.length === 1 ? MZ_OK[ms[0]] : 'معتدل';
     return `<details class="bj-mzb" onclick="event.stopPropagation()"><summary>🌡 مزاج</summary>
-      <div class="bj-mzl"><div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b><br>❌ خرابی مزاج: <b>${esc(ms.join(' / '))}</b></div><div class="bj-mzh2">🔎 علامات</div>${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(x)}</div>`).join('')}</div></details>`;
+      <div class="bj-mzl"><div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b>${t !== 'معتدل' ? ' <small>(دونوں میں سے کوئی بھی)</small>' : ''}<br>❌ خرابی مزاج: <b>${esc(ms.join(' یا '))}</b>${ms.length > 1 ? ' <small>(' + ms.length + ' الگ مزاج — نیچے علامات سے پہچانیں)</small>' : ''}</div><div class="bj-mzh2">🔎 علامات</div>${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(x)}</div>`).join('')}</div></details>`;
   }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
