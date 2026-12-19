@@ -8714,11 +8714,29 @@ async function ilajSetSpecial(name, on, quiet){
   ILAJ_SPECIAL = ILAJ_SPECIAL.filter(x=> x !== name);
   if(on) ILAJ_SPECIAL.push(name);
   try{ if(ok) localStorage.removeItem('ilajSpecialLocal'); else localStorage.setItem('ilajSpecialLocal', JSON.stringify(ILAJ_SPECIAL)); }catch(e){}
+  const back = quiet ? ilajKeepPlace([name]) : null;
   const cat = document.getElementById('ilajCatalog'); if(cat){ delete cat.dataset.ready; await ilajBuildCatalog(); }
+  if(back) back();
   if(quiet){ if(!ok && !/GITHUB_TOKEN|انٹرنیٹ/.test(err)) alert('⚠ اس فون پر محفوظ — ' + err); return; }
   await ilajShow(name, true);
   const st2 = document.getElementById('ilajSpStatus');
   if(st2){ st2.style.color = (ok || /GITHUB_TOKEN/.test(err)) ? 'var(--gold-soft)' : '#c9821b'; st2.textContent = ok ? (on ? '✅ اسپیشل میں اوپر لگ گیا' : '✅ واپس اپنی جگہ پر') : (/GITHUB_TOKEN|انٹرنیٹ/.test(err) && !/انٹرنیٹ/.test(err) ? (on ? '✅ اس فون پر اسپیشل میں لگ گیا' : '✅ اس فون پر واپس اپنی جگہ') : '⚠ اس فون پر محفوظ — ' + err); }
+}
+// منتقل کرنے کے بعد اسی جگہ واپس: اسکرین پر نظر آنے والا (نہ ہٹنے والا) ڈبہ یاد رکھیں
+function ilajKeepPlace(moved){
+  const el = document.getElementById('ilajCatalog'); if(!el) return ()=>{};
+  const restOpen = !!(el.querySelector('.ilaj-rest') || {}).open, sel = !!el.classList.contains('ilaj-selmode');
+  const cards = [...el.querySelectorAll('.ilaj-card')].filter(c=> c.offsetParent);
+  const vis = cards.filter(c=>{ const r = c.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; });
+  // پہلے: نظر آنے والا جو منتقل نہیں ہو رہا؛ نہ ہو تو اسی حصے میں اگلا/پچھلا
+  let a = vis.find(c=> !moved.includes(c.dataset.val));
+  if(!a && vis.length){ const i = cards.indexOf(vis[0]); a = cards.slice(i).concat(cards.slice(0, i).reverse()).find(c=> !moved.includes(c.dataset.val) && c.classList.contains('sp') === vis[0].classList.contains('sp')); }
+  const key = a && a.dataset.val, sp = a && a.classList.contains('sp'), top = a ? a.getBoundingClientRect().top : 0, y = scrollY;
+  return ()=>{
+    const rest = el.querySelector('.ilaj-rest'); if(rest && restOpen) rest.open = true;
+    const b = key && [...el.querySelectorAll('.ilaj-card')].find(c=> c.dataset.val === key && c.classList.contains('sp') === sp);
+    if(b) scrollTo(0, scrollY + b.getBoundingClientRect().top - top); else scrollTo(0, y);
+  };
 }
 // ☑ کئی فارمولے ایک ساتھ اسپیشل میں / اسپیشل سے باہر
 function ilajSelStart(first){
@@ -8751,8 +8769,10 @@ async function ilajSelApply(on){
     if(on) ILAJ_SPECIAL.push(name);
   }
   try{ if(allOk) localStorage.removeItem('ilajSpecialLocal'); else localStorage.setItem('ilajSpecialLocal', JSON.stringify(ILAJ_SPECIAL)); }catch(e){}
+  const back = ilajKeepPlace(names);
   ilajSelEnd();
   const cat = document.getElementById('ilajCatalog'); if(cat){ delete cat.dataset.ready; await ilajBuildCatalog(); }
+  back();
   alert('✅ ' + names.length + ' فارمولے ' + (on ? 'اسپیشل میں چلے گئے' : 'واپس عام میں چلے گئے') + (allOk ? '' : ' (اس فون پر)'));
 }
 function ilajNew(){
