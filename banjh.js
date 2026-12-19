@@ -397,8 +397,62 @@
         + (G.n ? `<div class="bj-hint">⚠ ${esc(G.n)}</div>` : '') + `</div>`; };
     return `<details class="bj-tdet bj-gmed" onclick="event.stopPropagation()"><summary>💊 یہ ٹیسٹ خراب ہو تو یہ ادویات</summary>${ks.map(grp).join('')}<div class="bj-hint" style="padding:0 8px 6px;">ایک نہ ملے تو دوسری — ہر فہرست میں دوا ایک ہی ہے۔</div></details>`;
   }
+  // ---------- 🌡 ٹیسٹ اور مزاج (قانونِ مفرد اعضاء) — کس مزاج میں صحیح، کس میں خرابی ----------
+  const MZ_T = { 'اعصابی':'تر سرد (بلغم)', 'عضلاتی':'خشک سرد (سودا)', 'غدی':'گرم خشک (صفرا)' };
+  const MZ_R = { 'اعصابی':'عضلاتی / غدی تحریک (خشک، گرم)', 'عضلاتی':'غدی اعصابی تحریک (گرم تر)', 'غدی':'اعصابی تحریک (تر سرد)' };
+  const MZ_NONE = 'یہ پیدائشی / جراثیمی یا جسمانی ساخت کا ٹیسٹ ہے — اس کا مزاج سے سیدھا تعلق نہیں';
+  const MZ = {
+    semen: [['سپرم کم، منی پتلی، حرکت کمزور','اعصابی'],['منی کم مقدار، گاڑھی، سپرم کی تعداد کم','عضلاتی'],['پس سیلز، جلن، سپرم مردہ (Necrospermia)','غدی']],
+    urine: [['پیشاب میں شوگر، زیادہ پیشاب','اعصابی'],['کرسٹل / پتھری کے ذرات','عضلاتی'],['پس سیلز، جلن، انفیکشن','غدی']],
+    ucs: [['جراثیم + سوزش اور جلن','غدی'],['بار بار انفیکشن، کمزور مدافعت','اعصابی']],
+    cbc: [['Hb کم — خون کی کمی، زردی، ٹھنڈک، سستی','اعصابی'],['WBC زیادہ — سوزش، بخار','غدی']],
+    sugar: [['شوگر زیادہ — موٹاپا، سستی، زیادہ پیشاب','اعصابی'],['شوگر کم — کمزوری، گرمی، چکر','غدی']],
+    fsh: [['FSH زیادہ — غدود کمزور، خشکی (انڈے/سپرم کم بنتے ہیں)','عضلاتی'],['FSH کم — دماغی غدود سست','اعصابی']],
+    lh: [['LH زیادہ — PCOS، موٹاپا، رطوبت','اعصابی'],['LH کم — خشکی، کمزوری','عضلاتی']],
+    testo: [['Testosterone کم — سرد مزاج، جنسی کمزوری، سستی','اعصابی'],['Testosterone کم + جسم خشک و دبلا','عضلاتی']],
+    androgen: [['Testosterone زیادہ — چہرے پر بال، کیل مہاسے، بے قاعدہ ماہواری','غدی'],['ساتھ موٹاپا اور انسولین زیادہ (PCOS)','اعصابی']],
+    prl: [['Prolactin زیادہ — ماہواری بند/کم، پستان سے دودھ، انڈا نہ بنے','اعصابی']],
+    tsh: [['TSH زیادہ (تھائیرائیڈ کم) — سستی، وزن بڑھنا، ٹھنڈ لگنا','اعصابی'],['TSH کم (تھائیرائیڈ زیادہ) — گرمی، دل کی دھڑکن، وزن کم','غدی']],
+    e2: [['E2 زیادہ — چربی، رطوبت، (مرد میں) پستان بڑھنا','اعصابی'],['E2 کم — خشکی، جھلی پتلی، ماہواری کم','عضلاتی']],
+    amh: [['AMH کم — بیضہ دانی کمزور، خشکی (انڈے کم)','عضلاتی'],['AMH زیادہ — PCOS، رطوبت، موٹاپا','اعصابی']],
+    prog: [['Progesterone کم — سرد مزاج، انڈا کمزور/نہ بنے','اعصابی'],['Progesterone کم + خشکی، ماہواری کم','عضلاتی']],
+    follicle: [['انڈا نہ بڑھے / چھوٹا رہ جائے — سردی، رطوبت (PCOS)','اعصابی'],['انڈا کمزور، خشکی، ماہواری کم','عضلاتی']],
+    dheas: [['DHEA-S زیادہ — گرمی، بال، کیل مہاسے','غدی']],
+    ohp17: [['17-OHP زیادہ — گرمی، بال زیادہ','غدی']],
+    insulin: [['انسولین زیادہ — موٹاپا، PCOS، سستی','اعصابی']],
+    lipid: [['کولیسٹرول / چربی زیادہ — بلغم، موٹاپا','اعصابی'],['خون گاڑھا، رگوں میں سختی','عضلاتی']],
+    vitd: [['Vitamin D کم — ہڈیوں/جسم میں درد، خشکی، سردی','عضلاتی']],
+    hvs: [['سفید پتلا پانی (لیکوریا)، فنگس','اعصابی'],['پیلا/بدبودار پانی، جلن، خارش','غدی']],
+    sti: [['انفیکشن + سوزش، جلن، پیپ','غدی']],
+    tvs: [['PCOS — بیضہ دانی میں چھوٹے پانی کے دانے، موٹاپا','اعصابی'],['رسولی (Fibroid) — سخت گلٹی','عضلاتی'],['سوزش (PID)، درد','غدی']],
+    hsg: [['نالیاں بند — سکڑاؤ، سدہ، چپکاؤ','عضلاتی'],['نالیوں میں پانی (Hydrosalpinx)','اعصابی']],
+    us_scrotal: [['Varicocele — رگیں پھولنا، بوجھ','عضلاتی'],['Hydrocele — پانی بھرنا','اعصابی'],['سوزش، درد (Orchitis)','غدی']],
+    semen_cs: [['منی میں جراثیم، پس سیلز، جلن','غدی']],
+    dfi: [['DNA ٹوٹ پھوٹ — گرمی، سگریٹ، تیز چیزیں','غدی']],
+    asa: [['سپرم کے خلاف اینٹی باڈی — سوزش / چوٹ کے بعد','غدی']],
+    peu: [['منی الٹی مثانے میں — اعصاب کی کمزوری','اعصابی']],
+    trus: [['نالی بند / سکڑاؤ','عضلاتی'],['غدود میں سوزش (Prostatitis)','غدی']],
+    apla: [['خون گاڑھا، جمنے کا رجحان — بار بار حمل ضائع','عضلاتی']],
+    sis: [['پولیپ / رطوبت والی جھلی','اعصابی'],['اندر چپکاؤ (Adhesions)','عضلاتی']],
+    hysteroscopy: [['پولیپ / جھلی موٹی','اعصابی'],['اندر چپکاؤ، سکڑاؤ','عضلاتی']],
+    laparoscopy: [['Endometriosis — شدید درد، سوزش','غدی'],['چپکاؤ (Adhesions)','عضلاتی']],
+    pap: [['سوزش، جلن','غدی'],['پانی زیادہ، رطوبت','اعصابی']],
+    ft4: [['FT4 کم — سستی، ٹھنڈ','اعصابی'],['FT4 زیادہ / TPO مثبت — گرمی، دھڑکن','غدی']]
+  };
+  const MZ_ID = { urine_m:'urine', urine_f:'urine', ucs_m:'ucs', ucs_f:'ucs', cbc_m:'cbc', cbc_f:'cbc', sugar_m:'sugar', sugar_f:'sugar',
+    fsh_m:'fsh', lh_m:'lh', d2:'fsh', prl_m:'prl', prl_f:'prl', tsh_m:'tsh', tsh_f:'tsh', e2_m:'e2', prog21:'prog', semen2:'semen', sti_m:'sti', chlamydia:'sti' };
+  function mizHtml(id){
+    const rows = MZ[MZ_ID[id] || id];
+    const none = !rows && /^(karyo|ymicro|viral|bg_|thal|rubella)/.test(id);
+    if(!rows && !none) return '';
+    const body = none ? `<div class="bj-hint" style="padding:4px 8px;">${MZ_NONE}</div>`
+      : `<div class="bj-irow">✅ <b>صحیح کب:</b> جب مزاج معتدل ہو — تینوں (اعصابی، عضلاتی، غدی) برابر ہوں</div>
+        <table class="bj-bt alt"><tr><th>خرابی</th><th>مزاج</th><th>علاج کی تحریک</th></tr>${rows.map(([x, m])=> `<tr><td>${esc(x)}</td><td><b>${esc(m)}</b><br><small>${esc(MZ_T[m])}</small></td><td>${esc(MZ_R[m])}</td></tr>`).join('')}</table>
+        <div class="bj-hint" style="padding:2px 8px 6px;">قانونِ مفرد اعضاء کے مطابق روایتی رائے — مریض کی نبض اور علامات سے مزاج کی تصدیق کریں</div>`;
+    return `<details class="bj-tdet bj-miz" onclick="event.stopPropagation()"><summary>🌡 اس ٹیسٹ کا مزاج — کس مزاج میں صحیح، کس میں خرابی</summary>${body}</details>`;
+  }
   function infoHtml(id){
-    return infoHtml0(id) + tmedHtml(id);
+    return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
   }
   function infoHtml0(id){
     const x = INFO[id]; if(!x) return '';
@@ -1325,6 +1379,7 @@
   .bj-why{font-size:.82rem; margin:2px 0;} .bj-why span{color:var(--gold); font-weight:700;}
   .bj-alt1{font-size:.8rem; color:#2a5ea8; background:#eef4fc; border-radius:8px; padding:2px 8px; margin:3px 0;}
   .bj-love{border-color:#c2185b !important; background:#fff0f5;} .bj-love > summary{color:#c2185b !important; font-weight:700;}
+  .bj-miz{border-color:#b8860b !important;} .bj-miz > summary{color:#8a6100 !important;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
