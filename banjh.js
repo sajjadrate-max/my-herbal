@@ -412,7 +412,7 @@
     fsh: [['FSH زیادہ — غدود کمزور، خشکی (انڈے/سپرم کم بنتے ہیں)','عضلاتی'],['FSH کم — دماغی غدود سست','اعصابی']],
     lh: [['LH زیادہ — PCOS، موٹاپا، رطوبت','اعصابی'],['LH کم — خشکی، کمزوری','عضلاتی']],
     testo: [['Testosterone کم — سرد مزاج، جنسی کمزوری، سستی، وزن زیادہ','اعصابی'],['Testosterone کم — جسم خشک و دبلا، قبض','عضلاتی']],
-    androgen: [['Testosterone زیادہ — چہرے پر بال، کیل مہاسے، بے قاعدہ ماہواری','غدی'],['ساتھ موٹاپا اور انسولین زیادہ (PCOS)','اعصابی']],
+    androgen: [['Testosterone زیادہ — چہرے پر بال، کیل مہاسے، بے قاعدہ ماہواری، جسم دبلا','غدی'],['Testosterone زیادہ (PCOS) — موٹاپا، انسولین زیادہ، سستی، بے قاعدہ ماہواری','اعصابی']],
     prl: [['Prolactin زیادہ — ماہواری بند/کم، پستان سے دودھ، انڈا نہ بنے','اعصابی']],
     tsh: [['TSH زیادہ (تھائیرائیڈ کم) — سستی، وزن بڑھنا، ٹھنڈ لگنا','اعصابی'],['TSH کم (تھائیرائیڈ زیادہ) — گرمی، دل کی دھڑکن، وزن کم','غدی']],
     e2: [['E2 زیادہ — چربی، رطوبت، (مرد میں) پستان بڑھنا','اعصابی'],['E2 کم — خشکی، جھلی پتلی، ماہواری کم','عضلاتی']],
@@ -483,7 +483,7 @@
     return `<details class="bj-tdet bj-allt"><summary>📚 تمام ٹیسٹوں کی مکمل معلومات</summary>${side('m', '👨 مرد کے ٹیسٹ')}${side('f', '👩 عورت کے ٹیسٹ')}</details>`;
   }
   function infoHtml(id){
-    return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
+    return dirHtml(id) + infoHtml0(id) + mizHtml(id) + tmedHtml(id);
   }
   // 📈 زیادہ تر خرابی کس طرف + 🟢 کس طرف کوئی مسئلہ نہیں
   const DIR0 = {
@@ -533,7 +533,7 @@
   };
   const DIR_ID = { semen2:'semen', urine_m:'urine', urine_f:'urine', ucs_m:'ucs', ucs_f:'ucs', cbc_m:'cbc', cbc_f:'cbc', sugar_m:'sugar', sugar_f:'sugar', fsh_m:'fsh', lh_m:'lh',
     prl_m:'prl', prl_f:'prl', tsh_m:'tsh', tsh_f:'tsh', e2_m:'e2', prog21:'prog', sti_m:'sti', chlamydia:'sti', karyo_m:'karyo', karyo_f:'karyo', viral_m:'viral', viral_f:'viral', bg_m:'bg', bg_f:'bg', thal_m:'thal', thal_f:'thal' };
-  const dirHtml = id=>{ const d = DIR0[DIR_ID[id] || id]; return d ? `<div class="bj-irow">📈 <b>زیادہ تر خرابی:</b> ${esc(d[0])}</div><div class="bj-irow">🟢 <b>اس طرف کوئی مسئلہ نہیں:</b> ${esc(d[1])}</div>` : ''; };
+  const dirHtml = id=>{ const d = DIR0[DIR_ID[id] || id]; return d ? `<div class="bj-dir"><div>📈 <b>زیادہ تر خرابی:</b> ${esc(d[0])}</div><div>🟢 <b>اس طرف کوئی مسئلہ نہیں:</b> ${esc(d[1])}</div></div>` : ''; };
   function infoHtml0(id){
     const x = INFO[id]; if(!x) return '';
     return `<details class="bj-tdet bj-idet" onclick="event.stopPropagation()"><summary>ℹ ٹیسٹ کی تفصیل — کس چیز سے، کب، کہاں، نارمل حد</summary>
@@ -541,7 +541,7 @@
       <div class="bj-irow"><b>کب کروائیں:</b> ${esc(x[1])}</div>
       <div class="bj-irow"><b>کہاں سے:</b> ${esc(x[2])}</div>
       <div class="bj-irow"><b>تیاری:</b> ${esc(x[3])}</div>
-      ${NORMAL[id] ? `<div class="bj-irow bj-norm"><b>✅ نارمل حد:</b> ${esc(NORMAL[id])}<div class="bj-hint">لیب کے طریقے سے تھوڑا فرق ہو سکتا ہے — رپورٹ پر لکھی حد (Reference range) کو ترجیح دیں</div></div>` : ''}${dirHtml(id)}</details>`;
+      ${NORMAL[id] ? `<div class="bj-irow bj-norm"><b>✅ نارمل حد:</b> ${esc(NORMAL[id])}<div class="bj-hint">لیب کے طریقے سے تھوڑا فرق ہو سکتا ہے — رپورٹ پر لکھی حد (Reference range) کو ترجیح دیں</div></div>` : ''}</details>`;
   }
 
   // ---------- فون میں محفوظ (IndexedDB) ----------
@@ -1467,6 +1467,7 @@
   .bj-mzb > summary{list-style:none; cursor:pointer; font-weight:700;} .bj-mzb > summary::before{content:'◀ '; font-size:.6rem;} .bj-mzb[open] > summary::before{content:'▼ ';} .bj-mzh2{font-weight:700; color:#8a6100;} .bj-mzb > summary::-webkit-details-marker{display:none;} .bj-mzbtn{display:inline-block; margin-top:3px; padding:1px 8px; border-radius:8px; background:#8a6100; color:#fff; font-size:.7rem;} .bj-mzb[open]{max-width:92%; background:#fffaf0; box-shadow:0 3px 10px rgba(0,0,0,.2); z-index:5;} .bj-mzl > div{padding:4px 2px; border-top:1px dashed #ecd9a8; font-size:.78rem; color:#4a3a10;}
   .bj-mzs{margin-top:2px; padding:3px 6px; border-radius:6px; background:#fff3e6; color:#7a3e00; font-size:.8rem;}
   .bj-allt{margin:10px 0; border-color:#2563a8 !important;} .bj-allt > summary{color:#2563a8 !important; font-weight:700;} .bj-allt2, .bj-allt3{margin:6px 4px; border-color:#b9cde3 !important;} .bj-allt2 > summary, .bj-allt3 > summary{color:#1f3b5c !important;} .bj-allt3 > summary{font-size:.88rem;}
+  .bj-dir{margin:6px 4px; padding:6px 9px; border-radius:10px; background:#eef5ff; border:1px solid #b9cde3; font-size:.88rem; line-height:1.8;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
