@@ -475,6 +475,13 @@
     return `<details class="bj-mzb" onclick="event.stopPropagation()"><summary>🌡 مزاج</summary>
       <div class="bj-mzl">${ALL[id] ? `<div class="bj-mzh2"><span dir="ltr">${esc(ALL[id].en)}</span> — ${esc(ALL[id].ur)}</div>` : ''}<div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b>${t !== 'معتدل' ? ' <small>(دونوں میں سے کوئی بھی)</small>' : ''}</div><div class="bj-mzh2">❌ خرابی کب${ms.length > 1 ? ' <small>(' + ms.length + ' صورتیں — مریض کی علامات سے پہچانیں)</small>' : ''}</div>${rows.map(([x, m])=> mzRow(x, m)).join('')}</div></details>`;
   }
+  // 📚 کھاتوں کی فہرست والے صفحے پر: تمام ٹیسٹوں کی مکمل معلومات (مرد / عورت، مرحلہ وار)
+  function allTestsHtml(){
+    const side = (k, label)=>{ const n = TESTS[k].reduce((a, g)=> a + g.items.length, 0);
+      return `<details class="bj-tdet bj-allt2"><summary>${label} (${n})</summary>${TESTS[k].map(g=> `<div class="bj-oksub">${esc(g.st)}</div>`
+        + g.items.map(([id, en, ur, why])=> `<details class="bj-tdet bj-allt3"><summary><b dir="ltr">${esc(en)}</b> — ${esc(ur)}</summary><div class="bj-okin">${why ? `<div class="bj-irow"><b>کیوں:</b> ${esc(why)}</div>` : ''}${labLine(id)}${infoHtml(id)}</div></details>`).join('')).join('')}</details>`; };
+    return `<details class="bj-tdet bj-allt"><summary>📚 تمام ٹیسٹوں کی مکمل معلومات</summary>${side('m', '👨 مرد کے ٹیسٹ')}${side('f', '👩 عورت کے ٹیسٹ')}</details>`;
+  }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
   }
@@ -596,6 +603,7 @@
         <input id="bjWife" class="search" placeholder="👩 بیوی کا نام">
         <button type="button" class="btn" onclick="banjhCreate()">➕ نیا کھاتہ بنائیں</button>
       </div>
+      ${allTestsHtml()}
       ${cases.length ? `<input id="bjFind" class="search" type="search" placeholder="🔍 نام سے کھاتہ تلاش کریں..." oninput="banjhFind()" style="display:block; width:100%; box-sizing:border-box; margin:10px 0;">` : ''}
       <div id="bjList">${cases.map(c=> card(c)).join('') || '<p style="text-align:center; color:var(--muted);">ابھی کوئی کھاتہ نہیں — اوپر میاں بیوی کے نام لکھ کر بنائیں۔</p>'}</div>
       <div class="bj-backup">
@@ -1409,6 +1417,7 @@
   .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:26px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
   .bj-mzb > summary{list-style:none; cursor:pointer; font-weight:700;} .bj-mzb > summary::before{content:'◀ '; font-size:.6rem;} .bj-mzb[open] > summary::before{content:'▼ ';} .bj-mzh2{font-weight:700; color:#8a6100;} .bj-mzb > summary::-webkit-details-marker{display:none;} .bj-mzbtn{display:inline-block; margin-top:3px; padding:1px 8px; border-radius:8px; background:#8a6100; color:#fff; font-size:.7rem;} .bj-mzb[open]{max-width:92%; background:#fffaf0; box-shadow:0 3px 10px rgba(0,0,0,.2); z-index:5;} .bj-mzl > div{padding:4px 2px; border-top:1px dashed #ecd9a8; font-size:.78rem; color:#4a3a10;}
   .bj-mzs{margin-top:2px; padding:3px 6px; border-radius:6px; background:#fff3e6; color:#7a3e00; font-size:.8rem;}
+  .bj-allt{margin:10px 0; border-color:#2563a8 !important;} .bj-allt > summary{color:#2563a8 !important; font-weight:700;} .bj-allt2, .bj-allt3{margin:6px 4px; border-color:#b9cde3 !important;} .bj-allt2 > summary, .bj-allt3 > summary{color:#1f3b5c !important;} .bj-allt3 > summary{font-size:.88rem;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
