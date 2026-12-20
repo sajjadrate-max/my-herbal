@@ -439,6 +439,11 @@
     pap: [['سوزش، جلن','غدی'],['پانی زیادہ، رطوبت','اعصابی']],
     ft4: [['FT4 کم — سستی، ٹھنڈ','اعصابی'],['FT4 زیادہ / TPO مثبت — گرمی، دھڑکن','غدی']]
   };
+  // انگریزی نام کے ساتھ اردو مطلب (صرف پہلی بار، اور جہاں پہلے سے قوسین نہ ہوں)
+  const MZ_GL = [['Progesterone','حمل ٹھہرانے والا ہارمون'],['Testosterone','مردانہ ہارمون'],['Prolactin','دودھ والا ہارمون'],['DHEA-S','غدود کا مردانہ ہارمون'],['17-OHP','غدود کا ہارمون'],
+    ['TSH','تھائیرائیڈ چلانے والا ہارمون'],['FSH','انڈا / سپرم بنانے والا ہارمون'],['LH','انڈا پھوڑنے والا ہارمون'],['AMH','انڈوں کا ذخیرہ'],['E2','زنانہ ہارمون'],['FT4','تھائیرائیڈ ہارمون'],['TPO','تھائیرائیڈ کی اینٹی باڈی'],
+    ['Hb','خون کی مقدار'],['WBC','سفید خلیے'],['PCOS','بیضہ دانی میں پانی کے دانے'],['Vitamin D','وٹامن ڈی'],['Varicocele','خصیوں کی رگیں پھولنا'],['Hydrocele','خصیے میں پانی'],['Endometriosis','رحم کی جھلی کا باہر بڑھنا'],['DNA','سپرم کا اندرونی مادہ']];
+  const mzU = x=>{ let t = String(x); MZ_GL.forEach(([e, u])=>{ const re = new RegExp('(^|[^A-Za-z0-9-])(' + e.replace(/[-]/g, '\\-') + ')(?![A-Za-z0-9-])(?!\\s*\\()'); t = t.replace(re, (m, a, b)=> a + b + ' (' + u + ')'); }); return t; };
   const MZ_ID = { urine_m:'urine', urine_f:'urine', ucs_m:'ucs', ucs_f:'ucs', cbc_m:'cbc', cbc_f:'cbc', sugar_m:'sugar', sugar_f:'sugar',
     fsh_m:'fsh', lh_m:'lh', d2:'fsh', prl_m:'prl', prl_f:'prl', tsh_m:'tsh', tsh_f:'tsh', e2_m:'e2', prog21:'prog', semen2:'semen', sti_m:'sti', chlamydia:'sti' };
   function mizHtml(id){
@@ -447,7 +452,7 @@
     if(!rows && !none) return '';
     const body = none ? `<div class="bj-hint" style="padding:4px 8px;">${MZ_NONE}</div>`
       : `        ${(()=>{ const G = []; rows.forEach(([x, m])=>{ const i = x.indexOf(' — '), h = i > 0 ? x.slice(0, i) : x, sg = i > 0 ? x.slice(i + 3) : ''; let g = G.find(y=> y.h === h); if(!g) G.push(g = { h, l: [] }); g.l.push([sg, m]); });
-          return G.map(g=> `<div class="bj-mzg"><div class="bj-mzh">❌ ${esc(g.h)}${g.l.length > 1 ? ' <small>— مزاج ' + g.l.length + ' طرح کا ہو سکتا ہے، علامات سے پہچانیں</small>' : ''}</div>${g.l.map(([sg, m])=> `<div class="bj-mzr">${sg ? `<div>${g.l.length > 1 ? '👉 اگر: ' : '🔎 علامات: '}${esc(sg)}</div>` : ''}<div>🌡 مزاج: <b>${esc(m)}</b> <small>— ${esc(MZ_T[m])}</small></div><div>💊 علاج: ${esc(MZ_R[m])}</div></div>`).join('')}</div>`).join(''); })()}
+          return G.map(g=> `<div class="bj-mzg"><div class="bj-mzh">❌ ${esc(mzU(g.h))}${g.l.length > 1 ? ' <small>— مزاج ' + g.l.length + ' طرح کا ہو سکتا ہے، علامات سے پہچانیں</small>' : ''}</div>${g.l.map(([sg, m])=> `<div class="bj-mzr">${sg ? `<div>${g.l.length > 1 ? '👉 اگر: ' : '🔎 علامات: '}${esc(mzU(sg))}</div>` : ''}<div>🌡 مزاج: <b>${esc(m)}</b> <small>— ${esc(MZ_T[m])}</small></div><div>💊 علاج: ${esc(MZ_R[m])}</div></div>`).join('')}</div>`).join(''); })()}
         <div class="bj-hint" style="padding:2px 8px 6px;">قانونِ مفرد اعضاء کے مطابق روایتی رائے — مریض کی نبض اور علامات سے مزاج کی تصدیق کریں</div>`;
     return `<details class="bj-tdet bj-miz" onclick="event.stopPropagation()"><summary>🌡 اس ٹیسٹ کا مزاج — کس مزاج میں صحیح، کس میں خرابی</summary>${body}</details>`;
   }
@@ -458,7 +463,7 @@
     const ms = [...new Set(rows.map(r=> r[1]))];
     const t = ms.length === 1 ? MZ_OK[ms[0]] : 'معتدل';
     return `<details class="bj-mzb" onclick="event.stopPropagation()"><summary>🌡 مزاج</summary>
-      <div class="bj-mzl"><div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b>${t !== 'معتدل' ? ' <small>(دونوں میں سے کوئی بھی)</small>' : ''}</div><div class="bj-mzh2">❌ خرابی مزاج اور علامات${ms.length > 1 ? ' <small>(' + ms.length + ' الگ مزاج — علامات سے پہچانیں)</small>' : ''}</div>${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(x)}</div>`).join('')}</div></details>`;
+      <div class="bj-mzl">${ALL[id] ? `<div class="bj-mzh2"><span dir="ltr">${esc(ALL[id].en)}</span> — ${esc(ALL[id].ur)}</div>` : ''}<div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b>${t !== 'معتدل' ? ' <small>(دونوں میں سے کوئی بھی)</small>' : ''}</div><div class="bj-mzh2">❌ خرابی مزاج اور علامات${ms.length > 1 ? ' <small>(' + ms.length + ' الگ مزاج — علامات سے پہچانیں)</small>' : ''}</div>${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(mzU(x))}</div>`).join('')}</div></details>`;
   }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
