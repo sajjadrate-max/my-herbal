@@ -400,6 +400,8 @@
   // ---------- 🌡 ٹیسٹ اور مزاج (قانونِ مفرد اعضاء) — کس مزاج میں صحیح، کس میں خرابی ----------
   const MZ_T = { 'اعصابی':'تر سرد (بلغم)', 'عضلاتی':'خشک سرد (سودا)', 'غدی':'گرم خشک (صفرا)' };
   const MZ_R = { 'اعصابی':'عضلاتی یا غدی تحریک (خشک، گرم)', 'عضلاتی':'غدی اعصابی تحریک (گرم تر)', 'غدی':'اعصابی تحریک (تر سرد)' };
+  // ہر مزاج کی مریض میں عام علامات — ہر ٹیسٹ کے ساتھ لازمی
+  const MZ_SG = { 'اعصابی':'ٹھنڈ لگنا، سستی، نیند زیادہ، بلغم / نزلہ، پیشاب زیادہ اور سفید، وزن بڑھنا، جسم ڈھیلا', 'عضلاتی':'خشکی، قبض، جسم / جوڑوں میں درد، بے چینی، دبلا پن، رنگ سیاہی مائل، نیند کم', 'غدی':'گرمی، جلن، پیاس زیادہ، پیشاب پیلا یا جلن والا، منہ کڑوا، چڑچڑا پن، پسینہ زیادہ' };
   const MZ_NONE = 'یہ پیدائشی / جراثیمی یا جسمانی ساخت کا ٹیسٹ ہے — اس کا مزاج سے سیدھا تعلق نہیں';
   const MZ = {
     semen: [['سپرم کم، منی پتلی، حرکت کمزور','اعصابی'],['منی کم مقدار، گاڑھی، سپرم کی تعداد کم','عضلاتی'],['پس سیلز، جلن، سپرم مردہ (Necrospermia)','غدی']],
@@ -452,7 +454,7 @@
     if(!rows && !none) return '';
     const body = none ? `<div class="bj-hint" style="padding:4px 8px;">${MZ_NONE}</div>`
       : `        ${(()=>{ const G = []; rows.forEach(([x, m])=>{ const i = x.indexOf(' — '), h = i > 0 ? x.slice(0, i) : x, sg = i > 0 ? x.slice(i + 3) : ''; let g = G.find(y=> y.h === h); if(!g) G.push(g = { h, l: [] }); g.l.push([sg, m]); });
-          return G.map(g=> `<div class="bj-mzg"><div class="bj-mzh">❌ ${esc(mzU(g.h))}${g.l.length > 1 ? ' <small>— مزاج ' + g.l.length + ' طرح کا ہو سکتا ہے، علامات سے پہچانیں</small>' : ''}</div>${g.l.map(([sg, m])=> `<div class="bj-mzr">${sg ? `<div>${g.l.length > 1 ? '👉 اگر: ' : '🔎 علامات: '}${esc(mzU(sg))}</div>` : ''}<div>🌡 مزاج: <b>${esc(m)}</b> <small>— ${esc(MZ_T[m])}</small></div><div>💊 علاج: ${esc(MZ_R[m])}</div></div>`).join('')}</div>`).join(''); })()}
+          return G.map(g=> `<div class="bj-mzg"><div class="bj-mzh">❌ ${esc(mzU(g.h))}${g.l.length > 1 ? ' <small>— مزاج ' + g.l.length + ' طرح کا ہو سکتا ہے، علامات سے پہچانیں</small>' : ''}</div>${g.l.map(([sg, m])=> `<div class="bj-mzr">${sg ? `<div>${g.l.length > 1 ? '👉 اگر: ' : '🔎 علامات: '}${esc(mzU(sg))}</div>` : ''}<div>🌡 مزاج: <b>${esc(m)}</b> <small>— ${esc(MZ_T[m])}</small></div><div class="bj-mzs">🔎 مریض میں علامات: ${esc(MZ_SG[m])}</div><div>💊 علاج: ${esc(MZ_R[m])}</div></div>`).join('')}</div>`).join(''); })()}
         <div class="bj-hint" style="padding:2px 8px 6px;">قانونِ مفرد اعضاء کے مطابق روایتی رائے — مریض کی نبض اور علامات سے مزاج کی تصدیق کریں</div>`;
     return `<details class="bj-tdet bj-miz" onclick="event.stopPropagation()"><summary>🌡 اس ٹیسٹ کا مزاج — کس مزاج میں صحیح، کس میں خرابی</summary>${body}</details>`;
   }
@@ -463,7 +465,7 @@
     const ms = [...new Set(rows.map(r=> r[1]))];
     const t = ms.length === 1 ? MZ_OK[ms[0]] : 'معتدل';
     return `<details class="bj-mzb" onclick="event.stopPropagation()"><summary>🌡 مزاج</summary>
-      <div class="bj-mzl">${ALL[id] ? `<div class="bj-mzh2"><span dir="ltr">${esc(ALL[id].en)}</span> — ${esc(ALL[id].ur)}</div>` : ''}<div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b>${t !== 'معتدل' ? ' <small>(دونوں میں سے کوئی بھی)</small>' : ''}</div><div class="bj-mzh2">❌ خرابی مزاج اور علامات${ms.length > 1 ? ' <small>(' + ms.length + ' الگ مزاج — علامات سے پہچانیں)</small>' : ''}</div>${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(mzU(x))}</div>`).join('')}</div></details>`;
+      <div class="bj-mzl">${ALL[id] ? `<div class="bj-mzh2"><span dir="ltr">${esc(ALL[id].en)}</span> — ${esc(ALL[id].ur)}</div>` : ''}<div>✅ صحیح مزاج: <b>${esc(t === 'معتدل' ? 'معتدل (تینوں برابر)' : t)}</b>${t !== 'معتدل' ? ' <small>(دونوں میں سے کوئی بھی)</small>' : ''}</div><div class="bj-mzh2">❌ خرابی مزاج اور علامات${ms.length > 1 ? ' <small>(' + ms.length + ' الگ مزاج — علامات سے پہچانیں)</small>' : ''}</div>${rows.map(([x, m])=> `<div><b>❌ ${esc(m)}</b> <small>(${esc(MZ_T[m].replace(/\s*\(.*\)/, ''))})</small><br>${esc(mzU(x))}<div class="bj-mzs">🔎 مریض میں علامات: ${esc(MZ_SG[m])}</div></div>`).join('')}</div></details>`;
   }
   function infoHtml(id){
     return infoHtml0(id) + mizHtml(id) + tmedHtml(id);
@@ -1398,6 +1400,7 @@
   .bj-mzg{margin:6px 6px 8px; border:1px solid #ecd9a8; border-radius:10px; overflow:hidden;} .bj-mzh{background:#fdf3dc; padding:5px 8px; font-weight:700; color:#8a2b20;} .bj-mzh small{color:#8a6100; font-weight:400;} .bj-mzr{padding:5px 10px; font-size:.88rem; line-height:1.7;} .bj-mzr + .bj-mzr{border-top:1px dashed #ecd9a8;}
   .bj-done{position:relative;} .bj-done:has(> .bj-mzb){padding-top:26px;} .bj-mzb{position:absolute; top:4px; left:4px; font-size:.68rem; line-height:1.3; padding:2px 7px; border-radius:10px; background:#fdf3dc; color:#8a6100; border:1px solid #ecd9a8; max-width:45%; z-index:1;}
   .bj-mzb > summary{list-style:none; cursor:pointer; font-weight:700;} .bj-mzb > summary::before{content:'◀ '; font-size:.6rem;} .bj-mzb[open] > summary::before{content:'▼ ';} .bj-mzh2{font-weight:700; color:#8a6100;} .bj-mzb > summary::-webkit-details-marker{display:none;} .bj-mzbtn{display:inline-block; margin-top:3px; padding:1px 8px; border-radius:8px; background:#8a6100; color:#fff; font-size:.7rem;} .bj-mzb[open]{max-width:92%; background:#fffaf0; box-shadow:0 3px 10px rgba(0,0,0,.2); z-index:5;} .bj-mzl > div{padding:4px 2px; border-top:1px dashed #ecd9a8; font-size:.78rem; color:#4a3a10;}
+  .bj-mzs{margin-top:2px; padding:3px 6px; border-radius:6px; background:#fff3e6; color:#7a3e00; font-size:.8rem;}
   .bj-nextb{border-color:#1e7a46 !important;} .bj-nextb > summary{color:#1e7a46 !important;}
   .bj-gsub{display:block; font-size:.74rem; font-weight:400; color:var(--muted); margin-top:2px;}
   .bj-gmed{border-color:#1e7a46 !important; margin-top:6px;} .bj-gmed > summary{color:#1e7a46 !important;} .bj-gm1{margin:4px 8px; border:1px solid var(--border); border-radius:8px; padding:2px 6px;} .bj-gm1 > summary{cursor:pointer; padding:4px 0;}
